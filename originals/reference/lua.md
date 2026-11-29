@@ -355,16 +355,58 @@ each call is checked and has no effect.
 A matcher that matches a UUID. This only works with
 [resume rules](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule) today.
 
+```lua
+rex.match.uuid { prefix = "T-" }
+```
+
+The matcher can also be called with a table of options. Called with none, as
+`rex.match.uuid()`, it is the same as `rex.match.uuid`.
+
+| Option | Description |
+| --- | --- |
+| `prefix` | Fixed text right before the UUID, in the same argument, such as `T-` in `T-015d3962-6f9e-45c3-92bc-c7cef5068215`. It must match exactly, case included. |
+
+An unknown option, or a `prefix` that isn't a string, leaves out the rule
+that uses it, with a warning.
+
 ### `rex.match.id`
 
 A matcher that matches an identifier, defined as 1 to 128 letters, digits,
 and underscores. This only works with [resume rules](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule) today.
+
+It takes the same options as [`rex.match.uuid`](#rexmatchuuid), such as
+`rex.match.id { prefix = "ses_" }`.
+
+### `rex.match.name`
+
+A matcher that matches a name, such as `my-proj`, `1234.tty.host` or
+`deploy/web`. A name is 1 to 255 letters, digits and `_ . - @ : /`. It starts
+with a letter, a digit or `_`, and never contains `/.`. This only works with
+[resume rules](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule) today.
+
+A name is never a flag, an absolute path, or a path such as `./x` or `../x`.
+To match a file, use [`rex.match.under(dir)`](#rexmatchunderdir), which
+checks where the file is.
+
+It takes the same options as [`rex.match.uuid`](#rexmatchuuid).
+
+### `rex.match.any`
+
+A matcher that matches any one argument that isn't empty and doesn't start
+with `-`. It only works in a resume rule with `detect = true`. See
+[Detecting Programs](https://www.superlogical.com/rex/docs/customize/resume-rules.md#detecting-programs).
+
+A rule without `detect` that uses it is left out, with a warning, because a
+program that reports could put anything in its place.
 
 ### `rex.match.under(dir)`
 
 A matcher that matches an absolute path inside `dir`, but not `dir`
 itself. `dir` is absolute or starts with `~`. This only works with
 [resume rules](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule) today.
+
+In a rule with `detect = true`, it also matches a path relative to the
+program's working directory, when the two together are inside `dir`.
 
 ## Other Functions
 
