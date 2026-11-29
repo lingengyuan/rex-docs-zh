@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/lua
-> 原文版本：d55671e65841（抓取于 2026-11-26）
+> 原文版本：4453ed13189b（抓取于 2026-11-29）
 
 # Rex Lua API
 
@@ -311,13 +311,43 @@ rex.set("resume.trust.claude.dir", "~/code")
 
 匹配 UUID 的匹配器。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
 
+```lua
+rex.match.uuid { prefix = "T-" }
+```
+
+也可以传入选项表来调用该匹配器。不传任何选项调用（即 `rex.match.uuid()`）与 `rex.match.uuid` 等效。
+
+| 选项 | 说明 |
+| --- | --- |
+| `prefix` | 紧邻 UUID 之前、位于同一参数中的固定文本，例如 `T-015d3962-6f9e-45c3-92bc-c7cef5068215` 中的 `T-`。必须完全匹配（区分大小写）。 |
+
+如果传入未知选项，或 `prefix` 不是字符串，则使用该匹配器的规则会被跳过，并发出警告。
+
 ### `rex.match.id`
 
 匹配标识符的匹配器（定义为 1 到 128 个字母、数字和下划线）。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
 
+它接受与 [`rex.match.uuid`](#rexmatchuuid) 相同的选项，例如 `rex.match.id { prefix = "ses_" }`。
+
+### `rex.match.name`
+
+匹配名称的匹配器，例如 `my-proj`、`1234.tty.host` 或 `deploy/web`。名称由 1 到 255 个字母、数字以及 `_ . - @ : /` 组成，必须以字母、数字或 `_` 开头，且绝不能包含 `/.`。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
+
+名称绝不能是标志、绝对路径，或类似 `./x`、`../x` 的路径。若要匹配文件，请使用会检查文件所在位置的 [`rex.match.under(dir)`](#rexmatchunderdir)。
+
+它接受与 [`rex.match.uuid`](#rexmatchuuid) 相同的选项。
+
+### `rex.match.any`
+
+匹配任意一个非空且不以 `-` 开头的参数的匹配器。仅适用于带有 `detect = true` 的恢复规则。参见[检测程序](https://www.superlogical.com/rex/docs/customize/resume-rules.md#detecting-programs)。
+
+如果未设置 `detect` 的规则使用了它，该规则会被跳过并发出警告，因为会上报状态的程序可能会在其位置放入任意内容。
+
 ### `rex.match.under(dir)`
 
 匹配位于 `dir` 内部的绝对路径（不包括 `dir` 本身）的匹配器。`dir` 必须为绝对路径或以 `~` 开头。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
+
+在带有 `detect = true` 的规则中，当相对路径与程序工作目录拼接后位于 `dir` 内部时，它也会匹配该相对路径。
 
 ## 其他函数
 

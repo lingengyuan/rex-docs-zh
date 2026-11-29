@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/windows/running
-> 原文版本：698be7b3fa8d（抓取于 2026-11-18）
+> 原文版本：5beb382d678d（抓取于 2026-11-29）
 
 # 在 Windows 上运行
 
@@ -228,6 +228,8 @@ rex server install --user -- --env NAME
 由 Windows 服务启动的服务端会获取该服务启动时 Windows 所拥有的系统和用户环境变量。在系统“设置”中新增的变量，会在该服务重启后传递至其终端。该服务会拒绝 `--env`，因为只有 `rex server start` 才支持该选项。
 
 终端的 `TERM` 会被设置为 `xterm-256color`，且 `rex terminfo setup` 在 Windows 上会被拒绝执行。关闭终端会立即终止其中的所有进程。
+
+在服务端重启后，终端可以恢复其在 PowerShell、`cmd.exe`、nushell 或 Git Bash 中运行的程序。有关恢复内容的说明，参见[会话恢复](https://www.superlogical.com/rex/docs/features/session-restore.md#resuming-on-windows)。
 
 ## Windows 上不可用的功能
 

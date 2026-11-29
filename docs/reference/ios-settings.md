@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-settings
-> 原文版本：d1eb1a667a55（抓取于 2026-11-24）
+> 原文版本：2d904a36a602（抓取于 2026-11-29）
 
 # iOS 设置
 
@@ -71,6 +71,9 @@
 | <span id="setting-keyboard-shortcut-groups" data-entry="Shortcut Groups"></span>Shortcut Groups（快捷键分组） | 按键栏 · 添加 Control 快捷键、功能键以及自定按键。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>function keys, f1, ctrl, control, custom keys, slash commands, hotkeys, accessory</span> |
 | <span id="setting-keyboard-characters" data-entry="Characters"></span>Characters（字符按键） | 选择标点符号按键。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>punctuation, shell characters, symbols, tilde, pipe, slash</span> |
 | <span id="setting-keyboard-use-symbols" data-entry="Use Symbols"></span>Use Symbols（使用符号） | 按键栏 · 显示符号而非缩写的按键名称。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>keyboard, key bar, icons, control, option, shift</span> |
+| <span id="setting-keyboard-repeat-delay" data-entry="Repeat Delay"></span>Repeat Delay（重复延迟） | 摇杆 · 按住摇杆多长时间后开始重复输入。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>joystick, arrow knob, hold, held, wait, seconds, overshoot, skips</span> |
+| <span id="setting-keyboard-up-and-down-interval" data-entry="Up and Down Interval"></span>Up and Down Interval（上下重复间隔） | 摇杆 · 按住上或下方向键时的重复速率。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>joystick, up arrow, down arrow, vertical, history, list, menu, options, selector, speed, slow, fast, overshoot</span> |
+| <span id="setting-keyboard-left-and-right-interval" data-entry="Left and Right Interval"></span>Left and Right Interval（左右重复间隔） | 摇杆 · 按住左或右方向键时的重复速率。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>joystick, left arrow, right arrow, horizontal, cursor movement, pages, speed, slow, fast, overshoot</span> |
 | <span id="setting-keyboard-haptic-feedback" data-entry="Haptic Feedback"></span>Haptic Feedback（触觉反馈） | 按键栏 · 按下按键栏按钮时感受轻微触感反馈。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>keyboard, vibration, vibrate, touch</span> |
 | <span id="setting-keyboard-command-palette" data-entry="Command Palette"></span>Command Palette（命令面板说明） | 按键栏 · 了解如何打开命令以及使用修饰键。<span hidden>In Settings &gt; Keyboard.</span> <span hidden>keyboard, shortcuts, command shift p, control, option, shift, paste</span> |
 

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：096b80c6348b（抓取于 2026-11-28）
+> 原文版本：143bdcd39ed7（抓取于 2026-11-29）
 
 # CLI 命令
 
@@ -1100,6 +1100,7 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | `--tailscale-advertise-tag TAG` | 在 `--tailscale` 注册节点时通告 ACL TAG（tag:name）（可重复指定）。 |
 | `--log-format FORMAT` | 将服务端日志写入为 FORMAT：text 或 json。默认为 `text`。 |
 | `--log-level LEVEL` | 记录 LEVEL 及以上级别的日志：debug、info、warn 或 error（默认为 info；若未指定此标志但传入了 `-v`，则为 debug）。 |
+| `--log-max-size SIZE` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在标准错误输出中的日志文件超过 SIZE（例如 50MiB）之前将其清空（0 表示禁用）。 |
 
 ### `rex server start`
 
