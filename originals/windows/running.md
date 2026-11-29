@@ -326,6 +326,11 @@ refuses `--env`, because only `rex server start` takes it.
 Terminals have `TERM` set to `xterm-256color`, and `rex terminfo setup` is
 refused on Windows. Closing a terminal ends every process in it at once.
 
+After the server restarts, a terminal can resume the program it ran in
+PowerShell, `cmd.exe`, nushell or Git Bash. See
+[Session Restore](https://www.superlogical.com/rex/docs/features/session-restore.md#resuming-on-windows) for what
+comes back.
+
 ## Not Available on Windows
 
 These parts of Rex need a Unix system:

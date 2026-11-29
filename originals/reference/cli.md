@@ -1099,6 +1099,7 @@ If nothing reads the server's output any more, for example because tee exited wh
 | `--tailscale-advertise-tag TAG` | Advertise ACL TAG (tag:name) when `--tailscale` enrolls the node (repeatable). |
 | `--log-format FORMAT` | Write server logs as FORMAT: text or json. Defaults to `text`. |
 | `--log-level LEVEL` | Log at LEVEL and above: debug, info, warn, or error (default info, or debug if `-v` is given without this flag). |
+| `--log-max-size SIZE` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Empty the log file on stderr before it grows past SIZE, such as 50MiB (0 disables). |
 
 ### `rex server start`
 
