@@ -21,6 +21,7 @@ Create a session.
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--window string` | Label for the first window. |
 | `--json` | Output the created session as JSON. |
 
@@ -55,6 +56,7 @@ By default, Rex places the block in a new window. Use `--split` to place it besi
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--label TEXT` | Set the new block label to TEXT. |
 | `--focus` | Focus the new block. Defaults to `true`. |
 | `--json` | Output the creation result as JSON. |
@@ -91,6 +93,7 @@ By default, Rex splits the focused block and places the new block on its right. 
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--label TEXT` | Set the new block label to TEXT. |
 | `--focus` | Focus the new block. Defaults to `true`. |
 | `--json` | Output the creation result as JSON. |
@@ -489,6 +492,7 @@ Create a session.
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--window string` | Label for the first window. |
 | `--json` | Output the created session as JSON. |
 
@@ -556,6 +560,7 @@ Create a window in the selected session. The new window becomes active by defaul
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--focus` | Make the new window active (`--focus=false` leaves the current window active). Defaults to `true`. |
 | `--json` | Output the created window as JSON. |
 
