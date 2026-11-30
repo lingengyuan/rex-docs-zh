@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：143bdcd39ed7（抓取于 2026-11-29）
+> 原文版本：99e6eef3e57d（抓取于 2026-11-30）
 
 # CLI 命令
 
@@ -19,6 +19,7 @@
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--window string` | 第一个窗口的标签。 |
 | `--json` | 将创建的会话以 JSON 格式输出。 |
 
@@ -53,6 +54,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置，�
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--label TEXT` | 将新块的标签设置为 TEXT。 |
 | `--focus` | 聚焦新块。默认为 `true`。 |
 | `--json` | 将创建结果以 JSON 格式输出。 |
@@ -89,6 +91,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--label TEXT` | 将新块的标签设置为 TEXT。 |
 | `--focus` | 聚焦新块。默认为 `true`。 |
 | `--json` | 将创建结果以 JSON 格式输出。 |
@@ -488,6 +491,7 @@ rex swap c2a9f3 1bc2a9
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--window string` | 第一个窗口的标签。 |
 | `--json` | 将创建的会话以 JSON 格式输出。 |
 
@@ -555,6 +559,7 @@ rex session move build --index 99
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
+| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--focus` | 将新窗口设为活动窗口（`--focus=false` 保持当前窗口为活动状态）。默认为 `true`。 |
 | `--json` | 将创建的窗口以 JSON 格式输出。 |
 
