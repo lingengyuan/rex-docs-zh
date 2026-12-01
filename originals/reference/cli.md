@@ -21,7 +21,7 @@ Create a session.
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
+| `--env NAME` | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--window string` | Label for the first window. |
 | `--json` | Output the created session as JSON. |
 
@@ -56,7 +56,7 @@ By default, Rex places the block in a new window. Use `--split` to place it besi
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
+| `--env NAME` | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--label TEXT` | Set the new block label to TEXT. |
 | `--focus` | Focus the new block. Defaults to `true`. |
 | `--json` | Output the creation result as JSON. |
@@ -93,7 +93,7 @@ By default, Rex splits the focused block and places the new block on its right. 
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
+| `--env NAME` | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--label TEXT` | Set the new block label to TEXT. |
 | `--focus` | Focus the new block. Defaults to `true`. |
 | `--json` | Output the creation result as JSON. |
@@ -234,8 +234,6 @@ Kill sessions.
 
 ### `rex open URL|FILE...`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Open URLs and files on the Rex client's machine.
 
 Open URLs and files on the computer where the Rex client is running.
@@ -264,7 +262,7 @@ A known host's label can stand before the colon instead, as in scp:
 
   `rex cp` `-r` ./site web:/var/www/
 
-Exactly one side is on the server: either every source, or the destination. A path on the server is relative to the home directory there unless it is absolute, and a leading ~ is the home directory too. Quote a pattern meant for the server so that the shell leaves it alone. Patterns use *, ? and [...], and a directory needs `-r`.
+Exactly one side is on the server: either every source, or the destination. A path on the server is relative to the home directory there unless it is absolute, and a leading ~ is the home directory too. On a Windows server, :/C:/data is C:\data, as in the URL file:///C:/data, and :\data is data at the top of the drive that holds the home directory. Quote a pattern meant for the server so that the shell leaves it alone. Patterns use *, ? and [...], and a directory needs `-r`.
 
 The destination follows cp's rules. If it is a directory, the sources go inside it. Otherwise there must be one source, which takes that name. A file replaces a file. A directory that is already there is merged into, and files in it that were not sent are left alone. A file where a directory is, or the reverse, stops the copy before anything changes.
 
@@ -280,13 +278,13 @@ The copy runs through an fs block that `rex cp` creates on the server and closes
 
 ### `rex forward`
 
-Forward TCP ports.
+Forward TCP ports and Unix sockets.
 
-### `rex forward new (-L|-R) [bind_address:]port:host:hostport...`
+### `rex forward new (-L|-R) ([bind_address:]port|socket):(host:hostport|socket)...`
 
-Forward ports until interrupted.
+Forward ports and sockets until interrupted.
 
-Forward TCP connections through a Rex server, like ssh `-L` and ssh `-R`.
+Forward TCP connections and Unix sockets through a Rex server, like ssh `-L` and ssh `-R`.
 
 `-L` ("client's port; server's network") [bind_address:]port:host:hostport listens on this machine on &lt;port&gt;, and connects each local connection to &lt;host&gt;:&lt;hostport&gt; from the server.
 
@@ -294,18 +292,28 @@ Forward TCP connections through a Rex server, like ssh `-L` and ssh `-R`.
 
 The bind address defaults to 127.0.0.1; use * for every interface. Port 0 picks a free port. Give `-L` and `-R` as many times as you like to create multiple forwards. They will all be managed by this process and have the same lifetime.
 
+Either end of a forward can be a Unix socket in place of a port. A part with a slash in it is the path of a socket:
+
+  `-L` /tmp/docker.sock:/var/run/docker.sock   a socket here to a socket there   `-L` 8080:/run/app.sock                      a port here to a socket there   `-R` '~/agent.sock':$SSH_AUTH_SOCK           a socket there to a socket here   `-R` /run/app.sock:localhost:3000            a socket there to a port here
+
+A path on this machine may be relative, and a leading ~/ is your home directory here. A path on the server must be absolute or start with ~/, which is the home directory of the account the server runs as. Quote a server path that starts with ~/ when it comes first, as in the `-R` example: your shell expands an unquoted ~ at the start of an argument to your home directory on this machine. A path cannot contain a colon.
+
+A socket that a forward listens on is created so that only its owner can connect, with any missing directories above it, and is removed when the forward closes. If the path already holds a socket that nothing listens on, which a killed program leaves behind, the forward replaces it. A socket that is in use, or any other file, is left alone and the forward fails. The socket a forward connects to need not exist until a connection is made.
+
+Unix sockets are not supported on a machine that runs Windows, whichever end of the forward it is. A Windows machine can still hold the TCP end.
+
 Each forward is a tunnel block in the session chosen with `--session`, or the default session. `rex forward new` runs in the foreground until interrupted, then closes its blocks. It prints nothing while it works unless `-v` is given.
 
 When the connection to the server drops, `rex forward new` reconnects and carries on with the same blocks. TCP connections that were open when it dropped are reset.
 
 A forward whose block is closed, for example with `rex forward close`, stops. `rex forward new` exits once it has no forwards left. If the session is destroyed, it exits with status 3, as for a session that does not exist.
 
-A `rex forward new` that is killed leaves its forwards' blocks behind. Setting up the same forward again from this machine takes over its block instead of making a new one, so running the same command again works. A `-R` forward on port 0 always gets a new port. Blocks that a client on another machine may still come back for are left alone.
+A `rex forward new` that is killed leaves its forwards' blocks behind. Setting up the same forward again from this machine takes over its block instead of making a new one, so running the same command again works. A `-R` forward on port 0 always gets a new port. A socket on the server is recognized by its path as you typed it, so type it the same way. Blocks that a client on another machine may still come back for are left alone.
 
 | Flag | Description |
 | --- | --- |
-| `-L, --local stringArray` | Listen here on port and connect to host:hostport from the server. |
-| `-R, --remote stringArray` | Listen on the server on port and connect to host:hostport from here. |
+| `-L, --local stringArray` | Listen here on port or socket and connect to host:hostport or socket from the server. |
+| `-R, --remote stringArray` | Listen on the server on port or socket and connect to host:hostport or socket from here. |
 | `-s, --session string` | Keep the forwards' blocks in session SESSION. |
 
 ### `rex forward open [flags] (URL | [host:]port | BLOCK)`
@@ -353,15 +361,38 @@ Clients address what they send to the server rather than to the target's own nam
 | `-p, --port PORT` | Listen on PORT; 0 picks a free port. |
 | `-s, --session string` | Keep the forward's block in session SESSION. |
 
+### `rex forward ssh-agent`
+
+Forward this machine's SSH agent to a session's terminals.
+
+Forward this machine's SSH agent to the terminals in a session, so that ssh and git there can use your keys without the keys leaving this machine. It is like ssh `-A`.
+
+Every Rex terminal has an SSH_AUTH_SOCK of its own. While `rex forward` ssh-agent runs, that socket leads to your agent in every terminal in the session, including terminals that were already open. You do not need to restart a shell or set anything in it. When the command stops, the terminals go back to the agent of the machine the server runs on, if it has one.
+
+The agent forwarded is the one SSH_AUTH_SOCK names where you run the command. Use `--agent` to forward another socket, such as gpg-agent's ssh socket.
+
+The forward is a tunnel block in the session chosen with `--session`, or the default session, and only that session's terminals use it. A terminal in a window that is moved to another session uses that session's agent from then on. `rex forward ls` lists the forward, and `rex forward close` stops it.
+
+`rex forward ssh-agent` runs in the foreground like `rex forward new`, until it is interrupted. If it is killed, programs in the session find an agent that does not answer until you run it again, which takes the forward over, or close it with `rex forward close`. A session has one forwarded agent at a time, and the newest wins: a second `rex forward ssh-agent`, from this machine or another, replaces the first, which stops.
+
+Anyone who can act as the account the server runs as can use your agent while the forward is up, as with ssh `-A`. They cannot read your keys.
+
+A shell profile that sets SSH_AUTH_SOCK itself replaces the terminal's own, and the forward does not reach that shell. Neither this machine nor the server may run Windows.
+
+| Flag | Description |
+| --- | --- |
+| `--agent string` | Forward the agent listening on socket PATH instead of the one SSH_AUTH_SOCK names. |
+| `-s, --session string` | Forward the agent to the terminals in session SESSION. |
+
 ### `rex forward ls`
 
 List forwards.
 
 List the forwards in a session: the tunnel blocks that `rex forward new` and other clients create.
 
-STATE is active while the client carrying the forward is connected, away while it is disconnected but may come back, and orphaned once nothing carries it, for example after its `rex forward new` was killed. An orphaned forward that listens on the server still accepts connections, which then time out, so `rex forward ls` warns about orphans; close them with `rex forward close`.
+STATE is active while the client carrying the forward is connected, away while it is disconnected but may come back, and orphaned once nothing carries it, for example after its `rex forward new` was killed. An orphaned forward that listens on the server keeps its port or socket and ends every connection to it at once, so `rex forward ls` warns about orphans; close them with `rex forward close`.
 
-DIRECTION shows where the forward listens and where it connects from: client -&gt; server is a `-L` forward, and server -&gt; client is a `-R` one. A field the client did not report shows -.
+DIRECTION shows where the forward listens and where it connects from: client -&gt; server is a `-L` forward, and server -&gt; client is a `-R` one. LISTEN and CONNECT each show an address and port, or the path of a Unix socket. A field the client did not report shows -.
 
 | Flag | Description |
 | --- | --- |
@@ -492,7 +523,7 @@ Create a session.
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
+| `--env NAME` | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--window string` | Label for the first window. |
 | `--json` | Output the created session as JSON. |
 
@@ -560,7 +591,7 @@ Create a window in the selected session. The new window becomes active by defaul
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
 | `--interactive` | Also read the shell's interactive startup files, such as ~/.zshrc. |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
+| `--env NAME` | Set NAME=VALUE, or copy NAME from this shell (repeatable, saved with the terminal, not for secrets). |
 | `--focus` | Make the new window active (`--focus=false` leaves the current window active). Defaults to `true`. |
 | `--json` | Output the created window as JSON. |
 
@@ -1104,7 +1135,7 @@ If nothing reads the server's output any more, for example because tee exited wh
 | `--tailscale-advertise-tag TAG` | Advertise ACL TAG (tag:name) when `--tailscale` enrolls the node (repeatable). |
 | `--log-format FORMAT` | Write server logs as FORMAT: text or json. Defaults to `text`. |
 | `--log-level LEVEL` | Log at LEVEL and above: debug, info, warn, or error (default info, or debug if `-v` is given without this flag). |
-| `--log-max-size SIZE` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Empty the log file on stderr before it grows past SIZE, such as 50MiB (0 disables). |
+| `--log-max-size SIZE` | Empty the log file on stderr before it grows past SIZE, such as 50MiB (0 disables). |
 
 ### `rex server start`
 
