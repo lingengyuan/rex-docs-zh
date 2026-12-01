@@ -1,10 +1,12 @@
 # Rex 官方文档页面清单，与 llms.txt 保持一致。
-# 新增页面时，在对应章节末尾追加，然后运行 tools/fetch.sh。
+# 新增页面时，在对应章节末尾追加，然后运行 tools/sync.py。
 installation
+features/session-restore
 customize/config
 customize/keyboard-shortcuts
 customize/key-sequences
 customize/key-modes
+customize/resume-rules
 customize/actions
 customize/custom-ui
 automate/cli
@@ -14,6 +16,7 @@ automate/lua-events
 automate/shell-scripting
 automate/server-api
 build/program-status
+build/program-resume
 reference/cli
 reference/api
 reference/mac-actions
