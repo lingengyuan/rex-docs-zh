@@ -574,9 +574,125 @@ If the reload changes the host list, such as by adding or removing a `rex.host` 
 
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
 
+### `server.pairing.close`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Stop new devices from asking to pair. Paired devices stay paired.
+
+After the call, no new device can ask to pair, and the last link stops working. A device that was waiting for an answer is told that the window closed. Paired devices stay paired and connected.
+
+If no window is open, the call changes nothing, so calling it again is safe.
+
+If no device is paired, pairing then turns off. The result may still show `state` as `on`, and `server.status` reports `off` soon after.
+
+If the server can't pair devices, the call fails with `not_supported`.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
+### `server.pairing.confirm`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Pair the device that asked to pair, once it shows the same code.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | Yes | The device_id of the request to confirm, from the pairing status. |
+
+Take `device_id` from `pairing.request` in the status. Confirm only after the person has checked that the device shows the same `code`. Anyone who saw the link can ask to pair, and the device chose its own name.
+
+Confirming pairs the device and closes the window, so `open_until` is left out of the result. The device can reach the server from then on.
+
+If no device with that ID is waiting, the call fails with `not_found`. The device may have given up, or the window may have closed.
+
+If `device_id` is missing or isn't a device ID, the call fails with `bad_request`. A device ID is `nodekey:` followed by 64 hex digits.
+
+If the server can't save its list of paired devices, the call fails with `conflict`, and the device keeps waiting.
+
+If the server can't pair devices, the call fails with `not_supported`.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
+### `server.pairing.open`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Let one new device ask to pair with the server, and get the pairing link to show it.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `name` |  | What the link calls this server, such as Studio. The device saves the server under this name. If left out, the server uses the machine's host name. Longer than 64 bytes is cut. |
+
+Show `link` as a QR code, or copy it to the new device. It holds a one-time token. Don't log it, and don't save it.
+
+Every call returns a new link, and an earlier link stops working. A device that was waiting for an answer is dropped.
+
+A device can use the link to ask to pair until `pairing.open_until`, five minutes after the call. The owner then has to confirm the device with `server.pairing.confirm`. Confirming one device closes the window, so a link pairs one device.
+
+`name` is what the link calls the server. The device saves the server under it. If it is left out, the server uses the machine's host name. The server removes control characters and cuts a name longer than 64 bytes.
+
+If pairing isn't running, the call starts it, and answers once the link is ready. That can take up to 30 seconds, so allow the call that long. If pairing can't come online, the call fails with `timeout` after 30 seconds, or sooner with `conflict`, and the message says why.
+
+No event reports later changes. To see a device ask to pair, call `server.status` again, such as once a second until `pairing.open_until`.
+
+If the server can't pair devices, the call fails with `not_supported`.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
+### `server.pairing.reject`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Turn away the device that asked to pair.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | Yes | The device_id of the request to reject, from the pairing status. |
+
+Take `device_id` from `pairing.request` in the status. The device is told that the owner turned it away, and can't ask again with the same key during this window.
+
+The window stays open until `open_until`, so another device, such as the person's own, can still ask. Close it with `server.pairing.close`.
+
+If no device with that ID is waiting, the call fails with `not_found`.
+
+If `device_id` is missing or isn't a device ID, the call fails with `bad_request`.
+
+If the server can't pair devices, the call fails with `not_supported`.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
+### `server.pairing.remove`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Unpair a device, so that it can no longer reach the server.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | Yes | The id of the device to unpair, from the pairing status. |
+
+Take `device_id` from the `id` of a device in `pairing.devices`.
+
+The server takes the device off its list, and then closes every connection the device has open. The device can't reach the server again unless it pairs again.
+
+If no device is left and no window is open, pairing then turns off. The result may still show `state` as `on`, and `server.status` reports `off` soon after.
+
+If no device with that ID is paired, the call fails with `not_found`.
+
+The call works while pairing is off or still starting, too. The device can't reach the server after that, even once pairing comes online.
+
+If the server can't read or save its list of paired devices, the call fails with `conflict`.
+
+If `device_id` is missing or isn't a device ID, the call fails with `bad_request`.
+
+If the server can't pair devices, the call fails with `not_supported`.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
 ### `server.status`
 
-Get the server's identity, session count, configuration, and Tailscale status.
+Get the server's identity, session count, configuration, and Tailscale and pairing status.
 
 Two servers report the same `host_id` only when they see the same files, as two servers run by one user on one machine usually do. If the values differ, or either one is missing, assume the servers don't share files. The value means nothing else.
 
@@ -585,6 +701,8 @@ Two servers report the same `host_id` only when they see the same files, as two 
 A client that saved a keymap can compare `config.hash` and `instance_id` with the values it saved. If either differs, call `client.keymap` again.
 
 Later changes to `tailscale` arrive as `tailscale_status_changed` events, which only connections that called `session.attach_all` or `session.bootstrap` receive.
+
+`pairing` appears only for a caller that connected through the server's Unix socket or named pipe, because only those callers may manage pairing. Every other caller, such as one over built-in Tailscale or a paired device, gets no `pairing`, just as on a server that can't pair devices. No event reports changes to it, so call `server.status` again to see them. It never holds the pairing link.
 
 ### `server.stop`
 
