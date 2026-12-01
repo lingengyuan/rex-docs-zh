@@ -1,8 +1,12 @@
 # Rex 官方文档中文译文目录
 
-本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 33 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
+本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 36 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
 
 - [安装](installation.md)
+
+## Features（功能）
+
+1. [会话恢复](features/session-restore.md)
 
 ## Customize（自定义）
 
@@ -10,8 +14,9 @@
 2. [快捷键](customize/keyboard-shortcuts.md)
 3. [按键序列](customize/key-sequences.md)
 4. [按键模式](customize/key-modes.md)
-5. [自定义操作](customize/actions.md)
-6. [自定义 UI](customize/custom-ui.md)
+5. [恢复规则](customize/resume-rules.md)
+6. [自定义操作](customize/actions.md)
+7. [自定义 UI](customize/custom-ui.md)
 
 ## Automate（自动化）
 
@@ -25,6 +30,7 @@
 ## Build for Rex（面向 Rex 开发）
 
 1. [程序状态协议（OSC 7501）](build/program-status.md)
+2. [程序恢复协议（OSC 7577）](build/program-resume.md)
 
 ## References（参考）
 

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：6ce677d2c62c（抓取于 2026-11-28）
+> 原文版本：4f3aea8b4d47（抓取于 2026-12-01）
 
 # 服务端 API
 
@@ -574,9 +574,125 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 
+### `server.pairing.close`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+阻止新设备请求配对。已配对的设备保持配对状态。
+
+调用后，新设备无法请求配对，最近生成的链接随即失效。正在等待应答的设备会收到配对窗口已关闭的通知。已配对的设备保持配对和连接状态。
+
+若没有打开任何配对窗口，调用不改变任何内容，因此可以安全地重复调用。
+
+若没有任何已配对的设备，配对随后会关闭。结果中的 `state` 可能仍显示为 `on`，稍后 `server.status` 会报告 `off`。
+
+若服务端无法配对设备，调用失败并返回 `not_supported`。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
+### `server.pairing.confirm`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+确认请求配对的设备，前提是该设备显示相同的验证码。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `device_id` | 是 | 要确认的配对请求的设备 ID，来自配对状态。 |
+
+`device_id` 取自状态中的 `pairing.request`。只有在用户核对设备显示的 `code` 一致后才能确认。任何看到链接的人都能请求配对，设备名称也由该设备自行选择。
+
+确认后设备完成配对，配对窗口随之关闭，因此结果中不包含 `open_until`。此后该设备可以访问服务端。
+
+若没有使用该 ID 的设备在等待，调用失败并返回 `not_found`。该设备可能已放弃等待，或者配对窗口已关闭。
+
+若缺少 `device_id` 或其不是设备 ID，调用失败并返回 `bad_request`。设备 ID 由 `nodekey:` 后跟 64 个十六进制数字组成。
+
+若服务端无法保存已配对设备列表，调用失败并返回 `conflict`，该设备继续等待。
+
+若服务端无法配对设备，调用失败并返回 `not_supported`。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
+### `server.pairing.open`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+允许一台新设备请求与服务端配对，并返回用于展示的配对链接。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `name` |  | 链接中显示的服务端名称，如 Studio。设备会以该名称保存服务端。省略此项时，服务端使用本机的主机名。超过 64 字节的部分会被截断。 |
+
+将 `link` 显示为二维码，或复制到新设备。其中包含一次性令牌。不要记录到日志，也不要保存。
+
+每次调用都会返回新链接，此前的链接随即失效。正在等待应答的设备会被移出等待队列。
+
+设备可以在 `pairing.open_until` 之前使用链接请求配对，该时间为调用后五分钟。之后需由所有者通过 `server.pairing.confirm` 确认该设备。确认一台设备会关闭配对窗口，因此一个链接只能配对一台设备。
+
+`name` 是链接中显示的服务端名称。设备会以该名称保存服务端。省略此项时，服务端使用本机的主机名。服务端会移除控制字符，并截断超过 64 字节的名称。
+
+若配对未在运行，调用会启动配对，并在链接就绪后返回应答。这最长可能需要 30 秒，请为调用预留足够时间。若配对无法上线，调用在 30 秒后失败并返回 `timeout`，也可能更早失败并返回 `conflict`，错误消息会说明原因。
+
+没有事件报告后续变化。要查看是否有设备请求配对，请再次调用 `server.status`，例如每秒一次，直到 `pairing.open_until` 为止。
+
+若服务端无法配对设备，调用失败并返回 `not_supported`。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
+### `server.pairing.reject`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+拒绝请求配对的设备。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `device_id` | 是 | 要拒绝的配对请求的设备 ID，来自配对状态。 |
+
+`device_id` 取自状态中的 `pairing.request`。服务端会告知该设备已被所有者拒绝，且该设备在当前配对窗口内无法再使用同一密钥请求配对。
+
+配对窗口会保持打开直到 `open_until`，因此其他设备（例如用户自己的设备）仍可请求配对。若要关闭，请调用 `server.pairing.close`。
+
+若没有使用该 ID 的设备在等待，调用失败并返回 `not_found`。
+
+若缺少 `device_id` 或其不是设备 ID，调用失败并返回 `bad_request`。
+
+若服务端无法配对设备，调用失败并返回 `not_supported`。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
+### `server.pairing.remove`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+取消设备配对，使其无法再访问服务端。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `device_id` | 是 | 要取消配对的设备 ID，来自配对状态。 |
+
+`device_id` 取自 `pairing.devices` 中某台设备的 `id`。
+
+服务端会将该设备从列表中移除，然后关闭该设备的所有连接。该设备必须重新配对，否则无法再次访问服务端。
+
+若没有剩余设备且没有打开配对窗口，配对随后会关闭。结果中的 `state` 可能仍显示为 `on`，稍后 `server.status` 会报告 `off`。
+
+若没有使用该 ID 的已配对设备，调用失败并返回 `not_found`。
+
+即使配对已关闭或仍在启动中，调用同样有效。此后该设备无法访问服务端，即使配对随后上线。
+
+若服务端无法读取或保存已配对设备列表，调用失败并返回 `conflict`。
+
+若缺少 `device_id` 或其不是设备 ID，调用失败并返回 `bad_request`。
+
+若服务端无法配对设备，调用失败并返回 `not_supported`。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
 ### `server.status`
 
-获取服务端的标识、会话计数、配置及 Tailscale 状态。
+获取服务端的标识、会话计数、配置，以及 Tailscale 和配对状态。
 
 两个服务端仅在其能够访问相同文件时才会报告相同的 `host_id`，正如单个用户在一台机器上运行的两个服务端通常那样。若值不相同或任一缺失，应假定服务端之间不共享文件。该值不具有其他含义。
 
@@ -585,6 +701,8 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 保存了按键映射的客户端可以将其保存的值与 `config.hash` 和 `instance_id` 进行比对。若有任何不同，请重新调用 `client.keymap`。
 
 后续对 `tailscale` 的变更会作为 `tailscale_status_changed` 事件送达，只有调用了 `session.attach_all` 或 `session.bootstrap` 的连接才能接收该事件。
+
+`pairing` 仅对通过服务端 Unix 套接字或命名管道连接的调用方出现，因为只有这些调用方可以管理配对。其他所有调用方（例如通过内置 Tailscale 连接的调用方或已配对的设备）都收不到 `pairing`，与无法配对设备的服务端上的情况相同。没有事件报告其变化，因此请再次调用 `server.status` 查看。它绝不包含配对链接。
 
 ### `server.stop`
 

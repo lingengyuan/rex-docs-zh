@@ -45,7 +45,7 @@ rex.set("resume.trust.codex", false)
 
 设置项名称是以点分隔的键，便于配置嵌套值。值可以是布尔值、数字、字符串或表，具体类型取决于所配置的设置项键。
 
-目前设置项仅用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md)，但未来版本的 Rex 将会使用同一套接口来管理所有通用设置。
+目前设置项仅用于[恢复规则](resume-rules.md)，但未来版本的 Rex 将会使用同一套接口来管理所有通用设置。
 
 如果当前版本的 Rex 不认识某个设置项，只会发出警告而非报错，因此同一份配置文件可以兼容新旧版本。
 

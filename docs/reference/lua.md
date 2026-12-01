@@ -293,7 +293,7 @@ local title = rex.block.call(terminal, "title", {}).title
 
 ## 设置
 
-参见[设置](../customize/config.md#设置)和[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md)。
+参见[设置](../customize/config.md#设置)和[恢复规则](../customize/resume-rules.md)。
 
 ### `rex.set(key, value)`
 
@@ -309,7 +309,7 @@ rex.set("resume.trust.claude.dir", "~/code")
 
 ### `rex.match.uuid`
 
-匹配 UUID 的匹配器。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
+匹配 UUID 的匹配器。目前仅适用于[恢复规则](../customize/resume-rules.md#添加规则)。
 
 ```lua
 rex.match.uuid { prefix = "T-" }
@@ -325,13 +325,13 @@ rex.match.uuid { prefix = "T-" }
 
 ### `rex.match.id`
 
-匹配标识符的匹配器（定义为 1 到 128 个字母、数字和下划线）。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
+匹配标识符的匹配器（定义为 1 到 128 个字母、数字和下划线）。目前仅适用于[恢复规则](../customize/resume-rules.md#添加规则)。
 
 它接受与 [`rex.match.uuid`](#rexmatchuuid) 相同的选项，例如 `rex.match.id { prefix = "ses_" }`。
 
 ### `rex.match.name`
 
-匹配名称的匹配器，例如 `my-proj`、`1234.tty.host` 或 `deploy/web`。名称由 1 到 255 个字母、数字以及 `_ . - @ : /` 组成，必须以字母、数字或 `_` 开头，且绝不能包含 `/.`。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
+匹配名称的匹配器，例如 `my-proj`、`1234.tty.host` 或 `deploy/web`。名称由 1 到 255 个字母、数字以及 `_ . - @ : /` 组成，必须以字母、数字或 `_` 开头，且绝不能包含 `/.`。目前仅适用于[恢复规则](../customize/resume-rules.md#添加规则)。
 
 名称绝不能是标志、绝对路径，或类似 `./x`、`../x` 的路径。若要匹配文件，请使用会检查文件所在位置的 [`rex.match.under(dir)`](#rexmatchunderdir)。
 
@@ -339,13 +339,13 @@ rex.match.uuid { prefix = "T-" }
 
 ### `rex.match.any`
 
-匹配任意一个非空且不以 `-` 开头的参数的匹配器。仅适用于带有 `detect = true` 的恢复规则。参见[检测程序](https://www.superlogical.com/rex/docs/customize/resume-rules.md#detecting-programs)。
+匹配任意一个非空且不以 `-` 开头的参数的匹配器。仅适用于带有 `detect = true` 的恢复规则。参见[识别程序](../customize/resume-rules.md#识别程序)。
 
 如果未设置 `detect` 的规则使用了它，该规则会被跳过并发出警告，因为会上报状态的程序可能会在其位置放入任意内容。
 
 ### `rex.match.under(dir)`
 
-匹配位于 `dir` 内部的绝对路径（不包括 `dir` 本身）的匹配器。`dir` 必须为绝对路径或以 `~` 开头。目前仅适用于[恢复规则](https://www.superlogical.com/rex/docs/customize/resume-rules.md#adding-a-rule)。
+匹配位于 `dir` 内部的绝对路径（不包括 `dir` 本身）的匹配器。`dir` 必须为绝对路径或以 `~` 开头。目前仅适用于[恢复规则](../customize/resume-rules.md#添加规则)。
 
 在带有 `detect = true` 的规则中，当相对路径与程序工作目录拼接后位于 `dir` 内部时，它也会匹配该相对路径。
 

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：99e6eef3e57d（抓取于 2026-11-30）
+> 原文版本：2f547094acad（抓取于 2026-12-01）
 
 # CLI 命令
 
@@ -19,7 +19,7 @@
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
+| `--env NAME` | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--window string` | 第一个窗口的标签。 |
 | `--json` | 将创建的会话以 JSON 格式输出。 |
 
@@ -54,7 +54,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置，�
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
+| `--env NAME` | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--label TEXT` | 将新块的标签设置为 TEXT。 |
 | `--focus` | 聚焦新块。默认为 `true`。 |
 | `--json` | 将创建结果以 JSON 格式输出。 |
@@ -91,7 +91,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
+| `--env NAME` | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--label TEXT` | 将新块的标签设置为 TEXT。 |
 | `--focus` | 聚焦新块。默认为 `true`。 |
 | `--json` | 将创建结果以 JSON 格式输出。 |
@@ -232,8 +232,6 @@ rex capture -s build -w 2
 
 ### `rex open URL|FILE...`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 在 Rex 客户端所在的机器上打开 URL 和文件。
 
 在运行 Rex 客户端的电脑上打开 URL 和文件。
@@ -262,7 +260,7 @@ rex capture -s build -w 2
 
   `rex cp` `-r` ./site web:/var/www/
 
-只能有一侧位于服务端上：要么所有源路径都在服务端，要么目标路径在服务端。服务端上的路径除非是绝对路径，否则相对于该服务端上的主目录；开头的 ~ 也表示主目录。传给服务端的通配符模式请加上引号，以免被本地 Shell 提前展开。模式支持 *、? 和 [...]，复制目录需要 `-r`。
+只能有一侧位于服务端上：要么所有源路径都在服务端，要么目标路径在服务端。服务端上的路径除非是绝对路径，否则相对于该服务端上的主目录；开头的 ~ 也表示主目录。在 Windows 服务端上，:/C:/data 即 C:\data，与 URL file:///C:/data 中的写法相同；:\data 则是主目录所在驱动器根目录下的 data。传给服务端的通配符模式请加上引号，以免被本地 Shell 提前展开。模式支持 *、? 和 [...]，复制目录需要 `-r`。
 
 目标路径遵循 cp 的规则。如果目标是目录，源内容会复制到该目录内部。否则只能有一个源路径，并将其重命名为目标名称。文件会覆盖同名文件。已存在的目录会执行合并，未发送的文件会保留原样。如果源或目标一侧是文件而另一侧是目录，复制会在任何改动发生前中止。
 
@@ -278,13 +276,13 @@ rex capture -s build -w 2
 
 ### `rex forward`
 
-转发 TCP 端口。
+转发 TCP 端口和 Unix 套接字。
 
-### `rex forward new (-L|-R) [bind_address:]port:host:hostport...`
+### `rex forward new (-L|-R) ([bind_address:]port|socket):(host:hostport|socket)...`
 
-转发端口直至中断。
+转发端口和套接字直至中断。
 
-通过 Rex 服务端转发 TCP 连接，类似于 ssh `-L` 和 ssh `-R`。
+通过 Rex 服务端转发 TCP 连接和 Unix 套接字，类似于 ssh `-L` 和 ssh `-R`。
 
 `-L`（“客户端端口；服务端网络”）[bind_address:]port:host:hostport 在本机监听 &lt;port&gt;，并将每个本地连接从服务端连接到 &lt;host&gt;:&lt;hostport&gt;。
 
@@ -292,18 +290,28 @@ rex capture -s build -w 2
 
 绑定地址默认为 127.0.0.1；使用 * 代表所有网络接口。端口 0 将选择空闲端口。可按需多次指定 `-L` 和 `-R` 以创建多个转发。它们均由当前进程管理并具有相同的生命周期。
 
+转发的两端都可以用 Unix 套接字代替端口。包含斜杠的部分就是套接字的路径：
+
+  `-L` /tmp/docker.sock:/var/run/docker.sock   本机套接字连到服务端套接字   `-L` 8080:/run/app.sock                      本机端口连到服务端套接字   `-R` '~/agent.sock':$SSH_AUTH_SOCK           服务端套接字连到本机套接字   `-R` /run/app.sock:localhost:3000            服务端套接字连到本机端口
+
+本机上的路径可以相对，开头的 ~/ 表示本机的主目录。服务端上的路径必须是绝对路径或以 ~/ 开头，该 ~/ 是服务端运行账号的主目录。以 ~/ 开头的服务端路径位于参数开头时必须加引号，如 `-R` 示例那样：未加引号的 ~ 位于参数开头时，Shell 会将其展开为本机的主目录。路径中不能包含冒号。
+
+转发监听的套接字会以仅所有者可连接的方式创建，并自动创建上层缺失的目录；转发关闭时该套接字会被删除。如果路径上已有一个无人监听的套接字（例如被终止的程序留下的），转发会替换它。正在使用的套接字或其他任何文件会保持原样，转发则失败。转发连接的套接字可以等到建立连接时才存在。
+
+运行 Windows 的机器不支持 Unix 套接字，无论它位于转发的哪一端。Windows 机器仍可承载 TCP 那一端。
+
 每个转发都是通过 `--session` 选择的会话（或默认会话）中的隧道块。`rex forward new` 在前台运行直至中断，然后关闭其块。运行期间除非指定 `-v`，否则不打印任何内容。
 
 当与服务端的连接断开时，`rex forward new` 会重新连接并继续使用相同的块。断开时处于打开状态的 TCP 连接会被重置。
 
 若转发对应的块被关闭（例如通过 `rex forward close`），该转发将停止。一旦没有剩余转发，`rex forward new` 便会退出。若会话被销毁，它会以状态码 3 退出，与会话不存在时相同。
 
-被终止的 `rex forward new` 会留下其转发对应的块。从同一台机器再次建立相同的转发时，会接管该块而非新建一个，因此重新运行相同的命令即可继续使用。端口为 0 的 `-R` 转发始终会分配新端口。其他机器上的客户端仍可能回来使用的块会保持原样。
+被终止的 `rex forward new` 会留下其转发对应的块。从同一台机器再次建立相同的转发时，会接管该块而非新建一个，因此重新运行相同的命令即可继续使用。端口为 0 的 `-R` 转发始终会分配新端口。服务端上的套接字按你输入时的路径识别，因此请保持相同的写法。其他机器上的客户端仍可能回来使用的块会保持原样。
 
 | 选项 | 说明 |
 | --- | --- |
-| `-L, --local stringArray` | 在本机监听 port 并从服务端连接到 host:hostport。 |
-| `-R, --remote stringArray` | 在服务端监听 port 并从本机连接到 host:hostport。 |
+| `-L, --local stringArray` | 在本机监听端口或套接字，并从服务端连接到 host:hostport 或套接字。 |
+| `-R, --remote stringArray` | 在服务端监听端口或套接字，并从本机连接到 host:hostport 或套接字。 |
 | `-s, --session string` | 将转发对应的块保留在会话 SESSION 中。 |
 
 ### `rex forward open [flags] (URL | [host:]port | BLOCK)`
@@ -351,15 +359,38 @@ rex capture -s build -w 2
 | `-p, --port PORT` | 监听 PORT；0 会选择空闲端口。 |
 | `-s, --session string` | 将转发对应的块保留在会话 SESSION 中。 |
 
+### `rex forward ssh-agent`
+
+将本机的 SSH agent 转发到会话的终端。
+
+将本机的 SSH agent 转发到某个会话中的终端，使那里的 ssh 和 git 可以使用你的密钥，而密钥不必离开本机。这类似于 ssh `-A`。
+
+每个 Rex 终端都有自己的 SSH_AUTH_SOCK。在 `rex forward ssh-agent` 运行期间，该套接字在会话的所有终端中都会指向你的 agent，包括已经打开的终端。无需重启 Shell，也无需在其中设置任何内容。命令停止后，各终端会回到服务端所在机器的 agent（如果该机器有的话）。
+
+转发的 agent 是运行该命令处 SSH_AUTH_SOCK 指定的那个。使用 `--agent` 可转发其他套接字，例如 gpg-agent 的 ssh 套接字。
+
+该转发是 `--session` 选择的会话（或默认会话）中的隧道块，只有该会话的终端会使用它。窗口被移动到其他会话后，其中的终端从那时起使用该会话的 agent。`rex forward ls` 会列出该转发，`rex forward close` 会停止它。
+
+`rex forward ssh-agent` 像 `rex forward new` 一样在前台运行，直到被中断。如果它被终止，会话中的程序会发现 agent 不再响应，直到你再次运行该命令接管该转发，或用 `rex forward close` 关闭它。一个会话同一时间只有一个转发的 agent，最新的优先：第二个 `rex forward ssh-agent`（无论来自本机还是其他机器）会替换第一个，第一个随即停止。
+
+转发运行期间，任何能以服务端运行账号身份操作的人都可以使用你的 agent，与 ssh `-A` 相同。他们无法读取你的密钥。
+
+自行设置 SSH_AUTH_SOCK 的 Shell 配置文件会覆盖终端自带的设置，该转发对此类 Shell 无效。本机和服务端都不能运行 Windows。
+
+| 选项 | 说明 |
+| --- | --- |
+| `--agent string` | 转发监听 socket PATH 的 agent，而非 SSH_AUTH_SOCK 指定的 agent。 |
+| `-s, --session string` | 将 agent 转发到会话 SESSION 中的终端。 |
+
 ### `rex forward ls`
 
 列出转发。
 
 列出会话中的转发：由 `rex forward new` 及其他客户端创建的隧道块。
 
-STATE（状态）在承载转发的客户端连接时为 active（活跃），断开连接但可能重新连回时为 away（离开），在没有任何客户端承载时（例如其 `rex forward new` 被杀死后）为 orphaned（孤立）。在服务端监听的孤立转发仍会接受连接，随后这些连接将超时，因此 `rex forward ls` 会对孤立转发发出警告；可使用 `rex forward close` 关闭它们。
+STATE（状态）在承载转发的客户端连接时为 active（活跃），断开连接但可能重新连回时为 away（离开），在没有任何客户端承载时（例如其 `rex forward new` 被杀死后）为 orphaned（孤立）。在服务端监听的孤立转发会保留其端口或套接字，并立即结束发往它的每个连接，因此 `rex forward ls` 会对孤立转发发出警告；可使用 `rex forward close` 关闭它们。
 
-DIRECTION（方向）显示转发监听的位置及其连接来源：client -> server 为 `-L` 转发，server -> client 为 `-R` 转发。客户端未报告的字段显示为 -。
+DIRECTION（方向）显示转发监听的位置及其连接来源：client -> server 为 `-L` 转发，server -> client 为 `-R` 转发。LISTEN 和 CONNECT 各自显示地址与端口，或 Unix 套接字的路径。客户端未报告的字段显示为 -。
 
 | 选项 | 说明 |
 | --- | --- |
@@ -491,7 +522,7 @@ rex swap c2a9f3 1bc2a9
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
+| `--env NAME` | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--window string` | 第一个窗口的标签。 |
 | `--json` | 将创建的会话以 JSON 格式输出。 |
 
@@ -559,7 +590,7 @@ rex session move build --index 99
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
 | `--interactive` | 同时读取 Shell 的交互式启动文件（如 ~/.zshrc）。 |
-| `--env NAME` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
+| `--env NAME` | 设置 NAME=VALUE，或从当前 Shell 复制 NAME（可重复指定，随终端一同保存，不适用于机密信息）。 |
 | `--focus` | 将新窗口设为活动窗口（`--focus=false` 保持当前窗口为活动状态）。默认为 `true`。 |
 | `--json` | 将创建的窗口以 JSON 格式输出。 |
 
@@ -1105,7 +1136,7 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | `--tailscale-advertise-tag TAG` | 在 `--tailscale` 注册节点时通告 ACL TAG（tag:name）（可重复指定）。 |
 | `--log-format FORMAT` | 将服务端日志写入为 FORMAT：text 或 json。默认为 `text`。 |
 | `--log-level LEVEL` | 记录 LEVEL 及以上级别的日志：debug、info、warn 或 error（默认为 info；若未指定此标志但传入了 `-v`，则为 debug）。 |
-| `--log-max-size SIZE` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在标准错误输出中的日志文件超过 SIZE（例如 50MiB）之前将其清空（0 表示禁用）。 |
+| `--log-max-size SIZE` | 在标准错误输出中的日志文件超过 SIZE（例如 50MiB）之前将其清空（0 表示禁用）。 |
 
 ### `rex server start`
 

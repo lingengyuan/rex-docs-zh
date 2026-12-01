@@ -229,7 +229,7 @@ rex server install --user -- --env NAME
 
 终端的 `TERM` 会被设置为 `xterm-256color`，且 `rex terminfo setup` 在 Windows 上会被拒绝执行。关闭终端会立即终止其中的所有进程。
 
-在服务端重启后，终端可以恢复其在 PowerShell、`cmd.exe`、nushell 或 Git Bash 中运行的程序。有关恢复内容的说明，参见[会话恢复](https://www.superlogical.com/rex/docs/features/session-restore.md#resuming-on-windows)。
+在服务端重启后，终端可以恢复其在 PowerShell、`cmd.exe`、nushell 或 Git Bash 中运行的程序。有关恢复内容的说明，参见[会话恢复](../features/session-restore.md#在-windows-上恢复)。
 
 ## Windows 上不可用的功能
 
