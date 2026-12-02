@@ -44,6 +44,46 @@ def read_pages() -> list[str]:
     return pages
 
 
+def insert_pages(pages: list[str], new_items: list[str]) -> list[str]:
+    """将新页面按目录前缀插入到对应分组末尾；无同前缀时追加到列表末尾。"""
+    result = list(pages)
+    known = set(result)
+    for item in new_items:
+        if item in known:
+            continue
+        prefix = item.split("/", 1)[0] if "/" in item else ""
+        insert_idx = len(result)
+        if prefix:
+            for idx, existing in enumerate(result):
+                if "/" in existing and existing.split("/", 1)[0] == prefix:
+                    insert_idx = idx + 1
+        result.insert(insert_idx, item)
+        known.add(item)
+    return result
+
+
+def write_pages(pages: list[str]) -> None:
+    comments = []
+    if PAGES_FILE.exists():
+        for line in PAGES_FILE.read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith("#"):
+                comments.append(line)
+            else:
+                break
+    PAGES_FILE.write_text("\n".join(comments + pages) + "\n", encoding="utf-8")
+
+
+def discover_linked_pages(contents: list[bytes], known: set[str]) -> list[str]:
+    """从已抓取的 Markdown 内容中发现站内 .md 链接指向但尚未收录的页面。"""
+    found: set[str] = set()
+    for raw in contents:
+        text = raw.decode("utf-8", errors="ignore")
+        for match in PAGE_LINK.findall(text):
+            if match not in known:
+                found.add(match)
+    return sorted(found)
+
+
 def read_manifest() -> dict[str, tuple[str, str]]:
     entries: dict[str, tuple[str, str]] = {}
     if not MANIFEST.exists():
@@ -140,6 +180,8 @@ def main() -> int:
     added: list[tuple[str, str]] = []
     errors: list[tuple[str, str]] = []
     entries: dict[str, tuple[str, str]] = {}
+    fetched_contents: list[bytes] = []
+    fetched_ok_pages: set[str] = set()
     fetched_ok = 0
 
     for page in pages:
@@ -149,9 +191,14 @@ def main() -> int:
             errors.append((page, str(exc)))
             if page in old:
                 entries[page] = old[page]
+            local_path = ORIGINALS / f"{page}.md"
+            if local_path.exists():
+                fetched_contents.append(local_path.read_bytes())
             continue
 
         fetched_ok += 1
+        fetched_ok_pages.add(page)
+        fetched_contents.append(data)
         sha = hashlib.sha256(data).hexdigest()
         previous = old.get(page)
         if previous and previous[0] == sha:
@@ -169,6 +216,49 @@ def main() -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
 
+    # 发现并抓取新增页面（来自 llms.txt 以及已抓取正文中的站内 .md 链接）
+    known_pages = set(pages)
+    llms_new = sorted(remote - known_pages) if remote else []
+    linked_candidates = discover_linked_pages(fetched_contents, known_pages | remote)
+
+    discovered_data: dict[str, bytes] = {}
+    pending_new_pages: list[str] = []
+
+    for page in llms_new:
+        try:
+            data = fetch(f"{BASE}/{page}.md")
+        except Exception as exc:  # noqa: BLE001
+            errors.append((page, str(exc)))
+            pending_new_pages.append(page)
+            continue
+        discovered_data[page] = data
+
+    for page in linked_candidates:
+        try:
+            data = fetch(f"{BASE}/{page}.md")
+        except Exception:  # noqa: BLE001
+            # 正文里可能引用尚未上线的页面，404 时静默跳过
+            continue
+        if data.strip():
+            discovered_data[page] = data
+
+    if args.dry_run:
+        new_pages = sorted(set(pending_new_pages) | set(discovered_data))
+    else:
+        if discovered_data:
+            pages = insert_pages(pages, sorted(discovered_data))
+            write_pages(pages)
+            for page in sorted(discovered_data):
+                data = discovered_data[page]
+                sha = hashlib.sha256(data).hexdigest()
+                added.append((page, sha))
+                entries[page] = (sha, fetched_at)
+                fetched_ok_pages.add(page)
+                path = ORIGINALS / f"{page}.md"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+        new_pages = pending_new_pages
+
     if not args.dry_run:
         lines = ["# page\tsha256\tfetched_at"]
         for page in pages:
@@ -177,8 +267,7 @@ def main() -> int:
                 lines.append(f"{page}\t{sha}\t{stamp}")
         MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    new_pages = sorted(remote - set(pages)) if remote else []
-    removed = sorted(set(pages) - remote) if remote else []
+    removed = sorted((set(pages) - remote) - fetched_ok_pages) if remote else []
     findings = bool(changed or added or new_pages or removed or errors or llms_error)
 
     if args.report:
