@@ -57,7 +57,7 @@ This page lists every action in the Rex for Mac command palette. Use the name to
 | <span id="action-session-previous" data-entry="Previous Session"></span>Previous Session | `session.previous` <span hidden>cycle session back</span> |  |
 | <span id="action-session-rename" data-entry="Rename Session"></span>Rename Session | `session.rename` <span hidden>rename session name title</span> |  |
 | <span id="action-session-close" data-entry="Close Session"></span>Close Session | `session.close` <span hidden>close kill destroy delete session</span> |  |
-| <span id="action-session-undo-close" data-entry="Undo Close"></span>Undo Close Reopens the pane you closed most recently. Repeat to reopen the one before. | `session.undo_close` <span hidden>undo close reopen restore closed pane split tab</span> |  <span hidden>Default shortcut:</span>`shift+cmd+t` |
+| <span id="action-session-undo-close" data-entry="Undo Close"></span>Undo Close Reopens the pane you closed most recently. Repeat to reopen the one before. | `session.undo_close` <span hidden>undo close reopen restore closed pane split tab last</span> |  <span hidden>Default shortcut:</span>`shift+cmd+t` |
 | <span id="action-session-refresh" data-entry="Refresh Sessions"></span>Refresh Sessions | `session.refresh` <span hidden>reload sync sessions</span> |  <span hidden>Default shortcut:</span>`cmd+r` |
 | <span id="action-session-collapse" data-entry="Collapse Session"></span>Collapse Session | `session.collapse` <span hidden>collapse fold hide session sidebar tabs</span> |  |
 | <span id="action-session-expand" data-entry="Expand Session"></span>Expand Session | `session.expand` <span hidden>expand unfold show open session sidebar tabs</span> |  |

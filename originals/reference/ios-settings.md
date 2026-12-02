@@ -87,6 +87,17 @@ Manage saved hosts, their connections, port forwards, and the shell each one sta
 | --- | --- |
 | <span id="setting-remote-hosts-ssh-key" data-entry="SSH Key"></span>SSH Key | Create or import the key Rex logs in to ssh:// hosts with, and the host keys it trusts. <span hidden>In Settings &gt; Remote Hosts.</span> <span hidden>ssh, key, private key, public key, authorized_keys, secure enclave, import, passphrase, ed25519, ecdsa, host key, fingerprint, known hosts, trust</span> |
 
+## Tailscale
+
+Sign in to Rex’s built-in Tailscale to reach tailnet hosts without the Tailscale app, see its account and connection, or sign out. In Settings > Tailscale. <span hidden>tailnet, vpn, wireguard, magicdns, ts.net, sign in, sign out, log out, account, relay, derp, peers, connections</span>
+
+| Setting | Description |
+| --- | --- |
+| <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale | Once signed in, turn Rex’s built-in Tailscale off or back on. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
+| <span id="setting-tailscale-route-through-other-vpns" data-entry="Route Through Other VPNs"></span>Route Through Other VPNs | Send the built-in Tailscale’s traffic through another VPN or proxy app. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, system routing, corporate vpn</span> |
+| <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server | See which control server the built-in Tailscale signs in with, such as Headscale. Sign out and back in to change it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
+| <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname | Choose the name the built-in Tailscale asks for, used to generate its Tailscale address. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
+
 ## Developer Mode
 
 Developer · Show advanced settings for networking and the terminal. In Settings > Developer Mode. <span hidden>developer, debug, diagnostics</span>

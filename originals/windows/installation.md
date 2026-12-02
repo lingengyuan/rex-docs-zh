@@ -35,7 +35,7 @@ Every installation scenario installs `rex.exe` and puts it on your PATH,
 but **does not automatically start a server or install a Windows Service.**
 You must do this manually with `rex server install` after Rex is installed.
 
-Pick a way to install Rex. WinGet is the recommended way.
+Pick a way to install Rex. WinGet (MSI) is the recommended way.
 
 {:else}
 {/if}
@@ -124,11 +124,11 @@ All packages have the same set of files:
 
 Each way of installing puts them in its own folder:
 
+- **WinGet (MSI)** and **MSI** put them in `%ProgramFiles%\Rex Server`, and
+  add it to the system PATH.
 - **WinGet** puts them in a folder under
   `%LocalAppData%\Microsoft\WinGet\Packages` whose name starts with
   `Superlogical.RexServer.Preview_`, and adds it to your user PATH.
-- **MSI** puts them in `%ProgramFiles%\Rex Server`, and adds it to the
-  system PATH.
 - **Zip** leaves them in the folder you extract it into. Add that folder to
   your user PATH yourself.
 
