@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-actions
-> 原文版本：09cfba0087f0（抓取于 2026-11-28）
+> 原文版本：1869fbedd6d3（抓取于 2026-12-02）
 
 # Mac 操作
 
@@ -55,7 +55,7 @@
 | <span id="action-session-previous" data-entry="Previous Session"></span>Previous Session（上一个会话） | `session.previous` <span hidden>cycle session back</span> |  |
 | <span id="action-session-rename" data-entry="Rename Session"></span>Rename Session（重命名会话） | `session.rename` <span hidden>rename session name title</span> |  |
 | <span id="action-session-close" data-entry="Close Session"></span>Close Session（关闭会话） | `session.close` <span hidden>close kill destroy delete session</span> |  |
-| <span id="action-session-undo-close" data-entry="Undo Close"></span>Undo Close（撤销关闭） 重新打开最近关闭的窗格。重复执行可继续重新打开更早关闭的窗格。 | `session.undo_close` <span hidden>undo close reopen restore closed pane split tab</span> |  <span hidden>默认快捷键：</span>`shift+cmd+t` |
+| <span id="action-session-undo-close" data-entry="Undo Close"></span>Undo Close（撤销关闭） 重新打开最近关闭的窗格。重复执行可继续重新打开更早关闭的窗格。 | `session.undo_close` <span hidden>undo close reopen restore closed pane split tab last</span> |  <span hidden>默认快捷键：</span>`shift+cmd+t` |
 | <span id="action-session-refresh" data-entry="Refresh Sessions"></span>Refresh Sessions（刷新会话） | `session.refresh` <span hidden>reload sync sessions</span> |  <span hidden>默认快捷键：</span>`cmd+r` |
 | <span id="action-session-collapse" data-entry="Collapse Session"></span>Collapse Session（折叠会话） | `session.collapse` <span hidden>collapse fold hide session sidebar tabs</span> |  |
 | <span id="action-session-expand" data-entry="Expand Session"></span>Expand Session（展开会话） | `session.expand` <span hidden>expand unfold show open session sidebar tabs</span> |  |

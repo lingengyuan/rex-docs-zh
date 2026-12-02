@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：2f547094acad（抓取于 2026-12-01）
+> 原文版本：2b5a552299d6（抓取于 2026-12-02）
 
 # CLI 命令
 
@@ -41,7 +41,7 @@
 
 COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置，因此 profile 变量与 PATH 生效，而别名（alias）不生效。对于通过交互式配置添加 PATH 的程序，使用 `--interactive` 同时读取该配置（如 ~/.zshrc）。使用 `--shell` 选择其他 Shell，或使用 `--shell=none` 直接启动 COMMAND。
 
-默认情况下，Rex 将该块置于新窗口中。使用 `--split` 将其置于现有块旁。使用 `--focus=false` 保持活动窗口不变。指定 `--wait` 时，Rex 会输出创建结果，然后等待并返回终端子进程的退出状态码。
+默认情况下，Rex 将该块置于新窗口中。使用 `--split` 将其置于现有块旁。使用 `--focus=false` 保持活动窗口不变。指定 `--wait` 时，Rex 会输出创建结果，然后等待并返回终端子进程的退出状态码，即使该状态码与 Rex 自身用于报错的状态码相同（例如命令行错误返回 2）。命令行错误会在 Rex 输出创建结果之前中止执行。
 
 | 选项 | 说明 |
 | --- | --- |
@@ -78,7 +78,7 @@ rex run --shell=none -- /opt/tool/bin/x
 
 COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。使用 `--interactive` 同时读取该配置，使用 `--shell` 选择其他 Shell，或使用 `--shell=none` 直接启动 COMMAND。
 
-默认情况下，Rex 会拆分当前焦点的块并将新块置于其右侧。使用 `-b` BLOCK 选择其他锚点，或使用 `--split` 选择其他方向。使用 `--focus=false` 保持当前焦点不变。指定 `--wait` 时，Rex 会输出创建结果，然后等待并返回终端子进程的退出状态码。使用 `rex run` 则将块置于新窗口中。
+默认情况下，Rex 会拆分当前焦点的块并将新块置于其右侧。使用 `-b` BLOCK 选择其他锚点，或使用 `--split` 选择其他方向。使用 `--focus=false` 保持当前焦点不变。指定 `--wait` 时，Rex 会输出创建结果，然后等待并返回终端子进程的退出状态码，即使该状态码与 Rex 自身用于报错的状态码相同（例如命令行错误返回 2）。命令行错误会在 Rex 输出创建结果之前中止执行。使用 rex run 则将块置于新窗口中。
 
 | 选项 | 说明 |
 | --- | --- |
@@ -240,11 +240,15 @@ rex capture -s build -w 2
 
   `rex open` https://example.com/login   `rex open` report.pdf ../notes.md
 
-指向 localhost 的链接会先被转发，因此它会访问本机而不是打开该链接的电脑。这使得 `rex open` 可以作为 `$BROWSER` 使用，用于通过本地端口页面登录的工具。
+指向 localhost 的链接会先被转发，因此它会访问本机而不是打开该链接的电脑。这使得 `rex open` 可以作为 `$BROWSER` 使用，用于通过本地端口页面登录的工具。部分工具将 `$BROWSER` 视作单个程序名称，而不是带参数的命令。对于此类工具，rex 也安装为了 `rex-open`，即单个名称形式的 `rex open`：
+
+  export BROWSER=rex-open
 
 如果参数在本机上对应一个文件，则按文件处理；其他任何以 scheme（如 `https:` 或 `mailto:`）开头的参数则按 URL 处理。
 
 用于打开它们的应用按以下顺序选择：`--client` 或 `REX_CLIENT` 指定的客户端、拥有 `rex open` 所在块的客户端、拥有默认窗口焦点块的客户端，或唯一连接到服务端的应用。若同时连接了多个应用且上述条件均无法确定，请使用 `--client` 指定一个。传入 `-v` 可查看最终使用了哪个应用及其原因。
+
+除非已经设置了 BROWSER，否则 Rex 终端会为其启动的程序将 BROWSER 设为 rex-open。若要让终端保持 BROWSER 原样，请在服务端环境中设置 `REX_BROWSER=off`。
 
 ### `rex cp [-r] SOURCE... DEST`
 
@@ -989,7 +993,7 @@ rex events --json | jq -c 'select(.type == "session_created")'
 
 默认情况下，wait 一直运行直至目标结束或服务端断开连接。使用 `--for` 限制等待时间。全局选项 `--timeout` 仍限制连接和服务端单独的 API 请求，但不限制事件传递。指定 `--json` 时，命令将结束等待的载荷输出为一行 JSON。
 
-如果 Rex 无法确定终端子进程的退出状态码，wait 返回 1。超过 255 的状态码按模 256 取模，以匹配 Shell 的行为。
+如果 Rex 无法确定终端子进程的退出状态码，wait 返回 1。超过 255 的状态码按模 256 取模，以匹配 Shell 的行为。即使子进程的退出状态码与 Rex 自身用于报错的状态码相同（例如命令行错误返回 2），也会直接返回该子进程的状态码。指定 `--json` 时，命令行错误不会向标准输出写入任何内容，而子进程退出则会输出其载荷。
 
 目标可以是 ID、标签、ID 后缀，或窗口基于 1 的位置。如果目标匹配多种类型的资源，请使用完整 ID 来选择预期资源。
 
@@ -1750,7 +1754,7 @@ HOST 为已记录的拼写形式，不区分大小写。运行 “rex terminfo h
 
 Rex 会向每个 Agent 安装两项内容：Skill 用于指导 Agent 如何使用 rex 命令；Hook（在支持 Hook 的 Agent 中）会在每次会话开始时告知 Agent 其当前运行的 Rex 会话和终端。两者在 Agent 每次使用时均从 rex 命令获取其文本，因此升级 Rex 也会同步更新向 Agent 提供的内容。
 
-每个账户运行一次 “rex skill setup”，并运行 “rex skill status” 查看已安装的内容。
+运行 “rex skill setup” 进行安装，并运行 “rex skill status” 查看已安装的内容。setup 会使用每个 Agent 的环境变量所指定的配置目录，例如 Claude Code 的 CLAUDE_CONFIG_DIR 或 Codex 的 CODEX_HOME。如果你为某个 Agent 使用了多个配置目录，请为每个目录分别运行一次 setup。
 
 ### `rex skill status`
 
@@ -1780,9 +1784,9 @@ Rex 会向每个 Agent 安装两项内容：Skill 用于指导 Agent 如何使�
 
 Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一个目录，该目录仅写入一次。Hook 会添加到每个 Agent 的设置文件中，设置文件的其余部分保持原样。部分 Agent 在运行新 Hook 之前会提示你进行确认，命令输出会说明具体操作方法。
 
-每个账户运行一次该命令。重复运行是安全的，并会更新由较旧版本 Rex 安装的任何内容。
+每个 Agent 的文件都会写入其环境变量（如 Claude Code 的 CLAUDE_CONFIG_DIR 或 Codex 的 CODEX_HOME）所指定的配置目录；若未设置该变量，则写入该 Agent 的默认目录。如果你为某个 Agent 使用了多个配置目录，请将该变量设为对应目录并为每个目录分别运行一次 setup。重复运行 setup 是安全的，且会更新旧版本 Rex 安装的任何内容。
 
-传入 `--session-naming` 可让 Agent 根据其任务命名会话。全新配置默认关闭该选项，再次运行 setup 将保持已安装的选择，除非显式传入该标志。
+传入 `--session-naming` 可让 Agent 根据其任务命名会话。首次配置默认关闭该选项。若再次运行 setup 时未传入该标志，每个 Agent 会保留其已有配置，而新加入的 Agent 在已配置的 Agent 选项一致时会沿用该选择。传入 `--session-naming` 或 `--session-naming=false` 可一次为所有 Agent 统一设置该选项。
 
 如果已安装名为 rex 的 Skill 且非 Rex 所安装，命令将保留该 Skill 并报告冲突。使用 `--force` 可强制替换它。
 

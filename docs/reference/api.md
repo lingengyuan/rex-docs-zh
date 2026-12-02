@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：4f3aea8b4d47（抓取于 2026-12-01）
+> 原文版本：950b865cc502（抓取于 2026-12-02）
 
 # 服务端 API
 
@@ -576,8 +576,6 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 
 ### `server.pairing.close`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 阻止新设备请求配对。已配对的设备保持配对状态。
 
 调用后，新设备无法请求配对，最近生成的链接随即失效。正在等待应答的设备会收到配对窗口已关闭的通知。已配对的设备保持配对和连接状态。
@@ -591,8 +589,6 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 
 ### `server.pairing.confirm`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 确认请求配对的设备，前提是该设备显示相同的验证码。
 
@@ -615,8 +611,6 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 
 ### `server.pairing.open`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 允许一台新设备请求与服务端配对，并返回用于展示的配对链接。
 
@@ -642,8 +636,6 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 
 ### `server.pairing.reject`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 拒绝请求配对的设备。
 
 | 字段 | 必需 | 说明 |
@@ -663,8 +655,6 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 
 ### `server.pairing.remove`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 取消设备配对，使其无法再访问服务端。
 

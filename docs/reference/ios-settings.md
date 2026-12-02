@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-settings
-> 原文版本：2d904a36a602（抓取于 2026-11-29）
+> 原文版本：eab935a14c63（抓取于 2026-12-02）
 
 # iOS 设置
 
@@ -84,6 +84,17 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-remote-hosts-ssh-key" data-entry="SSH Key"></span>SSH Key（SSH 密钥） | 创建或导入 Rex 登录 `ssh://` 主机所用的密钥，以及其受信任的主机密钥。<span hidden>In Settings &gt; Remote Hosts.</span> <span hidden>ssh, key, private key, public key, authorized_keys, secure enclave, import, passphrase, ed25519, ecdsa, host key, fingerprint, known hosts, trust</span> |
+
+## Tailscale
+
+登录 Rex 内置的 Tailscale 即可无需 Tailscale 应用而访问 tailnet 主机、查看其账户和连接状态或退出登录。位于“设置”>“Tailscale”。 <span hidden>tailnet, vpn, wireguard, magicdns, ts.net, sign in, sign out, log out, account, relay, derp, peers, connections</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale（使用内置 Tailscale） | 登录后，关闭或重新开启 Rex 内置的 Tailscale。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
+| <span id="setting-tailscale-route-through-other-vpns" data-entry="Route Through Other VPNs"></span>Route Through Other VPNs（通过其他 VPN 路由） | 将内置 Tailscale 的流量通过其他 VPN 或代理应用路由。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, system routing, corporate vpn</span> |
+| <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server（控制服务器） | 查看内置 Tailscale 登录所用的控制服务器（例如 Headscale）。退出后重新登录可更改该设置。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
+| <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname（首选主机名） | 选择内置 Tailscale 请求的主机名，用于生成其 Tailscale 地址。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
 
 ## 开发者模式
 

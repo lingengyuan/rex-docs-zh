@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/windows/installation
-> 原文版本：9a86ad799ac0（抓取于 2026-11-24）
+> 原文版本：759de401ebb5（抓取于 2026-12-02）
 
 # 在 Windows 上安装
 
@@ -23,7 +23,7 @@ Rex 目前尚未进行代码签名，因此在测试阶段，Windows 可能会�
 
 每种安装方式都会安装 `rex.exe` 并将其添加至 PATH 中，但**不会自动启动服务端或安装 Windows 服务。** 在安装 Rex 之后，必须使用 `rex server install` 手动执行此操作。
 
-请选择一种安装方式。推荐使用 WinGet。
+请选择一种安装方式。推荐使用 WinGet (MSI)。
 
 <span id="winget"></span>**WinGet**
 
@@ -77,8 +77,8 @@ Rex 面向三个通道发布，每个通道均有独立的 WinGet 软件包：
 
 不同的安装方式会将它们放置在各自对应的文件夹中：
 
+- **WinGet (MSI)** 和 **MSI** 将其放在 `%ProgramFiles%\Rex Server` 中，并将该目录添加至系统 PATH。
 - **WinGet** 将其放在 `%LocalAppData%\Microsoft\WinGet\Packages` 下以 `Superlogical.RexServer.Preview_` 开头的文件夹中，并将该目录添加至用户 PATH。
-- **MSI** 将其放在 `%ProgramFiles%\Rex Server` 中，并将该目录添加至系统 PATH。
 - **Zip** 将其留在你解压的目标文件夹中。请自行将该文件夹添加至用户 PATH。
 
 ## 卸载 Rex

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：ac6c54cb5454（抓取于 2026-11-28）
+> 原文版本：79b562038394（抓取于 2026-12-02）
 
 # Mac 设置
 
@@ -296,13 +296,16 @@
 | <span id="setting-typography-line-height" data-entry="Line height"></span>Line height（行高） | 增加或减少终端各行之间的间距。<span hidden>In Settings &gt; Terminal &gt; Typography.</span> <span hidden>cell height, line spacing, leading, adjust-cell-height, ghostty, spacing, taller, compact</span> |
 
 ### 高级字体设置（Advanced Font Settings）
-调整字符间距、连字、粗体与斜体、合成字形、平滑度以及回退字体。从“版式”下的“高级字体设置”打开。位于“设置”>“终端”>“Advanced Font Settings”。 <span hidden>advanced font settings, advanced typography, advanced font options, advanced fonts, font rendering, text rendering, font options</span>
+调整字符间距、连字、粗体与斜体、各自字面、合成字形、平滑度以及回退字体。从“版式”下的“高级字体设置”打开。位于“设置”>“终端”>“Advanced Font Settings”。 <span hidden>advanced font settings, advanced typography, advanced font options, advanced fonts, font rendering, text rendering, font options</span>
 
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-advanced-font-settings-character-spacing" data-entry="Character spacing"></span>Character spacing（字符间距） | 以像素或百分比紧缩或加宽终端字符间距。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>letter spacing, kerning, tracking, cell width, adjust-cell-width, ghostty, maple mono, tighter, wider, pixels, percentage</span> |
 | <span id="setting-advanced-font-settings-ligatures" data-entry="Ligatures"></span>Ligatures（连字） | 将如 `-&gt;` 和 `!=` 等字符组合连接为单个符号。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>font features, font-feature, calt, liga, arrows, operators, fira code, jetbrains mono</span> |
 | <span id="setting-advanced-font-settings-render-bold-and-italic" data-entry="Render bold and italic"></span>Render bold and italic（渲染粗体与斜体） | 绘制粗体和斜体文本、仅绘制其中之一，或两者均不绘制。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>font-style-bold, font-style-italic, disable bold, no bold, never bold, disable italic, no italic, never italic, upright, bold face, italic face, font weight, regular, both, bold only, italic only, neither, bold, italic, ghostty</span> |
+| <span id="setting-advanced-font-settings-bold-face" data-entry="Bold face"></span>Bold face（粗体字面） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择用于绘制粗体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>bold style, bold font, bold weight, heavy, semibold, style name, automatic, missing bold, operator mono, ghostty</span> |
+| <span id="setting-advanced-font-settings-italic-face" data-entry="Italic face"></span>Italic face（斜体字面） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择用于绘制斜体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>italic style, italic font, oblique, cursive, style name, automatic, missing italic, ghostty</span> |
+| <span id="setting-advanced-font-settings-bold-italic-face" data-entry="Bold italic face"></span>Bold italic face（粗斜体字面） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择用于绘制粗斜体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>bold italic style, bold oblique, style name, automatic, missing bold italic, ghostty</span> |
 | <span id="setting-advanced-font-settings-force-bold-and-italic-styles" data-entry="Force bold and italic styles"></span>Force bold and italic styles（强制粗体与斜体样式） | 对不包含原生字形的字体使用合成粗体与斜体渲染。仅对缺少对应字形的字体显示。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>font-synthetic-style, synthetic style, synthesize, synthesized, pseudo bold, pseudo italic, fake bold, faux bold, fake italic, faux italic, oblique, slant, slanted, outline, emboldened, missing bold, missing italic, pixel font, bitmap font, monaco, ghostty</span> |
 | <span id="setting-advanced-font-settings-font-smoothing" data-entry="Font smoothing"></span>Font smoothing（字体平滑） | 平滑终端文本的边缘。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>antialiasing, anti aliasing, text rendering, sharp, font-thicken, thicken</span> |
 | <span id="setting-advanced-font-settings-fallback-fonts" data-entry="Fallback fonts"></span>Fallback fonts（回退字体） | 按优先顺序选择用于显示终端字体中缺失字符的回退字体。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>fallback, font fallback, font-family, missing glyphs, missing characters, symbols, icons, nerd font, cjk, chinese, japanese, korean, emoji, font order, ghostty</span> |
