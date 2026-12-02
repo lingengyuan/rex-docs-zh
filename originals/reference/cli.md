@@ -43,7 +43,7 @@ Run a command in a new terminal block.
 
 COMMAND runs through your login shell's environment but not its interactive configuration, so profile variables and PATH apply and aliases do not. Use `--interactive` to read that configuration too, such as ~/.zshrc, for a program whose directory is added to PATH there. Use `--shell` to pick another shell, or `--shell=none` to start COMMAND directly.
 
-By default, Rex places the block in a new window. Use `--split` to place it beside an existing block. Use `--focus=false` to preserve the active window. With `--wait`, Rex writes the creation result, then waits and returns the terminal child's exit status.
+By default, Rex places the block in a new window. Use `--split` to place it beside an existing block. Use `--focus=false` to preserve the active window. With `--wait`, Rex writes the creation result, then waits and returns the terminal child's exit status, even when it matches one Rex uses for its own errors, such as 2 for a bad command line. A bad command line stops Rex before it writes the creation result.
 
 | Flag | Description |
 | --- | --- |
@@ -80,7 +80,7 @@ Create a terminal block for a shell or command.
 
 A COMMAND runs through your login shell's environment but not its interactive configuration. Use `--interactive` to read that configuration too, `--shell` to pick another shell, or `--shell=none` to start COMMAND directly.
 
-By default, Rex splits the focused block and places the new block on its right. Use `-b` BLOCK to select another anchor or `--split` to choose another direction. Use `--focus=false` to preserve the current focus. With `--wait`, Rex writes the creation result, then waits and returns the terminal child's exit status. Use `rex run` to place the block in a new window.
+By default, Rex splits the focused block and places the new block on its right. Use `-b` BLOCK to select another anchor or `--split` to choose another direction. Use `--focus=false` to preserve the current focus. With `--wait`, Rex writes the creation result, then waits and returns the terminal child's exit status, even when it matches one Rex uses for its own errors, such as 2 for a bad command line. A bad command line stops Rex before it writes the creation result. Use rex run to place the block in a new window.
 
 | Flag | Description |
 | --- | --- |
@@ -242,11 +242,15 @@ Each argument is a URL or the path of a file on this machine. A URL opens in the
 
   `rex open` https://example.com/login   `rex open` report.pdf ../notes.md
 
-A link to localhost is forwarded first, so it reaches this machine rather than the computer that opens it. That makes `rex open` usable as $BROWSER for a tool that signs in through a page on a local port.
+A link to localhost is forwarded first, so it reaches this machine rather than the computer that opens it. That makes `rex open` usable as $BROWSER for a tool that signs in through a page on a local port. Some tools take $BROWSER as the name of one program rather than a command with arguments. For those, rex is also installed as rex-open, which is `rex open` under a single name:
+
+  export BROWSER=rex-open
 
 An argument that names a file here is a file. Anything else that starts with a scheme, such as https: or mailto:, is a URL.
 
 The app that opens them is, in order: the client `--client` or REX_CLIENT names, the client that owns the block `rex open` runs in, the client that owns the focused block of the default window, or the only app connected to the server. With several apps connected and none of those to choose by, name one with `--client`. Pass `-v` to see which app was used and why.
+
+A Rex terminal sets BROWSER to rex-open for the programs it starts, unless BROWSER is already set. To have terminals leave BROWSER alone, set REX_BROWSER=off in the server's environment.
 
 ### `rex cp [-r] SOURCE... DEST`
 
@@ -988,7 +992,7 @@ For a terminal block, wait returns the child process's exit status. It does not 
 
 By default, wait runs until the target ends or the server disconnects. Use `--for` to limit the wait. The global `--timeout` still limits connections and individual API requests, but it does not limit event delivery. With `--json`, the command writes the payload that ended the wait as one line of JSON.
 
-If Rex cannot determine a terminal child's exit status, wait returns 1. Statuses above 255 are reduced modulo 256 to match shell behavior.
+If Rex cannot determine a terminal child's exit status, wait returns 1. Statuses above 255 are reduced modulo 256 to match shell behavior. A child's status is returned even when it matches one Rex uses for its own errors, such as 2 for a bad command line. With `--json`, a bad command line writes nothing to stdout, while a child's exit writes its payload.
 
 Targets may be IDs, labels, ID suffixes, or a window's one-based position. If a target matches more than one resource kind, use a full ID to select the intended resource.
 
@@ -1744,7 +1748,7 @@ Set up agents such as Claude Code and Codex to use Rex.
 
 Rex installs two things into each agent. A skill teaches the agent how to use the rex command. A hook, in agents that support hooks, tells the agent at the start of each session which Rex session and terminal it is running in. Both get their text from the rex command each time the agent uses them, so upgrading Rex also updates what agents are told.
 
-Run "rex skill setup" once per account, and "rex skill status" to see what is installed.
+Run "rex skill setup" to install them, and "rex skill status" to see what is installed. Setup uses the config directory that each agent's environment variable names, such as CLAUDE_CONFIG_DIR for Claude Code or CODEX_HOME for Codex. If you use more than one config directory for an agent, run setup once for each.
 
 ### `rex skill status`
 
@@ -1769,9 +1773,9 @@ Install Rex's skill and hooks into the agents found on this machine, or into the
 
 The skill goes into each agent's skill directory. Some agents share a directory, and it is written once. Hooks are added to each agent's settings file, and the rest of the file is left as it was. Some agents ask you to approve a new hook before they run it, and the output says how.
 
-Run this once per account. Running it again is safe, and updates anything an older Rex installed.
+Each agent's files go into the config directory that its environment variable names, such as CLAUDE_CONFIG_DIR for Claude Code or CODEX_HOME for Codex, or into the agent's default directory when the variable is not set. If you use more than one config directory for an agent, run setup once for each, with the variable set to that directory. Running setup again is safe, and updates anything an older Rex installed.
 
-Pass `--session-naming` to have agents name the session after their task. A new setup leaves that off, and running setup again keeps the choice already installed unless you pass the flag.
+Pass `--session-naming` to have agents name the session after their task. A first setup leaves it off. When you run setup again without the flag, each agent keeps the choice it was set up with, and a newly added agent follows the agents already set up if they agree. Pass `--session-naming` or `--session-naming=false` to set the choice for every agent at once.
 
 If a skill named rex is already installed and Rex did not install it, it is left alone and reported as a conflict. Use `--force` to replace it.
 

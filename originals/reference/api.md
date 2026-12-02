@@ -576,8 +576,6 @@ The server accepts this method only over its local Unix socket, or its named pip
 
 ### `server.pairing.close`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Stop new devices from asking to pair. Paired devices stay paired.
 
 After the call, no new device can ask to pair, and the last link stops working. A device that was waiting for an answer is told that the window closed. Paired devices stay paired and connected.
@@ -591,8 +589,6 @@ If the server can't pair devices, the call fails with `not_supported`.
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
 
 ### `server.pairing.confirm`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Pair the device that asked to pair, once it shows the same code.
 
@@ -615,8 +611,6 @@ If the server can't pair devices, the call fails with `not_supported`.
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
 
 ### `server.pairing.open`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Let one new device ask to pair with the server, and get the pairing link to show it.
 
@@ -642,8 +636,6 @@ The server accepts this method only over its local Unix socket, or its named pip
 
 ### `server.pairing.reject`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Turn away the device that asked to pair.
 
 | Field | Required | Description |
@@ -663,8 +655,6 @@ If the server can't pair devices, the call fails with `not_supported`.
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
 
 ### `server.pairing.remove`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Unpair a device, so that it can no longer reach the server.
 
