@@ -461,7 +461,7 @@ class TestCLIExecution(unittest.TestCase):
         data = json.loads(res.stdout)
         self.assertTrue(data["all_passed"])
         self.assertEqual(data["total_checks"], data["passed_checks"] + data["failed_checks"])
-        self.assertEqual(data["total_checks"], 31 * 6 + 1)
+        self.assertEqual(data["total_checks"], 34 * 6 + 1)
         self.assertGreater(data["passed_checks"], 0)
         self.assertEqual(data["failed_checks"], 0)
 

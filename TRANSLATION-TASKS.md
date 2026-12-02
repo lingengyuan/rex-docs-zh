@@ -1,6 +1,6 @@
 # 翻译任务清单
 
-剩余 0 篇，进度 31 / 31。每篇的路径由页面名决定：
+剩余 0 篇，进度 34 / 34。每篇的路径由页面名决定：
 
 - 原文：`originals/<页面>.md`
 - 译文：`docs/<页面>.md`
@@ -8,12 +8,17 @@
 
 规范见 [TRANSLATION.md](TRANSLATION.md)。完成一篇后勾选对应条目。
 
-## Customize（5）
+## Features（1）
+
+- [x] `features/session-restore` — [原文](https://www.superlogical.com/rex/docs/features/session-restore) — 版本 `9531de24f9a6`
+
+## Customize（6）
 
 - [x] `customize/config` — [原文](https://www.superlogical.com/rex/docs/customize/config) — 版本 `e348e37dc78b`
 - [x] `customize/keyboard-shortcuts` — [原文](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts) — 版本 `4a48aaa5db26`
 - [x] `customize/key-sequences` — [原文](https://www.superlogical.com/rex/docs/customize/key-sequences) — 版本 `948e67da2d21`
 - [x] `customize/key-modes` — [原文](https://www.superlogical.com/rex/docs/customize/key-modes) — 版本 `34a6bcda7099`
+- [x] `customize/resume-rules` — [原文](https://www.superlogical.com/rex/docs/customize/resume-rules) — 版本 `6c342aeae76d`
 - [x] `customize/actions` — [原文](https://www.superlogical.com/rex/docs/customize/actions) — 版本 `42768f1a7391`
 
 ## Automate（6）
@@ -25,9 +30,10 @@
 - [x] `automate/shell-scripting` — [原文](https://www.superlogical.com/rex/docs/automate/shell-scripting) — 版本 `e23665fce370`
 - [x] `automate/server-api` — [原文](https://www.superlogical.com/rex/docs/automate/server-api) — 版本 `6e3111864904`
 
-## Build for Rex（1）
+## Build for Rex（2）
 
 - [x] `build/program-status` — [原文](https://www.superlogical.com/rex/docs/build/program-status) — 版本 `9b3f32f6e539`
+- [x] `build/program-resume` — [原文](https://www.superlogical.com/rex/docs/build/program-resume) — 版本 `6d98401b3c0e`
 
 ## References（9）
 

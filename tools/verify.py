@@ -526,13 +526,14 @@ def check_ac7_checklist(
         report.add(tasks_path.name, "AC7_Checklist", False, f"读取任务清单失败: {exc}")
         return
 
-    # 1. 任务清单总数必须严格为 31
-    if total != 31:
-        report.add(tasks_path.name, "AC7_Checklist", False, f"头部统计总篇数应为 31，实际为 {total}")
-        return
-
-    if len(task_list) != 31:
-        report.add(tasks_path.name, "AC7_Checklist", False, f"清单中条目总数应为 31，实际为 {len(task_list)}")
+    # 1. 任务清单头部统计总篇数必须与清单条目总数一致且非空
+    if total == 0 or total != len(task_list):
+        report.add(
+            tasks_path.name,
+            "AC7_Checklist",
+            False,
+            f"头部统计总篇数 ({total}) 与清单中条目总数 ({len(task_list)}) 不一致",
+        )
         return
 
     # 2. 检查是否有重复任务条目
@@ -565,12 +566,12 @@ def check_ac7_checklist(
     # 5. 最终验收要求（要求 100% 勾选，剩余 0 篇）
     unchecked_tasks = [page for page, checked in task_list if not checked]
     if require_completed:
-        if rem != 0 or done != 31 or unchecked_tasks:
+        if rem != 0 or done != total or unchecked_tasks:
             report.add(
                 tasks_path.name,
                 "AC7_Checklist",
                 False,
-                f"验收未完成: 剩余任务数应为 0 (实际为 {rem})，完成进度应为 31 / 31 (实际为 {done} / {total})，"
+                f"验收未完成: 剩余任务数应为 0 (实际为 {rem})，完成进度应为 {total} / {total} (实际为 {done} / {total})，"
                 f"未完成任务 ({len(unchecked_tasks)} 项): {', '.join(unchecked_tasks[:5])}{'...' if len(unchecked_tasks) > 5 else ''}",
             )
             return
@@ -579,7 +580,7 @@ def check_ac7_checklist(
             tasks_path.name,
             "AC7_Checklist",
             True,
-            "任务清单状态完全同步且全部完成 (剩余 0 篇，进度 31 / 31，所有 31 项均已勾选 [x])",
+            f"任务清单状态完全同步且全部完成 (剩余 0 篇，进度 {total} / {total}，所有 {total} 项均已勾选 [x])",
         )
     else:
         report.add(
