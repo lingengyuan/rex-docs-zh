@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：79b562038394（抓取于 2026-12-02）
+> 原文版本：4fe925637104（抓取于 2026-12-03）
 
 # Mac 设置
 
@@ -106,7 +106,34 @@
 | <span id="setting-appearance-color-scheme" data-entry="Color scheme"></span>Color scheme（配色方案） | 选择自动、浅色或深色材质的实时预览。自动模式会跟随系统外观。<span hidden>In Settings &gt; Interface &gt; Appearance.</span> <span hidden>colour, light, dark, auto, automatic, system, night mode, cards</span> |
 | <span id="setting-appearance-interface-style" data-entry="Interface style"></span>Interface style（界面样式） | 预览带有当前主题色调的玻璃或经典材质，并选择表面样式。<span hidden>In Settings &gt; Interface &gt; Appearance.</span> <span hidden>glass, classic, liquid glass, material, native, system, modern, opaque, translucent, cards</span> |
 | <span id="setting-appearance-tint-with-theme" data-entry="Tint with theme"></span>Tint with theme（随主题着色） | 将所选主题的颜色应用到界面各表面。<span hidden>In Settings &gt; Interface &gt; Appearance.</span> <span hidden>tint, theme colors, theme colours, palette, themed, blended, blend theme, use theme</span> |
-| <span id="setting-appearance-use-glass-for-panes" data-entry="Use glass for panes"></span>Use glass for panes（窗格使用玻璃材质） | 在玻璃界面样式下可用：在窗口和标签页材质的基础上，为窗格添加玻璃效果。<span hidden>In Settings &gt; Interface &gt; Appearance.</span> <span hidden>pane glass, no glass, remove glass, liquid glass, pane material, transparency</span> |
+
+### 高级自定义（Advanced Customization）
+
+开启窗口透明度、模糊和非活动外观选项，或使用内置样式。从“外观”下的“高级自定义”打开。位于“设置”>“界面”>“Advanced Customization”。 <span hidden>advanced customization, customize appearance, advanced, custom</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-advanced-customization-enable-advanced-customization" data-entry="Enable advanced customization"></span>Enable advanced customization（启用高级自定义） | 应用窗口背景和非活动窗口选项，或关闭它们以使用内置样式。<span hidden>In Settings &gt; Interface &gt; Advanced Customization.</span> <span hidden>advanced, customization, customize, custom appearance, built-in styles, enable advanced customization, default styles, reset appearance, on, off</span> |
+
+### 覆盖窗口外观（Override Window Appearance）
+
+选择桌面透过窗口显示的程度、模糊强度、饱和度和亮度，以及窗口在非活动时是否变化。从“外观”下的“高级自定义”打开。位于“设置”>“界面”>“Override Window Appearance”。 <span hidden>window background, advanced customization, customize appearance, ghostty, desktop, inactive windows, windows, override, window appearance, gpu</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-override-window-appearance-window-transparency" data-entry="Window transparency"></span>Window transparency（窗口透明度） | 让桌面透过窗口和窗格的背景显示，同时保留它们的边缘。<span hidden>In Settings &gt; Interface &gt; Override Window Appearance.</span> <span hidden>transparency, transparent, opacity, background opacity, see through, see-through, translucent, translucency, alpha, clear, fade background, window opacity, terminal opacity, background-opacity</span> |
+| <span id="setting-override-window-appearance-background-blur" data-entry="Background blur"></span>Background blur（背景模糊） | 设置窗口后方桌面的模糊强度，从清晰到系统模糊的两倍。<span hidden>In Settings &gt; Interface &gt; Override Window Appearance.</span> <span hidden>blur, blur radius, background blur, frosted, frost, sharp, vibrancy, behind window, background-blur</span> |
+| <span id="setting-override-window-appearance-background-saturation" data-entry="Background saturation"></span>Background saturation（背景饱和度） | 设置窗口后方桌面的鲜艳程度，从灰色到系统饱和度的两倍，在任何模糊强度下均生效。<span hidden>In Settings &gt; Interface &gt; Override Window Appearance.</span> <span hidden>saturation, background saturation, vivid, vibrant, colorful, gray, grayscale, desaturate, muted, behind window</span> |
+| <span id="setting-override-window-appearance-background-brightness" data-entry="Background brightness"></span>Background brightness（背景亮度） | 在任何模糊强度下调亮或调暗窗口后方的桌面。<span hidden>In Settings &gt; Interface &gt; Override Window Appearance.</span> <span hidden>brightness, background brightness, lighten, darken, lighter, darker, dim, behind window</span> |
+| <span id="setting-override-window-appearance-use-system-appearance-when-inactive" data-entry="Use system appearance when inactive"></span>Use system appearance when inactive（非活动时使用系统外观） | 当另一个窗口或应用处于活动状态时，重新设置窗口样式，或保持其活动时的外观。<span hidden>In Settings &gt; Interface &gt; Override Window Appearance.</span> <span hidden>inactive, inactive window, inactive window styles, unfocused, not key, lose focus, focus loss, dim, flat, same look, active look, background window, system appearance, system inactive</span> |
+
+### 外观效果（Appearance Effects）
+
+开启或关闭窗口、标签页和窗格边缘的镜面高光。从“外观”下的“高级自定义”打开。位于“设置”>“界面”>“Appearance Effects”。 <span hidden>appearance effects, effects, advanced customization, customize appearance, edges, edge lighting</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-appearance-effects-specular-highlights" data-entry="Specular highlights"></span>Specular highlights（镜面高光） | 在标签页、窗格和窗口的边缘显示环境光，或将其关闭。<span hidden>In Settings &gt; Interface &gt; Appearance Effects.</span> <span hidden>specular, highlights, specular highlights, rim, rims, edge rim, edge light, edge lighting, edge glow, glow, glass edges, ambient light, reflections, liquid glass, turn off rims, on, off</span> |
 
 ### 工具栏（Toolbar）
 选择工具栏布局，以及工具栏是始终显示还是悬停时显示。位于“设置”>“界面”>“Toolbar”。 <span hidden>workspace, chrome, layout, navigation, tab bar, title bar</span>
@@ -147,7 +174,6 @@
 | --- | --- |
 | <span id="setting-window-sidebar-text-size" data-entry="Sidebar text size"></span>Sidebar text size（边栏文字大小） | 在垂直标签页下可用：设置边栏中会话和标签页标题的大小，或跟随系统设置中的边栏图标大小。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>sidebar text, text size, tab title size, session title size, larger text, bigger text, sidebar icon size, sidebar row size, row height, follow system size</span> |
 | <span id="setting-window-preserve-width-when-resizing-sidebar" data-entry="Preserve width when resizing sidebar"></span>Preserve width when resizing sidebar（调整边栏大小时保持窗口宽度） | 在垂直标签页下可用：在显示或隐藏边栏时调整窗格大小，保持窗口总宽度不变。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>keep window width, preserve window width, fixed window width, resizing sidebar, window size, resize window, shrink window, grow window, keep window size, show sidebar, hide sidebar, toggle sidebar, collapse sidebar, fold sidebar, pane width, maximized, full screen</span> |
-| <span id="setting-window-show-back-and-forward-buttons" data-entry="Show Back and Forward buttons"></span>Show Back and Forward buttons（显示后退与前进按钮） | 添加“后退”和“前进”箭头以步进浏览曾聚焦的窗格：位于标签栏的会话选择器之前，或边栏标题行的“活动”按钮旁。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>navigate, navigation, history, browser, arrows, back, forward, previous, next, chevron, focus history, title row, sidebar buttons, tab bar buttons, navigate back, navigate forward, go back, pane history</span> |
 | <span id="setting-window-use-a-gesture-to-toggle-the-sidebar" data-entry="Use a gesture to toggle the sidebar"></span>Use a gesture to toggle the sidebar（使用手势切换边栏） | 在垂直标签页下可用：选择使用单指/双指轻扫或 Option+轻扫显示/隐藏边栏，亦可关闭手势。按住 ⌥ 键可改为水平滚动内容。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>show or hide sidebar, option-swipe, option swipe, ⌥, off, disable swipe, turn off swipe, no gesture, disable gesture, magic mouse, mouse, one finger, option scroll, alt scroll, option key, alt key, hold option, modifier, swipe, two finger swipe, two fingers, trackpad, gesture, trackpad gesture, sidebar swipe, swipe sidebar, fold sidebar, horizontal scroll, scroll sideways, sideways, side scroll, scroll left, scroll right, tui, diff, long lines</span> |
 
 ### 内边距（Padding）
@@ -161,7 +187,7 @@
 | <span id="setting-padding-include-pane-header" data-entry="Include pane header"></span>Include pane header（包含窗格标题栏） | 在填充内边距的同时，为窗格标题栏着色以匹配程序。<span hidden>In Settings &gt; Interface &gt; Padding.</span> <span hidden>match program backgrounds, tint, pane color, header color, pane background, terminal background, program background, editor, full screen, tui, neovim, vim, blend, match terminal</span> |
 
 ### 活动窗格（Active Pane）
-高亮活动窗格的边缘并淡化非活动窗格。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Active Pane”。 <span hidden>customize panes, customize pane behavior, pane behavior, active pane, active panes, inactive panes, focused pane, unfocused panes, pane focus, focus appearance, dim inactive</span>
+高亮活动窗格的边缘。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Active Pane”。 <span hidden>customize panes, customize pane behavior, pane behavior, active pane, active panes, focused pane, pane focus, focus appearance</span>
 
 | 设置项 | 说明 |
 | --- | --- |
@@ -169,8 +195,15 @@
 | <span id="setting-active-pane-highlight-color" data-entry="Highlight color"></span>Highlight color（高亮颜色） | 使用强调色、终端调色板颜色或终端文本颜色绘制高亮。<span hidden>In Settings &gt; Interface &gt; Active Pane.</span> <span hidden>accent, accent color, theme color, terminal text, terminal foreground, foreground color, text color, highlight color, border color, focus ring color, active pane border color, swatch, color swatches, palette, red, blue, green, yellow, cyan, magenta</span> |
 | <span id="setting-active-pane-highlight-opacity" data-entry="Highlight opacity"></span>Highlight opacity（高亮不透明度） | 设置高亮绘制的强度与不透明度。<span hidden>In Settings &gt; Interface &gt; Active Pane.</span> <span hidden>opacity, transparency, alpha, translucent, faint, subtle, strength, border opacity, border strength, focus ring opacity, highlight strength, active pane border opacity</span> |
 | <span id="setting-active-pane-animate-active-pane-highlight" data-entry="Animate active pane highlight"></span>Animate active pane highlight（活动窗格高亮动画） | 淡入至新聚焦的窗格、平移至新窗格，或立即切换。<span hidden>In Settings &gt; Interface &gt; Active Pane.</span> <span hidden>fade, move, crossfade, glide, slide, animate, animation, transition, border motion, focus animation, highlight animation, border fade, border move, off, instant, no animation, active pane border animation</span> |
-| <span id="setting-active-pane-fade-inactive-panes" data-entry="Fade inactive panes"></span>Fade inactive panes（淡化非活动窗格） | 淡化未聚焦窗格的表面、内容、两者兼有或两者皆否。<span hidden>In Settings &gt; Interface &gt; Active Pane.</span> <span hidden>dim, opacity, unfocused, focus, inactive, off, none, surface, surface only, content, content only, surface &amp; content, surface and content, both, neither, decorations, styling, text, background, borders, shadows, glass, fade inactive pane content</span> |
-| <span id="setting-active-pane-fade-panes-for-inactive-windows" data-entry="Fade panes for inactive windows"></span>Fade panes for inactive windows（淡化非活动窗口的窗格） | 在遵循窗格淡化设置的同时淡化非活动窗口。玻璃材质内容在每个窗格中均等淡化。<span hidden>In Settings &gt; Interface &gt; Active Pane.</span> <span hidden>window inactive, window focus, background window, switch apps, window deactivation, standard window styles, theme defaults, all panes, fade panes in inactive windows, use pane fade choice, fade content for inactive windows, liquid glass content</span> |
+
+### 非活动窗格（Inactive Panes）
+
+设置未聚焦窗格的绘制不透明度。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Inactive Panes”。 <span hidden>inactive panes, unfocused panes, fade inactive panes, dim inactive, background panes, pane focus, focus appearance</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-inactive-panes-content-opacity" data-entry="Content opacity"></span>Content opacity（内容不透明度） | 设置未聚焦窗格内容的绘制不透明度。<span hidden>In Settings &gt; Interface &gt; Inactive Panes.</span> <span hidden>fade, fade inactive panes, fade content, dim, opacity, transparency, unfocused, focus, inactive, background pane, text, terminal, inactive pane content, fade inactive pane content, dim unfocused panes</span> |
+| <span id="setting-inactive-panes-surface-opacity" data-entry="Surface opacity"></span>Surface opacity（表面不透明度） | 设置未聚焦窗格表面的绘制强度。<span hidden>In Settings &gt; Interface &gt; Inactive Panes.</span> <span hidden>fade, fade surface, dim, opacity, transparency, unfocused, focus, inactive, surface, decorations, styling, background, borders, strokes, shadows, fill, inactive pane surface, fade inactive pane surface</span> |
 
 ### 分栏与焦点（Splits &amp; Focus）
 均分标签页的分栏，并支持焦点跟随光标。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Splits &amp; Focus”。 <span hidden>splits, split panes, split balancing, pointer focus, pane layout</span>
@@ -303,9 +336,9 @@
 | <span id="setting-advanced-font-settings-character-spacing" data-entry="Character spacing"></span>Character spacing（字符间距） | 以像素或百分比紧缩或加宽终端字符间距。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>letter spacing, kerning, tracking, cell width, adjust-cell-width, ghostty, maple mono, tighter, wider, pixels, percentage</span> |
 | <span id="setting-advanced-font-settings-ligatures" data-entry="Ligatures"></span>Ligatures（连字） | 将如 `-&gt;` 和 `!=` 等字符组合连接为单个符号。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>font features, font-feature, calt, liga, arrows, operators, fira code, jetbrains mono</span> |
 | <span id="setting-advanced-font-settings-render-bold-and-italic" data-entry="Render bold and italic"></span>Render bold and italic（渲染粗体与斜体） | 绘制粗体和斜体文本、仅绘制其中之一，或两者均不绘制。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>font-style-bold, font-style-italic, disable bold, no bold, never bold, disable italic, no italic, never italic, upright, bold face, italic face, font weight, regular, both, bold only, italic only, neither, bold, italic, ghostty</span> |
-| <span id="setting-advanced-font-settings-bold-face" data-entry="Bold face"></span>Bold face（粗体字面） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择用于绘制粗体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>bold style, bold font, bold weight, heavy, semibold, style name, automatic, missing bold, operator mono, ghostty</span> |
-| <span id="setting-advanced-font-settings-italic-face" data-entry="Italic face"></span>Italic face（斜体字面） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择用于绘制斜体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>italic style, italic font, oblique, cursive, style name, automatic, missing italic, ghostty</span> |
-| <span id="setting-advanced-font-settings-bold-italic-face" data-entry="Bold italic face"></span>Bold italic face（粗斜体字面） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择用于绘制粗斜体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>bold italic style, bold oblique, style name, automatic, missing bold italic, ghostty</span> |
+| <span id="setting-advanced-font-settings-bold-face" data-entry="Bold face"></span>Bold face（粗体字面） | 选择用于绘制粗体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>bold style, bold font, bold weight, heavy, semibold, style name, automatic, missing bold, operator mono, ghostty</span> |
+| <span id="setting-advanced-font-settings-italic-face" data-entry="Italic face"></span>Italic face（斜体字面） | 选择用于绘制斜体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>italic style, italic font, oblique, cursive, style name, automatic, missing italic, ghostty</span> |
+| <span id="setting-advanced-font-settings-bold-italic-face" data-entry="Bold italic face"></span>Bold italic face（粗斜体字面） | 选择用于绘制粗斜体文本的终端字体字面。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>bold italic style, bold oblique, style name, automatic, missing bold italic, ghostty</span> |
 | <span id="setting-advanced-font-settings-force-bold-and-italic-styles" data-entry="Force bold and italic styles"></span>Force bold and italic styles（强制粗体与斜体样式） | 对不包含原生字形的字体使用合成粗体与斜体渲染。仅对缺少对应字形的字体显示。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>font-synthetic-style, synthetic style, synthesize, synthesized, pseudo bold, pseudo italic, fake bold, faux bold, fake italic, faux italic, oblique, slant, slanted, outline, emboldened, missing bold, missing italic, pixel font, bitmap font, monaco, ghostty</span> |
 | <span id="setting-advanced-font-settings-font-smoothing" data-entry="Font smoothing"></span>Font smoothing（字体平滑） | 平滑终端文本的边缘。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>antialiasing, anti aliasing, text rendering, sharp, font-thicken, thicken</span> |
 | <span id="setting-advanced-font-settings-fallback-fonts" data-entry="Fallback fonts"></span>Fallback fonts（回退字体） | 按优先顺序选择用于显示终端字体中缺失字符的回退字体。<span hidden>In Settings &gt; Terminal &gt; Advanced Font Settings.</span> <span hidden>fallback, font fallback, font-family, missing glyphs, missing characters, symbols, icons, nerd font, cjk, chinese, japanese, korean, emoji, font order, ghostty</span> |
@@ -398,6 +431,15 @@
 ### 远程主机（Remote hosts）
 添加、重新排序和管理远程 Rex 主机，查看连接状态，断开未使用的主机，回答 SSH 提示问题，在连接失败时重试，以及进行端口转发。位于“设置”>“远程主机”>“Remote hosts”。 <span hidden>remote, connections, machines, servers, add host, remove host, retry, disconnect host, connect host, pause host, stop connecting, turn off host, offline host, disable host, keep host, disconnected, host details, remote host status, remote host reconnect, connection warning, connection failure, host address, reorder hosts, host order, sort hosts, arrange hosts, move host up, move host down, drag hosts, ssh, ssh host, ssh passphrase, ssh password, host key, answer ssh question, waiting for an answer, needs your answer, finish setup, trust host, port forwarding, forward port, forwards, tunnel, ssh `-L`, localhost link</span>
 
+### 在其他设备上安装 Rex（Install Rex on Other Devices）
+
+获取 iPhone 和 iPad 版 Rex，或在另一台机器上设置服务端。位于“设置”>“远程主机”>“Install Rex on Other Devices”。 <span hidden>install, download, devices, get rex, setup, set up</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-install-rex-on-other-devices-use-on-ios-and-ipados" data-entry="Use on iOS and iPadOS"></span>Use on iOS and iPadOS（在 iOS 和 iPadOS 上使用） | 扫描二维码，从 App Store 获取 iPhone 和 iPad 版 Rex。<span hidden>In Settings &gt; Remote Hosts &gt; Install Rex on Other Devices.</span> <span hidden>iphone, ipad, app store, mobile, phone, tablet, ios app, qr code</span> |
+| <span id="setting-install-rex-on-other-devices-set-up-a-new-server" data-entry="Set up a new server"></span>Set up a new server（设置新服务端） | 打开适用于 macOS、Linux 和 Windows 的安装指南。<span hidden>In Settings &gt; Remote Hosts &gt; Install Rex on Other Devices.</span> <span hidden>installation guide, linux, windows, macos, freebsd, documentation, docs</span> |
+
 ### SSH
 
 选择 ssh 连接 `ssh://` 主机的方式，包括向其请求密钥的 SSH agent（例如 Secretive 或 1Password）。位于“设置”>“远程主机”>“SSH”。 <span hidden>ssh agent, agent, SSH_AUTH_SOCK, auth sock, agent socket, IdentityAgent, identity agent, ssh keys, keys, publickey, permission denied, authentication failed, Secretive, 1Password, Bitwarden, yubikey-agent, YubiKey, gpg-agent, GnuPG, system agent, custom agent</span>
@@ -426,6 +468,7 @@
 | <span id="setting-experimental-features-terminal-anchoring" data-entry="Terminal anchoring"></span>Terminal anchoring（终端锚定） | 将终端文本固定在每个窗格的顶部或底部。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>anchor, terminal alignment, grid gravity, leftover row</span> |
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher（新版快速切换器） | 在“前往任意位置”中打开一个汇总所有会话、块和报告中进程的统一列表。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
 | <span id="setting-experimental-features-quick-terminal" data-entry="Quick terminal"></span>Quick terminal（快速终端） | 通过全局快捷键在任意应用上方显示终端。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>quick terminal, floating terminal, hotkey window, drop down, dropdown, global shortcut, panel, experiment</span> |
+| <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance（高级外观） | 自定义窗口透明度、模糊和非活动外观。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
 
 ### 本地 API（Local API）
 在启用“开发者模式”时检查本地服务端的 API 端点。位于“设置”>“开发者”>“Local API”。 <span hidden>local server, control api, development, connection</span>

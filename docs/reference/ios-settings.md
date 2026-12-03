@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-settings
-> 原文版本：eab935a14c63（抓取于 2026-12-02）
+> 原文版本：d5aea9b1904f（抓取于 2026-12-03）
 
 # iOS 设置
 
@@ -92,7 +92,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale（使用内置 Tailscale） | 登录后，关闭或重新开启 Rex 内置的 Tailscale。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
-| <span id="setting-tailscale-route-through-other-vpns" data-entry="Route Through Other VPNs"></span>Route Through Other VPNs（通过其他 VPN 路由） | 将内置 Tailscale 的流量通过其他 VPN 或代理应用路由。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, system routing, corporate vpn</span> |
+| <span id="setting-tailscale-use-this-device-s-vpn" data-entry="Use This Device’s VPN"></span>Use This Device’s VPN（使用此设备的 VPN） | 在其他 VPN 或代理应用开启时，让内置 Tailscale 通过它连接，而不是绕开它。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, route through, system routing, corporate vpn, bypass</span> |
 | <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server（控制服务器） | 查看内置 Tailscale 登录所用的控制服务器（例如 Headscale）。退出后重新登录可更改该设置。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
 | <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname（首选主机名） | 选择内置 Tailscale 请求的主机名，用于生成其 Tailscale 地址。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
 
@@ -116,5 +116,6 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-debug-activity-row-layout" data-entry="Activity Row Layout"></span>Activity Row Layout（活动行布局） | 活动行 · 选择会话列表在显示“活动”时如何布局标签页行。<span hidden>In Settings &gt; Debug.</span> <span hidden>activity, row, layout, session name, sessions list, style</span> |
+| <span id="setting-debug-waiting-cover" data-entry="Waiting Cover"></span>Waiting Cover（等待遮罩） | Waiting Cover · 为每个终端强制显示连接中、重新连接中或失败状态。<span hidden>In Settings &gt; Debug.</span> <span hidden>loading, reconnecting, offline, preview, disconnected, cover, pill</span> |
 | <span id="setting-debug-hub" data-entry="Hub"></span>Hub（Hub） | Hub · 查看每个服务端的连接状态，并统计 Hub 的会话与请求数。<span hidden>In Settings &gt; Debug.</span> <span hidden>sync, connection, servers, sessions, demands, structure, content</span> |
 | <span id="setting-debug-export-log" data-entry="Export Log"></span>Export Log（导出日志） | 日志 · 导出日志、添加标记以及复制调试信息。<span hidden>In Settings &gt; Debug.</span> <span hidden>log, export, share, mark, note, debug info</span> |
