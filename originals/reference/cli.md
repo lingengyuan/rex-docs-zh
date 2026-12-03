@@ -988,7 +988,7 @@ rex events --json | jq -c 'select(.type == "session_created")'
 
 Wait for a block, window, or session to end.
 
-For a terminal block, wait returns the child process's exit status. It does not wait for the block itself to close, so it also works with terminals created with `--keep-open`. Waiting for any other block, a window, or a session succeeds when that resource closes or is destroyed. If a terminal closes before reporting a child exit, wait returns 1. A block that closes before wait starts watching it also returns 1, because Rex can no longer tell what kind of block it was.
+For a terminal block, wait returns the child process's exit status. It does not wait for the block itself to close, so it also works with terminals created with `--keep-open`. Waiting for any other block, a window, or a session succeeds when that resource closes or is destroyed. If a terminal closes before reporting a child exit, wait returns 1. A block that closes just as wait starts also returns 1, because Rex can no longer tell what kind of block it was. A target that was already closed when wait started is reported as not found, with status 3.
 
 By default, wait runs until the target ends or the server disconnects. Use `--for` to limit the wait. The global `--timeout` still limits connections and individual API requests, but it does not limit event delivery. With `--json`, the command writes the payload that ended the wait as one line of JSON.
 

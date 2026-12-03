@@ -94,7 +94,7 @@ Sign in to Rex’s built-in Tailscale to reach tailnet hosts without the Tailsca
 | Setting | Description |
 | --- | --- |
 | <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale | Once signed in, turn Rex’s built-in Tailscale off or back on. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
-| <span id="setting-tailscale-route-through-other-vpns" data-entry="Route Through Other VPNs"></span>Route Through Other VPNs | Send the built-in Tailscale’s traffic through another VPN or proxy app. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, system routing, corporate vpn</span> |
+| <span id="setting-tailscale-use-this-device-s-vpn" data-entry="Use This Device’s VPN"></span>Use This Device’s VPN | Connect the built-in Tailscale through another VPN or proxy app when one is on, instead of around it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, route through, system routing, corporate vpn, bypass</span> |
 | <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server | See which control server the built-in Tailscale signs in with, such as Headscale. Sign out and back in to change it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
 | <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname | Choose the name the built-in Tailscale asks for, used to generate its Tailscale address. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
 
@@ -118,6 +118,7 @@ Debug · Pick the Activity row layout, inspect the hub, and export the log. In S
 | Setting | Description |
 | --- | --- |
 | <span id="setting-debug-activity-row-layout" data-entry="Activity Row Layout"></span>Activity Row Layout | Activity Rows · Choose how the sessions list lays out a tab's row while it shows Activity. <span hidden>In Settings &gt; Debug.</span> <span hidden>activity, row, layout, session name, sessions list, style</span> |
+| <span id="setting-debug-waiting-cover" data-entry="Waiting Cover"></span>Waiting Cover | Waiting Cover · Force a connecting, reconnecting, or failed state onto every terminal. <span hidden>In Settings &gt; Debug.</span> <span hidden>loading, reconnecting, offline, preview, disconnected, cover, pill</span> |
 | <span id="setting-debug-hub" data-entry="Hub"></span>Hub | Hub · See each server's connection and count the hub's sessions and demands. <span hidden>In Settings &gt; Debug.</span> <span hidden>sync, connection, servers, sessions, demands, structure, content</span> |
 | <span id="setting-debug-export-log" data-entry="Export Log"></span>Export Log | Log · Export the log, add a mark, and copy debug info. <span hidden>In Settings &gt; Debug.</span> <span hidden>log, export, share, mark, note, debug info</span> |
 
