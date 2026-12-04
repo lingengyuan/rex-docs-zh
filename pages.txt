@@ -36,3 +36,6 @@ freebsd/installation
 windows/installation
 windows/running
 beta/community-mcp
+community/community-mcp
+community/discord
+what-is-rex

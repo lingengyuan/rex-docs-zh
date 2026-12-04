@@ -8,9 +8,6 @@ canonical_url: https://www.superlogical.com/rex/docs/linux/installation
 Rex can run as a server on Linux so that clients can access it as a remote
 host.
 
-**IMPORTANT:** Rex on Linux is in testing. The install commands show below
-once you've logged in with Discord.
-
 ## Quickstart
 
 This section documents the recommended setup to get up and running quickly.
@@ -96,12 +93,11 @@ Rex publishes to three channels:
 
 | Channel    | What it gets                         |
 | ---------- | ------------------------------------ |
-| `stable`   | Tagged releases (none right now)                      |
+| `stable`   | Tagged releases                      |
 | `preview`  | Tagged previews of the next release  |
 | `snapshot` | A frequent, likely unstable build              |
 
-The install script defaults to `stable` but until the first stable
-release exists, will fall back to `preview` and say so in the output.
+The install commands use `stable`.
 
 To switch channels later, change the channel name in the repository file:
 `Suites:` in `/etc/apt/sources.list.d/rex.sources`, or the `name` and
@@ -237,7 +233,7 @@ channel. Older packages stay in the channel's directory, so to go back to
 one, pass its URL to `pacman -U`:
 
 ```sh
-sudo pacman -U https://pkgs.superlogical.com/rex/arch/snapshot/x86_64/rex-VERSION-1-x86_64.pkg.tar.zst
+sudo pacman -U https://pkgs.superlogical.com/rex/arch/stable/x86_64/rex-VERSION-1-x86_64.pkg.tar.zst
 ```
 
 If you installed `rex-bin` from the AUR, remove it first with
@@ -311,7 +307,7 @@ Nix call `nix profile add` by its old name, `nix profile install`.
 To try Rex without installing it:
 
 ```sh
-nix run https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz -- --help
+nix run https://pkgs.superlogical.com/rex/nix/stable.tar.gz -- --help
 ```
 
 The channel URL always serves the newest release on its channel, but
@@ -352,7 +348,7 @@ A shared server that one person can use:
 
 ```nix
 {
-  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
 
   outputs = { nixpkgs, rex, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
@@ -405,7 +401,7 @@ A personal server that keeps running between sessions:
 
 ```nix
 {
-  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
 
   outputs = { home-manager, nixpkgs, rex, ... }: {
     homeConfigurations.alice = home-manager.lib.homeManagerConfiguration {
