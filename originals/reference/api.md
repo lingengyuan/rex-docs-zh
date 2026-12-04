@@ -741,6 +741,7 @@ Turn on built-in Tailscale so devices on your tailnet can reach the server.
 | `auth_key` |  | A Tailscale auth key that signs the device in without a browser. Used only when this call starts the device. Never logged or saved. |
 | `advertise_tags` |  | Tailscale tags, such as tag:rex, for the device to sign in with. Used only when this call starts the device. Needs allow_tailnet_members set to true. |
 | `control_url` |  | The control server to sign in with if this call starts the device, such as https://headscale.example.com. If left out, the server uses its configured control server, or Tailscale's own. |
+| `outbound` |  | True lets commands and apps on the server's machine connect to tailnet devices through the device, so the machine needs no Tailscale app. Off unless asked for. Applies on every call, even when the device is already on. |
 
 Built-in Tailscale is a copy of Tailscale inside Rex. It makes the server join your tailnet as a device of its own, so the machine doesn't need Tailscale installed.
 

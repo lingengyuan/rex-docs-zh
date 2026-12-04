@@ -8,9 +8,6 @@ canonical_url: https://www.superlogical.com/rex/docs/freebsd/installation
 Rex can run as a server on FreeBSD so that clients can access it as a
 remote host.
 
-**IMPORTANT:** Rex on FreeBSD is in testing. The install commands show
-below once you've logged in with Discord.
-
 The other server pages, starting with [Server Modes](https://www.superlogical.com/rex/docs/linux/server-modes.md),
 apply to FreeBSD too. Where they give a Linux command or path, use the one
 in [Commands and Paths](#commands-and-paths).

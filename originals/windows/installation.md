@@ -8,9 +8,6 @@ canonical_url: https://www.superlogical.com/rex/docs/windows/installation
 Rex can run as a server on Windows so that clients can access it as a
 remote host.
 
-**IMPORTANT:** Rex Server on Windows is in testing. Log in with Discord
-to see the install commands and downloads.
-
 On Windows, every server is a personal server, which runs as your own
 account. You can configure the Rex server to start at boot or at sign-in,
 as [Running on Windows](https://www.superlogical.com/rex/docs/windows/running.md) explains.
@@ -28,8 +25,7 @@ as [Running on Windows](https://www.superlogical.com/rex/docs/windows/running.md
 
 ## Install
 
-Rex isn't signed yet, so while it's in testing, Windows may warn that the
-publisher is unknown.
+Rex isn't signed yet, so Windows may warn that the publisher is unknown.
 
 Every installation scenario installs `rex.exe` and puts it on your PATH,
 but **does not automatically start a server or install a Windows Service.**
@@ -37,17 +33,12 @@ You must do this manually with `rex server install` after Rex is installed.
 
 Pick a way to install Rex. WinGet (MSI) is the recommended way.
 
-{:else}
-{/if}
 
 Adding the Rex WinGet source needs administrator rights, so run the first
 line in a terminal opened with **Run as administrator**.
 
 {:else if item.anchor === 'msi'}
 
-{#if download}
-{:else}
-{/if}
 
 The MSI installs Rex for every account, into `%ProgramFiles%\Rex Server`,
 and adds that folder to the system PATH. It needs administrator rights.
@@ -68,21 +59,13 @@ To install somewhere other than `%ProgramFiles%\Rex Server`, add
 
 The zip holds Rex's files with no installer.
 
-{#if download}
-
-Download the newest preview for your machine:
+Download the newest release for your machine:
 
 <ul>
 {#each download.zips as zip}
 <li><a href={zip.href}>{zip.filename}</a> ({zip.arch})</li>
 {/each}
 </ul>
-
-{:else}
-
-The downloads show here once you log in with Discord.
-
-{/if}
 
 If you are using the Zip, it is expected that you know how to move it into
 a proper location and add `rex.exe` to your `PATH`.
@@ -104,9 +87,7 @@ Rex publishes to three channels, each with its own WinGet package:
 | `preview`  | `Superlogical.RexServer.Preview`  | Tagged previews of the next release  |
 | `snapshot` | `Superlogical.RexServer.Snapshot` | Development builds   |
 
-The install commands use `preview`. Until the first stable release,
-`winget install Superlogical.RexServer` fails, because WinGet treats a
-channel with no release as a package that doesn't exist.
+The install commands use `stable`.
 
 To switch channels, remove the package you have, as
 [Removing Rex](#removing-rex) shows, then install the other one with
@@ -128,7 +109,7 @@ Each way of installing puts them in its own folder:
   add it to the system PATH.
 - **WinGet** puts them in a folder under
   `%LocalAppData%\Microsoft\WinGet\Packages` whose name starts with
-  `Superlogical.RexServer.Preview_`, and adds it to your user PATH.
+  `Superlogical.RexServer_`, and adds it to your user PATH.
 - **Zip** leaves them in the folder you extract it into. Add that folder to
   your user PATH yourself.
 
@@ -145,7 +126,7 @@ terminal, because WinGet won't remove it from one opened with **Run as
 administrator**:
 
 ```powershell
-winget uninstall --id Superlogical.RexServer.Preview --source rex
+winget uninstall --id Superlogical.RexServer --source rex
 ```
 
 For an MSI you installed yourself, remove "Rex Server" in

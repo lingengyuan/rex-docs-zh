@@ -276,11 +276,11 @@ one, pass its URL to `pkg add`, then [hold it](#holding-an-upgrade):
 
 ```sh
 pkg delete rex
-pkg add https://pkgs.superlogical.com/rex/freebsd/snapshot/amd64/rex-VERSION.pkg
+pkg add https://pkgs.superlogical.com/rex/freebsd/stable/amd64/rex-VERSION.pkg
 pkg lock rex
 ```
 
-`VERSION` is the full version, such as `0.1.0.alpha2514`. On ARM64, use
+`VERSION` is the full version, such as `1.0.0`. On ARM64, use
 `aarch64` in place of `amd64`. `pkg info rex` shows the one that's
 installed.
 
@@ -290,7 +290,7 @@ Upgrade Rex the same way you installed it:
 
 | Installed with        | Upgrade                                                              |
 | --------------------- | -------------------------------------------------------------------- |
-| WinGet                | `winget upgrade --id Superlogical.RexServer.Preview --source rex`    |
+| WinGet                | `winget upgrade --id Superlogical.RexServer --source rex`            |
 | Manual MSI | Download the new [MSI](https://www.superlogical.com/rex/docs/windows/installation.md#msi) and run it.         |
 | Manual Zip| Stop the server, then extract the new zip over the old folder.        |
 
@@ -321,14 +321,14 @@ in them don't come back today.
 To keep WinGet from upgrading Rex until you're ready, pin it:
 
 ```powershell
-winget pin add --id Superlogical.RexServer.Preview --source rex
+winget pin add --id Superlogical.RexServer --source rex
 ```
 
 To see your pins, and to remove this one:
 
 ```powershell
 winget pin list --source rex
-winget pin remove --id Superlogical.RexServer.Preview --source rex
+winget pin remove --id Superlogical.RexServer --source rex
 ```
 
 `winget pin list` shows nothing without `--source rex`, because the source
