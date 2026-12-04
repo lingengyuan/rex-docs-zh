@@ -1,12 +1,16 @@
 # 翻译任务清单
 
-剩余 0 篇，进度 34 / 34。每篇的路径由页面名决定：
+剩余 0 篇，进度 37 / 37。每篇的路径由页面名决定：
 
 - 原文：`originals/<页面>.md`
 - 译文：`docs/<页面>.md`
 - 版本号：`originals/manifest.tsv` 对应行的 SHA-256 前 12 位
 
 规范见 [TRANSLATION.md](TRANSLATION.md)。完成一篇后勾选对应条目。
+
+## What's Rex（1）
+
+- [x] `what-is-rex` — [原文](https://www.superlogical.com/rex/docs/what-is-rex) — 版本 `877a09a4868a`
 
 ## Features（1）
 
@@ -62,6 +66,11 @@
 ## Beta（1）
 
 - [x] `beta/community-mcp` — [原文](https://www.superlogical.com/rex/docs/beta/community-mcp) — 版本 `fea39df67c86`
+
+## Community（2）
+
+- [x] `community/discord` — [原文](https://www.superlogical.com/rex/docs/community/discord) — 版本 `e56638de21ce`
+- [x] `community/community-mcp` — [原文](https://www.superlogical.com/rex/docs/community/community-mcp) — 版本 `5f2c489365b4`
 
 ## agent 用法
 

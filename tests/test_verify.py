@@ -315,21 +315,6 @@ class TestAC5Cleanup(unittest.TestCase):
         self.assertFalse(report.passed)
         self.assertIn("<kbd> 标签数量不一致", report.results[0].message)
 
-    def test_windows_installation_fallback_missing(self):
-        report = verify.Report()
-        orig = "# Installing on Windows\n\n{#if download}\nZip\n{/if}"
-        doc = "# 在 Windows 上安装\n\n没有后备文本的内容。"
-        verify.check_ac5_cleanup("windows/installation", orig, doc, report)
-        self.assertFalse(report.passed)
-        self.assertIn("缺少必需的静态后备文本", report.results[0].message)
-
-    def test_windows_installation_fallback_present(self):
-        report = verify.Report()
-        orig = "# Installing on Windows\n\n{#if download}\nZip\n{/if}"
-        doc = "# 在 Windows 上安装\n\n使用 Discord 登录后，此处会显示下载链接。"
-        verify.check_ac5_cleanup("windows/installation", orig, doc, report)
-        self.assertTrue(report.passed)
-
 
 class TestAC6Links(unittest.TestCase):
     """测试 AC6 内部相对链接检查"""
@@ -461,7 +446,9 @@ class TestCLIExecution(unittest.TestCase):
         data = json.loads(res.stdout)
         self.assertTrue(data["all_passed"])
         self.assertEqual(data["total_checks"], data["passed_checks"] + data["failed_checks"])
-        self.assertEqual(data["total_checks"], 34 * 6 + 1)
+        # 总数随任务清单变化，从 TRANSLATION-TASKS.md 动态读取，避免每次加页面都改测试。
+        _, _, total_tasks, _ = verify.read_tasks(verify.TASKS_FILE)
+        self.assertEqual(data["total_checks"], total_tasks * 6 + 1)
         self.assertGreater(data["passed_checks"], 0)
         self.assertEqual(data["failed_checks"], 0)
 

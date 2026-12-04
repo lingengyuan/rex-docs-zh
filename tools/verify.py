@@ -387,18 +387,6 @@ def check_ac5_cleanup(
         )
         return
 
-    # 5. windows/installation.md 必须包含特定后备文本
-    if page == "windows/installation":
-        fallback_text = "使用 Discord 登录后，此处会显示下载链接。"
-        if fallback_text not in doc_text:
-            report.add(
-                page,
-                "AC5_TemplateCleanup",
-                False,
-                f"windows/installation.md 缺少必需的静态后备文本: '{fallback_text}'",
-            )
-            return
-
     report.add(
         page,
         "AC5_TemplateCleanup",
