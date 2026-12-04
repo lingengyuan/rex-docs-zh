@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：4fe925637104（抓取于 2026-12-03）
+> 原文版本：8e5f336213fa（抓取于 2026-12-04）
 
 # Mac 设置
 
@@ -81,7 +81,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-server-version-installed" data-entry="Installed"></span>Installed（已安装） | 查看正在运行的 Rex Server 版本，以及当前应用是否支持其全部功能。点击信息按钮可选择服务端更新通道。<span hidden>In Settings &gt; Server &gt; Server Version.</span> <span hidden>server version, running version, bundled, downloaded, works with this app, works with limits, unavailable features, release notes, changelog, server channel, bundled server, install server, download server, server release, update server, snapshot server, preview server, source checkout, source directory, checkout, repository, repo, build from source, local build, development server, installation</span> |
+| <span id="setting-server-version-installed" data-entry="Installed"></span>Installed（已安装） | 查看正在运行的 Rex Server 版本，以及当前应用是否支持其全部功能。点击信息按钮可选择服务端更新通道。<span hidden>In Settings &gt; Server &gt; Server Version.</span> <span hidden>server version, running version, bundled, downloaded, works with this app, works with limits, unavailable features, release notes, changelog, server channel, bundled server, install server, download server, server release, update server, snapshot server, preview server, stable server, source checkout, source directory, checkout, repository, repo, build from source, local build, development server, installation</span> |
 
 ### Tailscale
 
@@ -203,7 +203,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-inactive-panes-content-opacity" data-entry="Content opacity"></span>Content opacity（内容不透明度） | 设置未聚焦窗格内容的绘制不透明度。<span hidden>In Settings &gt; Interface &gt; Inactive Panes.</span> <span hidden>fade, fade inactive panes, fade content, dim, opacity, transparency, unfocused, focus, inactive, background pane, text, terminal, inactive pane content, fade inactive pane content, dim unfocused panes</span> |
-| <span id="setting-inactive-panes-surface-opacity" data-entry="Surface opacity"></span>Surface opacity（表面不透明度） | 设置未聚焦窗格表面的绘制强度。<span hidden>In Settings &gt; Interface &gt; Inactive Panes.</span> <span hidden>fade, fade surface, dim, opacity, transparency, unfocused, focus, inactive, surface, decorations, styling, background, borders, strokes, shadows, fill, inactive pane surface, fade inactive pane surface</span> |
+| <span id="setting-inactive-panes-surface-opacity" data-entry="Surface opacity"></span>Surface opacity（表面不透明度） | 设置未聚焦窗格表面的绘制强度。<span hidden>In Settings &gt; Interface &gt; Inactive Panes.</span> <span hidden>fade, fade surface, dim, opacity, transparency, unfocused, focus, inactive, surface, decorations, styling, background, borders, strokes, shadows, fill, inactive pane surface, fade inactive pane surface, hide inactive pane surface, invisible, clear</span> |
 
 ### 分栏与焦点（Splits &amp; Focus）
 均分标签页的分栏，并支持焦点跟随光标。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Splits &amp; Focus”。 <span hidden>splits, split panes, split balancing, pointer focus, pane layout</span>
@@ -269,7 +269,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-app-version-software-update" data-entry="Software Update"></span>Software Update（软件更新） | 查看 Rex 是否为最新版本，检查更新，以及下载或安装更新。<span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>check for updates, check now, update now, up to date, latest version, current version, last checked, relaunch to update, restart to update, install update, download update, new version, sparkle</span> |
-| <span id="setting-app-version-update-channel" data-entry="Update Channel"></span>Update Channel（更新通道） | 选择接收 Preview 或 Snapshot 更新。点击信息按钮可设置是否自动下载并安装更新。<span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>bleeding edge, testing, snapshot, preview, version, upgrade, automatic updates, auto update, auto download, background download, download new updates, install on quit, auto install, auto relaunch, auto restart, install updates automatically, silent update, unattended update, relaunch when idle, low data mode, hotspot, tethering, cellular, metered, expensive network, save data, download paused</span> |
+| <span id="setting-app-version-update-channel" data-entry="Update Channel"></span>Update Channel（更新通道） | 选择接收 Stable、Preview 或 Snapshot 更新。点击信息按钮可设置是否自动下载并安装更新。<span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>bleeding edge, testing, snapshot, preview, stable, release channel, version, upgrade, automatic updates, auto update, auto download, background download, download new updates, install on quit, auto install, auto relaunch, auto restart, install updates automatically, silent update, unattended update, relaunch when idle, low data mode, hotspot, tethering, cellular, metered, expensive network, save data, download paused</span> |
 
 ### 客户端信息（Client Info）
 选择此 Mac 在 Rex 服务端和命令行中的显示方式。位于“设置”>“通用”>“Client Info”。 <span hidden>client, device, identity, `rex client ls`, command line, cli</span>
@@ -467,8 +467,8 @@
 | --- | --- |
 | <span id="setting-experimental-features-terminal-anchoring" data-entry="Terminal anchoring"></span>Terminal anchoring（终端锚定） | 将终端文本固定在每个窗格的顶部或底部。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>anchor, terminal alignment, grid gravity, leftover row</span> |
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher（新版快速切换器） | 在“前往任意位置”中打开一个汇总所有会话、块和报告中进程的统一列表。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
-| <span id="setting-experimental-features-quick-terminal" data-entry="Quick terminal"></span>Quick terminal（快速终端） | 通过全局快捷键在任意应用上方显示终端。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>quick terminal, floating terminal, hotkey window, drop down, dropdown, global shortcut, panel, experiment</span> |
 | <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance（高级外观） | 自定义窗口透明度、模糊和非活动外观。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
+| <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale（通过此服务端的 Tailscale 连接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 无需 Tailscale 应用，即可通过此服务端访问你已保存的 tailnet 主机。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
 
 ### 本地 API（Local API）
 在启用“开发者模式”时检查本地服务端的 API 端点。位于“设置”>“开发者”>“Local API”。 <span hidden>local server, control api, development, connection</span>

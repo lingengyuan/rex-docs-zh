@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/upgrading
-> 原文版本：085d1d40c2a2（抓取于 2026-11-26）
+> 原文版本：238bfff974d3（抓取于 2026-12-04）
 
 # 升级
 
@@ -196,11 +196,11 @@ pkg install -r rex rex
 
 ```sh
 pkg delete rex
-pkg add https://pkgs.superlogical.com/rex/freebsd/snapshot/amd64/rex-VERSION.pkg
+pkg add https://pkgs.superlogical.com/rex/freebsd/stable/amd64/rex-VERSION.pkg
 pkg lock rex
 ```
 
-`VERSION` 为完整版本号，例如 `0.1.0.alpha2514`。在 ARM64 上请将 `amd64` 替换为 `aarch64`。`pkg info rex` 可显示已安装的版本。
+`VERSION` 为完整版本号，例如 `1.0.0`。在 ARM64 上请将 `amd64` 替换为 `aarch64`。`pkg info rex` 可显示已安装的版本。
 
 ## Windows
 
@@ -208,7 +208,7 @@ pkg lock rex
 
 | 安装方式 | 升级方式 |
 | --- | --- |
-| WinGet | `winget upgrade --id Superlogical.RexServer.Preview --source rex` |
+| WinGet | `winget upgrade --id Superlogical.RexServer --source rex` |
 | 手动安装 MSI | 下载新版 [MSI](../windows/installation.md#msi) 并运行。 |
 | 手动安装 Zip | 停止服务端，然后将新版 zip 解压覆盖旧文件夹。 |
 
@@ -232,14 +232,14 @@ pkg lock rex
 若要防止 WinGet 在你准备好之前自动升级 Rex，可以固定该版本：
 
 ```powershell
-winget pin add --id Superlogical.RexServer.Preview --source rex
+winget pin add --id Superlogical.RexServer --source rex
 ```
 
 若要查看固定的版本或解除固定：
 
 ```powershell
 winget pin list --source rex
-winget pin remove --id Superlogical.RexServer.Preview --source rex
+winget pin remove --id Superlogical.RexServer --source rex
 ```
 
 由于指定了显式源，未携带 `--source rex` 时 `winget pin list` 不会显示任何内容。自行手动安装的 MSI 或 zip 绝不会自动升级，除非你主动安装新版本。

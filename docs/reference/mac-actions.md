@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-actions
-> 原文版本：6cae2325415a（抓取于 2026-12-03）
+> 原文版本：b92d62398b06（抓取于 2026-12-04）
 
 # Mac 操作
 
@@ -287,4 +287,3 @@
 | <span id="action-client-setting-developer-mode-enabled" data-entry="Developer Mode"></span>Developer Mode（开发者模式） 显示用于开发与调试的设置项。 | `client.setting.developer.mode.enabled` <span hidden>developer advanced development debugging enable tools setting preference</span> |  |
 | <span id="action-client-setting-developer-experimental-terminal-anchor" data-entry="Terminal Anchoring"></span>Terminal Anchoring（终端锚定） 将终端文本固定在每个窗格的顶部或底部。 | `client.setting.developer.experimental.terminal_anchor` <span hidden>anchor terminal alignment grid gravity leftover row top bottom experimental setting preference</span> |  |
 | <span id="action-client-setting-developer-experimental-new-quick-switcher" data-entry="New Quick Switcher"></span>New Quick Switcher（新快速切换器） 从“前往任意位置”（Go to Anything）打开包含所有会话、块和进程的统一列表。 | `client.setting.developer.experimental.new_quick_switcher` <span hidden>go to anything session view activity switcher jump navigate experimental setting preference</span> |  |
-| <span id="action-client-setting-developer-experimental-quick-terminal" data-entry="Quick Terminal Experiment"></span>Quick Terminal Experiment（快速终端实验性功能） 开启或关闭快速终端（在任意应用上方显示的终端）。 | `client.setting.developer.experimental.quick_terminal` <span hidden>quick terminal floating panel hotkey global shortcut drop down experimental setting preference</span> |  |

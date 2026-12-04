@@ -10,12 +10,13 @@ Rex 官方文档的社区中文译文。
 
 ## 范围与阅读
 
-已覆盖官方文档的全部公开页面，共 36 篇（均已译完）。登录 Discord 后才显示的内容（例如 Linux、FreeBSD 和 Windows 的安装命令）不在翻译范围内。
+已覆盖官方文档的全部公开页面，共 39 篇（均已译完）。登录 Discord 后才显示的内容（例如 Linux、FreeBSD 和 Windows 的安装命令）不在翻译范围内。
 
 译文存放在 `docs/` 下，目录结构与官方文档一致，完整导航也同步放在 [docs/README.md](docs/README.md)。译文与原文不一致时，以原文为准。
 
 ### 阅读目录（按官网侧边栏顺序）
 
+- [Rex 是什么](docs/what-is-rex.md)
 - [安装](docs/installation.md)
 
 **Features（功能）**
@@ -60,6 +61,10 @@ Rex 官方文档的社区中文译文。
 
 **Beta**
 1. [社区 MCP](docs/beta/community-mcp.md)
+
+**Community（社区）**
+1. [Discord 社区](docs/community/discord.md)
+2. [社区 MCP](docs/community/community-mcp.md)
 
 ## 目录结构
 

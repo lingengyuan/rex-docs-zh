@@ -1,11 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/windows/installation
-> 原文版本：759de401ebb5（抓取于 2026-12-02）
+> 原文版本：a65bad5b35db（抓取于 2026-12-04）
 
 # 在 Windows 上安装
 
 Rex 可以在 Windows 上作为服务端运行，以便客户端将其作为远程主机访问。
-
-**重要提示：** Windows 版 Rex Server 目前处于测试阶段。请使用 Discord 登录后查看安装命令和下载链接。
 
 在 Windows 上，所有服务端均为以你自有账户运行的个人服务端。你可以配置 Rex 服务端随系统开机启动或随用户登录启动，详见[在 Windows 上运行](running.md)。[服务端模式](../linux/server-modes.md)、[共享服务端](../linux/shared-server.md)和[登录服务端](../linux/login-server.md) *不适用于 Windows*。
 
@@ -19,7 +17,7 @@ Rex 可以在 Windows 上作为服务端运行，以便客户端将其作为远�
 
 ## 安装
 
-Rex 目前尚未进行代码签名，因此在测试阶段，Windows 可能会提示发布者未知。
+Rex 目前尚未进行代码签名，因此 Windows 可能会提示发布者未知。
 
 每种安装方式都会安装 `rex.exe` 并将其添加至 PATH 中，但**不会自动启动服务端或安装 Windows 服务。** 在安装 Rex 之后，必须使用 `rex server install` 手动执行此操作。
 
@@ -45,7 +43,7 @@ msiexec /i rex-windows-amd64.msi /qn
 
 Zip 包含 Rex 的所有文件，无需安装程序。
 
-使用 Discord 登录后，此处会显示下载链接。
+下载适用于你的机器的最新发布版本。
 
 如果使用 Zip，需要自行将其移动至合适位置并将 `rex.exe` 添加到 `PATH` 中。
 
@@ -61,7 +59,7 @@ Rex 面向三个通道发布，每个通道均有独立的 WinGet 软件包：
 | `preview` | `Superlogical.RexServer.Preview` | 下一个发布版本的带标签预览版 |
 | `snapshot` | `Superlogical.RexServer.Snapshot` | 开发构建版 |
 
-安装命令默认使用 `preview`。在首个稳定版发布之前，`winget install Superlogical.RexServer` 会执行失败，因为 WinGet 会将尚无发布版本的通道视作不存在的软件包。
+安装命令默认使用 `stable`。
 
 若要切换通道，请先按照[卸载 Rex](#卸载-rex) 中的说明卸载当前软件包，随后携带 `--source rex` 安装另一个通道的软件包。
 
@@ -78,7 +76,7 @@ Rex 面向三个通道发布，每个通道均有独立的 WinGet 软件包：
 不同的安装方式会将它们放置在各自对应的文件夹中：
 
 - **WinGet (MSI)** 和 **MSI** 将其放在 `%ProgramFiles%\Rex Server` 中，并将该目录添加至系统 PATH。
-- **WinGet** 将其放在 `%LocalAppData%\Microsoft\WinGet\Packages` 下以 `Superlogical.RexServer.Preview_` 开头的文件夹中，并将该目录添加至用户 PATH。
+- **WinGet** 将其放在 `%LocalAppData%\Microsoft\WinGet\Packages` 下以 `Superlogical.RexServer_` 开头的文件夹中，并将该目录添加至用户 PATH。
 - **Zip** 将其留在你解压的目标文件夹中。请自行将该文件夹添加至用户 PATH。
 
 ## 卸载 Rex
@@ -88,7 +86,7 @@ Rex 面向三个通道发布，每个通道均有独立的 WinGet 软件包：
 卸载软件包不会停止正在运行的服务端，因此请先使用 `rex server stop` 将其停止。然后卸载软件包。对于 zip 安装方式，请使用普通终端执行卸载，因为 WinGet 无法在通过**以管理员身份运行**打开的终端中卸载它：
 
 ```powershell
-winget uninstall --id Superlogical.RexServer.Preview --source rex
+winget uninstall --id Superlogical.RexServer --source rex
 ```
 
 对于自行手动安装的 MSI，请在**添加或删除程序**中卸载 “Rex Server”。

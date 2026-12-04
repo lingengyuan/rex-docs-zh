@@ -1,7 +1,8 @@
 # Rex 官方文档中文译文目录
 
-本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 36 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
+本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 39 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
 
+- [Rex 是什么](what-is-rex.md)
 - [安装](installation.md)
 
 ## Features（功能）
@@ -67,3 +68,8 @@
 ## Beta
 
 1. [社区 MCP](beta/community-mcp.md)
+
+## Community（社区）
+
+1. [Discord 社区](community/discord.md)
+2. [社区 MCP](community/community-mcp.md)

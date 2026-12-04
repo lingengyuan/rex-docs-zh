@@ -1,11 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/freebsd/installation
-> 原文版本：fa5dcc4be7fc（抓取于 2026-11-24）
+> 原文版本：fc3b2f5c825c（抓取于 2026-12-04）
 
 # 在 FreeBSD 上安装
 
 Rex 可以在 FreeBSD 上作为服务端运行，以便客户端将其作为远程主机访问。
-
-**重要提示：** FreeBSD 版 Rex 目前处于测试阶段。使用 Discord 登录后，下方会显示安装命令。
 
 其他服务端文档（以[服务端模式](../linux/server-modes.md)为起始）同样适用于 FreeBSD。若其中提及 Linux 命令或路径，请使用[命令与路径](#命令与路径)中给出的 FreeBSD 对应项。
 

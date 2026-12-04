@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：950b865cc502（抓取于 2026-12-02）
+> 原文版本：cd68e553d6f2（抓取于 2026-12-04）
 
 # 服务端 API
 
@@ -741,6 +741,7 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 | `auth_key` |  | 用于无需浏览器即可登录设备的 Tailscale 认证密钥。仅在本次调用启动设备时使用。绝不记录日志或保存。 |
 | `advertise_tags` |  | 设备登录时携带的 Tailscale 标签（如 tag:rex）。仅在本次调用启动设备时使用。需要将 allow_tailnet_members 设置为 true。 |
 | `control_url` |  | 若本次调用启动设备，所登录的控制服务器地址，如 https://headscale.example.com。若省略，服务端使用其配置的控制服务器或 Tailscale 官方服务器。 |
+| `outbound` |  | True 允许服务端所在机器上的命令和应用通过该设备连接到 tailnet 设备，因此该机器无需 Tailscale 应用。除非你要求，否则保持关闭。在每次调用时均生效，即使设备已开启。 |
 
 内置 Tailscale 是集成在 Rex 内部的 Tailscale 实现。它使服务端作为独立的设备加入你的 tailnet，因此宿主机无需安装 Tailscale。
 

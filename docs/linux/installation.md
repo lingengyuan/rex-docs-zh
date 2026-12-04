@@ -1,11 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/installation
-> 原文版本：8df491c7f953（抓取于 2026-11-24）
+> 原文版本：90fb9318e67a（抓取于 2026-12-04）
 
 # 在 Linux 上安装
 
 Rex 可以在 Linux 上作为服务端运行，以便客户端将其作为远程主机访问。
-
-**重要提示：** Linux 版 Rex 目前处于测试阶段。使用 Discord 登录后，下方会显示安装命令。
 
 ## 快速入门
 
@@ -70,11 +68,11 @@ Rex 面向三个通道发布：
 
 | 通道 | 包含内容 |
 | --- | --- |
-| `stable` | 正式发布的版本（目前暂无） |
+| `stable` | 正式发布的版本 |
 | `preview` | 下一个发布版本的带标签预览版 |
 | `snapshot` | 频繁构建的最新版本，可能不够稳定 |
 
-安装脚本默认使用 `stable`，但在首个稳定版发布之前，会自动回退至 `preview` 并在输出中予以提示。
+安装命令使用 `stable`。
 
 若要在日后切换通道，请修改软件源文件中的通道名称：在 `/etc/apt/sources.list.d/rex.sources` 中修改 `Suites:`，在 `/etc/yum.repos.d/rex.repo` 或 zypper 软件源中修改 `name` 与 `baseurl` 行，或在 `/etc/pacman.d/rex.conf` 中修改 `Server` 行。在 Alpine 上，如果软件源由安装脚本配置，请在 `/etc/apk/repositories.d/rex.list` 中修改；如果是自行添加的，请在 `/etc/apk/repositories` 的 Rex 行中修改，随后运行 `apk update`。
 
@@ -158,7 +156,7 @@ rex server start
 软件源中一次仅列出一个 Rex 版本，即该通道上的最新版本。较早的软件包保留在通道目录中，若要回退至某个版本，可将其 URL 传递给 `pacman -U`：
 
 ```sh
-sudo pacman -U https://pkgs.superlogical.com/rex/arch/snapshot/x86_64/rex-VERSION-1-x86_64.pkg.tar.zst
+sudo pacman -U https://pkgs.superlogical.com/rex/arch/stable/x86_64/rex-VERSION-1-x86_64.pkg.tar.zst
 ```
 
 如果先前从 AUR 安装了 `rex-bin`，请先使用 `sudo pacman -R rex-bin` 将其卸载。该包与 `rex` 冲突，安装脚本在将其移除前会中止执行。与 `rex` 不同，卸载 `rex-bin` 不会停止或禁用 Rex 单元，因此请先停止并禁用已启用的单元：
@@ -211,7 +209,7 @@ Rex 为每个通道都提供了一个 flake，位于 `https://pkgs.superlogical.
 若要在不安装的情况下试用 Rex：
 
 ```sh
-nix run https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz -- --help
+nix run https://pkgs.superlogical.com/rex/nix/stable.tar.gz -- --help
 ```
 
 通道 URL 始终提供该通道上的最新版本，但 `flake.lock` 会记录确切版本，因此在发布更新版本后 lock 仍能正常工作。若要更新至最新版本，请运行 `nix flake update rex`。
@@ -233,7 +231,7 @@ nix run https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz -- --help
 
 ```nix
 {
-  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
 
   outputs = { nixpkgs, rex, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
@@ -278,7 +276,7 @@ home-manager 模块可为你的自有账户配置 Rex。它适用于任何带有
 
 ```nix
 {
-  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+  inputs.rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
 
   outputs = { home-manager, nixpkgs, rex, ... }: {
     homeConfigurations.alice = home-manager.lib.homeManagerConfiguration {
