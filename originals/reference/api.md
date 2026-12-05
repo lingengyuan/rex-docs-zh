@@ -21,13 +21,13 @@ Close a block and end the program running in it.
 | `block_id` |  | The block to close. It may be a detached block. Send this or window_id, not both. |
 | `window_id` |  | The window whose focused block to close. It doesn't have to be the active window. Send this or block_id, not both. |
 | `keep_last` |  | If true, fail rather than close the only block left in a window, counting floating layers. Ignored for detached blocks. |
-| `undoable` |  | If true, hold the block for about a minute so that the calling client can bring it back with client.undo_close. Send it when a person closed the block. It only has an effect for a client attached to the session, and for a block that is in a window and has started. |
+| `undoable_for_secs` |  | How many seconds to hold the block so that the calling client can bring it back with client.undo_close. Send it when a person closed the block. Zero, or leaving it out, closes at once. The server holds for at most 600 seconds, however many are asked for. It only has an effect for a client attached to the session, and for a block that is in a window and has started. |
 
 Send exactly one of `block_id` and `window_id`. If you send both, or neither, the call fails with `bad_request`.
 
-The server sends `block_closed` when the block closes. If it was the last block in its window, the window closes too and the server sends `window_closed`.
+The server sends `block_closed`, with `reason` set to `request`, when the block closes. If it was the last block in its window, the window closes too and the server sends `window_closed`.
 
-If `undoable` is true and the caller is a client attached to the session, the server instead keeps the block running, out of every window, for about a minute, so that `client.undo_close` can put it back. The view changes at once, and `block_closed` arrives only once the block is freed. A block that is in no window, or is still starting, closes at once all the same.
+If `undoable_for_secs` is above zero and the caller is a client attached to the session, the server instead keeps the block running, out of every window, for that many seconds, 600 at most, so that `client.undo_close` can put it back. The view changes at once, and `block_closed` arrives only once the block is freed. A block that is in no window, or is still starting, closes at once all the same.
 
 If `keep_last` is true and the block is the only one left in its window, counting blocks in floating layers, the call fails with `bad_request` and closes nothing.
 
@@ -48,6 +48,8 @@ Send an input event, such as a key press or a paste, to a block.
 | `event` | Yes | The event to send: its type, such as paste, and its payload. |
 
 A client may send only `key`, `paste`, `mouse`, `wheel`, and `focus` events. Every other event type is sent only by the server. A `paste` event's `payload` is `{"text": "..."}`, and a `focus` event's `payload` is `{"action": "in"}` or `{"action": "out"}`.
+
+Whether a paste submits depends on the program. If the program has turned on bracketed paste, the text arrives wrapped in markers and its newlines stay part of the text. Otherwise each newline becomes a carriage return, which submits the line. To paste and submit in one step that works either way, call the terminal's `input` method through `block.method` with the args `{"parts": [{"paste": "echo hello"}, {"key": "enter"}]}`. A paste event followed by a key event takes two calls, and other input can land between them.
 
 The event goes straight to the block, so Lua key bindings never see it. To give key bindings the first chance at a key, use `client.key` instead.
 
@@ -204,7 +206,7 @@ Bindings stack in layers, from bottom to top: your `defaults`, then the account'
 
 A layer's `name` becomes the `source` of its bindings and of warnings about it. If a name is empty, contains a colon, or is used by another layer in either list, the call fails with `bad_request`.
 
-The keymap is always the calling client's, so a request that includes `client_id` fails with `bad_request`. So does a top-level `bindings` list, which older servers accepted. Send those bindings as a layer in `defaults` instead.
+The keymap is always the calling client's. `client_id` is optional, but if present it must name the calling client, or the call fails with `bad_request`. A top-level `bindings` list, which older servers accepted, also fails with `bad_request`. Send those bindings as a layer in `defaults` instead.
 
 A key sequence such as ctrl+b followed by c is `["ctrl+b", "c"]` in `keys`. The configuration file writes it as `ctrl+b>c`, but the result always lists the keys separately. The server doesn't split an element such as `ctrl+b>c`. It treats it as a key it can't read.
 
@@ -349,7 +351,7 @@ Set or remove this client's label.
 | --- | --- | --- |
 | `label` | Yes | The label to set, such as studio. An empty string removes it. At most 64 bytes, with no control characters. |
 
-The label always belongs to the client that sends the request. A request that includes `client_id` fails with `bad_request`.
+The label always belongs to the client that sends the request. `client_id` is optional, but if present it must name that client, or the call fails with `bad_request`.
 
 The server removes whitespace from both ends of `label` before it checks the label, so a label of only spaces removes the current one.
 
@@ -371,7 +373,7 @@ Load Lua scripts for this client, replacing any it loaded before.
 | --- | --- | --- |
 | `scripts` | Yes | Every Lua source to load, run in order. They replace all the scripts loaded before. An empty list unloads them. |
 
-The scripts belong to this client and apply in every session it's attached to. A request that includes `session_id` or `client_id` fails with `bad_request`.
+The scripts belong to this client and apply in every session it's attached to. A request that includes `session_id` fails with `bad_request`. `client_id` is optional, but if present it must name the calling client, or the call fails with `bad_request`.
 
 If a script has a syntax error, raises an error, or runs longer than 5 seconds while it loads, the call fails with `bad_request`. The scripts loaded before keep running.
 
@@ -389,11 +391,11 @@ Reopen what this client closed most recently, a pane, a window, or a session, if
 
 The call reopens the caller's newest close that can still be undone, in whichever session it was. Each client has one history of closes for the whole server, and calling again reopens the one before. There is no redo.
 
-A close can be undone only if it asked to be, with `undoable` set to true. `block.close`, `session.close_window`, and `session.destroy` take it. Send it when a person closed something. A close without it can't be undone.
+A close can be undone only if it asked to be, with `undoable_for_secs` above zero. `block.close`, `session.close_window`, and `session.destroy` take it. Send it when a person closed something, with how many seconds they should be able to undo it for. The server holds for at most 600 seconds. A close without it can't be undone.
 
-When an attached client closes a block with `block.close`, or a window with `session.close_window`, and sends `undoable`, the server keeps the blocks running, out of every window, for about a minute, and sends `block_closed` only once it frees a block. Leaving the session frees the client's held blocks there at once.
+When an attached client closes a block with `block.close`, or a window with `session.close_window`, and sends `undoable_for_secs`, the server keeps the blocks running, out of every window, for that long, and sends `block_closed` only once it frees a block. Leaving the session frees the client's held blocks there at once.
 
-When an attached client destroys a session with `session.destroy`, and sends `undoable`, the server keeps the whole session, hidden, for about a minute. Undoing that brings the session back at its place in the session list, with the same ID, as it was. A `session_created` event announces it, and a `session_moved` event follows unless it is last. No client is attached to it, the caller included, and its blocks have no owner: attach to it as to a new session. The closes the caller could have undone in the session before it destroyed it are still its to undo, by calling again. Another client's are freed.
+When an attached client destroys a session with `session.destroy`, and sends `undoable_for_secs`, the server keeps the whole session, hidden, for that long. Undoing that brings the session back at its place in the session list, with the same ID, as it was. A `session_created` event announces it, and a `session_moved` event follows unless it is last. No client is attached to it, the caller included, and its blocks have no owner: attach to it as to a new session. The closes the caller could have undone in the session before it destroyed it are still its to undo, by calling again. Another client's are freed.
 
 The blocks come back where they were, with the same block, split, layer, and window IDs, owned by the caller. A closed window comes back at its place in the window order.
 
@@ -401,7 +403,7 @@ Focus moves to what came back, for every client attached to the session. A reope
 
 The close ended the blocks' data streams with `block_closed`. Open them again.
 
-If there is nothing left to reopen, the call fails with `not_found`. A request that includes `client_id` fails with `bad_request`.
+If there is nothing left to reopen, the call fails with `not_found`. `client_id` is optional, but if present it must name the calling client, or the call fails with `bad_request`.
 
 ## data
 
@@ -925,11 +927,11 @@ Close a window and every block in it.
 | --- | --- | --- |
 | `session_id` | Yes | The session to act on. |
 | `window_id` |  | The window to close. Leave it out to close the active window. Every block in it closes too. |
-| `undoable` |  | If true, hold the window's blocks for about a minute so that the calling client can bring the window back with client.undo_close. Send it when a person closed the window. It only has an effect for a client attached to the session. |
+| `undoable_for_secs` |  | How many seconds to hold the window's blocks so that the calling client can bring the window back with client.undo_close. Send it when a person closed the window. Zero, or leaving it out, closes at once. The server holds for at most 600 seconds, however many are asked for. It only has an effect for a client attached to the session. |
 
 The server closes every block in the window, which ends the programs running in them. The call returns once the blocks have closed.
 
-If `undoable` is true and the caller is a client attached to the session, the server instead keeps the window's blocks running, out of every window, for about a minute, so that `client.undo_close` can put the window back. `block_closed` arrives for each block only once it is freed.
+If `undoable_for_secs` is above zero and the caller is a client attached to the session, the server instead keeps the window's blocks running, out of every window, for that many seconds, 600 at most, so that `client.undo_close` can put the window back. `block_closed` arrives for each block only once it is freed.
 
 If the window was active, the window after it becomes active, or the one before it if it was last.
 
@@ -981,13 +983,17 @@ Destroy a session and close every block in it.
 | Field | Required | Description |
 | --- | --- | --- |
 | `session_id` | Yes | The session to destroy. Every block in it closes. |
-| `undoable` |  | If true, hold the session for about a minute, hidden, so that the calling client can bring it back with client.undo_close. Send it when a person destroyed the session. It only has an effect for a client attached to the session, and for a session that has a window. |
+| `undoable_for_secs` |  | How many seconds to hold the session, hidden, so that the calling client can bring it back with client.undo_close. Send it when a person destroyed the session. Zero, or leaving it out, closes at once. The server holds for at most 600 seconds, however many are asked for. It only has an effect for a client attached to the session, and for a session that has a window. |
 
 The server closes every window and block in the session. Closing a terminal hangs up the program running in it, as closing a terminal window does.
 
 The call returns once the session has closed. `session_destroyed` is the last event about the session, though a `client_script_events_dropped` event for it can still follow.
 
-If `undoable` is true, the caller is attached to the session with `session.attach` or `session.bootstrap`, and the session has a window, the server instead keeps the session for about a minute, hidden, with its blocks running, so that `client.undo_close` can bring it back. To every client it is destroyed all the same: every client is detached, `session_destroyed` goes out, and requests that name it fail with `session_not_found`. No `block_closed` events go out, then or when the server closes the session for good.
+If `undoable_for_secs` is above zero, the caller is attached to the session with `session.attach` or `session.bootstrap`, and the session has a window, the server instead keeps the session for that many seconds, 600 at most, hidden, with its blocks running, so that `client.undo_close` can bring it back. To every client it is destroyed all the same: every client is detached, `session_destroyed` goes out, and requests that name it fail with `session_not_found`.
+
+A session kept for undo sends no `block_closed` events, either when it is destroyed or later when the server closes it for good. `session_destroyed` is always the last event about a session, so a client that tracks blocks should treat it as the close of every block in the session.
+
+If `client.undo_close` brings the session back, the server sends `session_created` for it but no `block_created` events. Call `session.list_blocks` or `session.attach` to learn its blocks.
 
 The connection must be attached to the session, with `session.attach`, `session.bootstrap`, or `session.attach_all`, or the call fails with `conflict`.
 
@@ -1212,6 +1218,8 @@ List every block in the session, including detached blocks.
 Treat a `placement` you don't recognize like `detached`. The block exists and you can call its methods, but don't assume where it is shown.
 
 Blocks are sorted by `block_id`.
+
+A placed block has a `window_id`, the window it is in, and a `layer_id`, the layer that holds it. A pane of the window's own layout is in the window's tiled layer. Pass `layer_id` to `session.set_layer_state` to hide or show a floating pane. A detached block has neither. Older servers leave `layer_id` out.
 
 To see where each block sits in its window and which one has focus, call `session.view`.
 
@@ -1622,7 +1630,7 @@ Move a window, with its blocks still running, to another session.
 
 The window keeps its ID, label, layout, focused block and zoom, and its blocks keep their IDs and go on running. A terminal keeps its program and its scrollback.
 
-The session the window leaves sends `window_closed` and a `block_closed` for each block, as if the window had closed. The destination sends a `block_created` for each block and then `window_created`. A client that is attached to both sees the same IDs close in one and open in the other.
+The session the window leaves sends `window_closed` and a `block_closed` for each block, with `reason` set to `request`, as if the window had closed. The destination sends a `block_created` for each block and then `window_created`. A client that is attached to both sees the same IDs close in one and open in the other.
 
 Streams opened on the window's blocks through the session it left end. Open them again through the destination session.
 
@@ -1747,7 +1755,9 @@ An empty window query selects the window that holds `context.block_id`. If that 
 
 An empty block query selects `context.block_id` if that block is among those searched. Otherwise it selects the focused block of the window an empty window query would choose. With `scope.window`, it ignores `context.block_id` and selects that window's focused block.
 
-Block searches include detached blocks, which are running but aren't placed in any window. `scope.window` leaves them out. A block's `where` reads `window 2` or `detached`. When several sessions are searched, it names the session too, as in `window 2 of work`, and a window's `where` reads `in work`.
+A block candidate has a `layer_id`, the layer that holds the block. Pass it to `session.set_layer_state` to hide or show a floating pane you found by label, without reading `session.view`. A pane of the window's own layout is in the window's tiled layer. Older servers leave `layer_id` out.
+
+Block searches include detached blocks, which are running but aren't placed in any window. They have no `window_id` or `layer_id`. `scope.window` leaves them out. A block's `where` reads `window 2` or `detached`. When several sessions are searched, it names the session too, as in `window 2 of work`, and a window's `where` reads `in work`.
 
 To look up a connected client, such as Rex.app, set `kinds` to `["client"]`. A client query matches a full ID, a label, or the end of an ID, since clients have no positions. Every connected client is searched, unless `scope.session` limits the search to clients attached to that session.
 

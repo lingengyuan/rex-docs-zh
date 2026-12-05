@@ -27,6 +27,7 @@ Choose the color scheme, theme tint, panes, and how panes move. In Settings > In
 | --- | --- |
 | <span id="setting-interface-color-scheme" data-entry="Color Scheme"></span>Color Scheme | Appearance · Use Auto, Light, or Dark appearance. <span hidden>In Settings &gt; Interface.</span> <span hidden>appearance, display, system, device, mode, automatic, light mode, dark mode</span> |
 | <span id="setting-interface-tint-with-theme" data-entry="Tint with Theme"></span>Tint with Theme | Appearance · Match terminal colors or use standard iOS colors. <span hidden>In Settings &gt; Interface.</span> <span hidden>theme tint, use theme tint, tinting, matching, neutral, system colors, on, off</span> |
+| <span id="setting-interface-closing-last-tab" data-entry="Closing Last Tab"></span>Closing Last Tab | Tabs · Close the session, or keep it open with no tabs, when its last tab closes. <span hidden>In Settings &gt; Interface.</span> <span hidden>when the last tab closes, close last tab, last tab, final tab, empty session, keep session open, keep session, close session, destroy session, end session, session closes, no tabs</span> |
 | <span id="setting-interface-match-program-backgrounds" data-entry="Match Program Backgrounds"></span>Match Program Backgrounds | Panes · Color the screen with a full-screen program's background. <span hidden>In Settings &gt; Interface.</span> <span hidden>tint, screen color, header color, terminal background, program background, editor, full screen, tui, neovim, vim, extend, blend, match terminal</span> |
 
 ## Themes
@@ -89,14 +90,16 @@ Manage saved hosts, their connections, port forwards, and the shell each one sta
 
 ## Tailscale
 
-Sign in to Rex’s built-in Tailscale to reach tailnet hosts without the Tailscale app, see its account and connection, or sign out. In Settings > Tailscale. <span hidden>tailnet, vpn, wireguard, magicdns, ts.net, sign in, sign out, log out, account, relay, derp, peers, connections</span>
+Sign in to Rex’s built-in Tailscale to reach tailnet hosts without the Tailscale app, see its account, or sign out. In Settings > Tailscale. <span hidden>tailnet, vpn, wireguard, magicdns, ts.net, sign in, sign out, log out, account</span>
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale | Once signed in, turn Rex’s built-in Tailscale off or back on. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
-| <span id="setting-tailscale-use-this-device-s-vpn" data-entry="Use This Device’s VPN"></span>Use This Device’s VPN | Connect the built-in Tailscale through another VPN or proxy app when one is on, instead of around it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, route through, system routing, corporate vpn, bypass</span> |
-| <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server | See which control server the built-in Tailscale signs in with, such as Headscale. Sign out and back in to change it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
-| <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname | Choose the name the built-in Tailscale asks for, used to generate its Tailscale address. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
+| <span id="setting-tailscale-connection" data-entry="Connection"></span>Connection | Once connected, see this device’s address, relay, and how Rex reaches each device. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>address, relay, derp, peers, connections, devices, udp, direct</span> |
+| <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale | Advanced · Once signed in, turn Rex’s built-in Tailscale off or back on. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
+| <span id="setting-tailscale-use-this-device-s-vpn" data-entry="Use This Device’s VPN"></span>Use This Device’s VPN | Advanced · Connect the built-in Tailscale through another VPN or proxy app when one is on, instead of around it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, route through, system routing, corporate vpn, bypass</span> |
+| <span id="setting-tailscale-send-logs-to-tailscale" data-entry="Send Logs to Tailscale"></span>Send Logs to Tailscale | Advanced · Let the built-in Tailscale send its logs to Tailscale, which a tailnet with network flow logs requires. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>logging, flow logs, network flow logs, audit logs, logging required, diagnostics</span> |
+| <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server | Advanced · See which control server the built-in Tailscale signs in with, such as Headscale. Sign out and back in to change it. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
+| <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname | Choose this device’s name in your tailnet. <span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
 
 ## Developer Mode
 
@@ -104,7 +107,7 @@ Developer · Show advanced settings for networking and the terminal. In Settings
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics | With Developer Mode on, float the network path and host connections over the screen. <span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay</span> |
+| <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics | With Developer Mode on, float the network path and host connections over the screen, and log what the built-in Tailscale does. <span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay, tailscale log, sign in failed</span> |
 | <span id="setting-developer-mode-cursor-shaders" data-entry="Cursor Shaders"></span>Cursor Shaders | Cursor · With Developer Mode on, draw a trail shader, such as Warp, Comet, or Blaze, behind the cursor. <span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>cursor, cursor trail, cursor effect, cursor animation, smear, glow, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, ghostty shader, custom-shader, shadertoy, shader, experimental</span> |
 
 ## About

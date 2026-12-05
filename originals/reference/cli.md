@@ -163,18 +163,23 @@ rex do ~/.config/rex/init.lua --action dev_layout branch=main
 
 Send input to a terminal.
 
-TEXT is sent exactly as given, with no newline added. Use `rex send-key` enter to press Enter afterward. If TEXT is omitted, Rex sends what it reads from stdin.
+TEXT is sent exactly as given, with no newline added. If TEXT is omitted, Rex sends what it reads from stdin.
+
+Use `--submit` to run a command or submit a prompt. Rex pastes TEXT and then presses Enter as a single piece of input, so nothing else can get between them. This works in shells and in programs that treat long input as a paste, such as coding agents. Rex drops one trailing newline from TEXT first, so a line piped from stdin is submitted once.
 
 If `--block` is omitted, Rex uses REX_BLOCK if it names a live block. Otherwise, it uses the focused block of the default window.
 
 | Flag | Description |
 | --- | --- |
 | `-b, --block BLOCK` | Send to block BLOCK. |
+| `--submit` | Paste TEXT, then press Enter. |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
 
 ```sh
-rex send 'make test'
+rex send --submit 'make test'
+rex send --submit -b agent "$(cat prompt.txt)"
+printf 'make\n' | rex send --submit -b build
 rex send -b logs $'\003'
 printf 'y\n' | rex send
 rex send -s build -w 2 'ls'
@@ -198,7 +203,6 @@ Rex interprets printable keys using a US keyboard layout because send-key does n
 ```sh
 rex send-key enter
 rex send-key ctrl+c
-rex send 'make test' && rex send-key enter
 rex send-key -b logs ctrl+c
 rex send-key shift+left shift+left
 rex send-key --action release ctrl+[KeyQ]
@@ -787,18 +791,23 @@ List block types.
 
 Send input to a terminal.
 
-TEXT is sent exactly as given, with no newline added. Use `rex send-key` enter to press Enter afterward. If TEXT is omitted, Rex sends what it reads from stdin.
+TEXT is sent exactly as given, with no newline added. If TEXT is omitted, Rex sends what it reads from stdin.
+
+Use `--submit` to run a command or submit a prompt. Rex pastes TEXT and then presses Enter as a single piece of input, so nothing else can get between them. This works in shells and in programs that treat long input as a paste, such as coding agents. Rex drops one trailing newline from TEXT first, so a line piped from stdin is submitted once.
 
 If `--block` is omitted, Rex uses REX_BLOCK if it names a live block. Otherwise, it uses the focused block of the default window.
 
 | Flag | Description |
 | --- | --- |
 | `-b, --block BLOCK` | Send to block BLOCK. |
+| `--submit` | Paste TEXT, then press Enter. |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
 
 ```sh
-rex send 'make test'
+rex send --submit 'make test'
+rex send --submit -b agent "$(cat prompt.txt)"
+printf 'make\n' | rex send --submit -b build
 rex send -b logs $'\003'
 printf 'y\n' | rex send
 rex send -s build -w 2 'ls'
@@ -822,7 +831,6 @@ Rex interprets printable keys using a US keyboard layout because send-key does n
 ```sh
 rex send-key enter
 rex send-key ctrl+c
-rex send 'make test' && rex send-key enter
 rex send-key -b logs ctrl+c
 rex send-key shift+left shift+left
 rex send-key --action release ctrl+[KeyQ]
@@ -1296,7 +1304,7 @@ To enroll a new node without a browser, use a one-time auth key. Pass `--auth-ke
 | `--auth-key-file FILE` | Enroll a new node with the one-time tailscale auth key read from FILE ('-' for stdin). |
 | `--advertise-tag TAG` | Advertise ACL TAG (tag:name) when this call enrolls a new node (repeatable). |
 | `--control-url URL` | Register a node this call starts with the control server at URL, such as Headscale. |
-| `--outbound` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Also let commands and apps on this machine reach tailnet hosts through the node. |
+| `--outbound` | Also let commands and apps on this machine reach tailnet hosts through the node. |
 | `--json` | Output the resulting state as JSON. |
 
 ### `rex server tailscale off`
@@ -1531,6 +1539,8 @@ List the hosts your home keeps, including changes held for it, and the hosts of 
 
 FROM says which server a host came from, and is left out when your home is this machine. SOURCE is the init.lua line that declares a host, "stored" for a host added with `rex hosts`, or "held" for a host not yet sent to your home.
 
+A paired server, one that a device added with rex pair, is shown as "paired with this device" or "paired with another device". Only a device that has paired with the server can use it. Below the list are the servers this device has paired with that aren't in the host list.
+
 If your home is away, the list shows the hosts it had when it was last reached, and says how long ago that was. Warnings go to standard error.
 
 | Flag | Description |
@@ -1561,6 +1571,8 @@ Change the host called LABEL, ignoring case. Give at least one option. `--endpoi
 
 The change goes to the server the host came from: your home, or this machine. Editing a host declared in init.lua stores a host that takes the declaration's place. The line stays in the file, but no longer has an effect.
 
+If `--endpoint` leaves out a paired server's pair:// endpoint, this device is unpaired from that server, as `rex hosts remove` does.
+
 If the host is your home's and your home is away, the change is held on this machine and sent the next time `rex hosts` reaches your home.
 
 | Flag | Description |
@@ -1576,6 +1588,10 @@ Remove a host.
 Remove the host called LABEL, ignoring case, from the server it came from: your home, or this machine.
 
 Removing a host declared in init.lua hides it. The line stays in the file, but no longer has an effect.
+
+If the host is a server this device has paired with, this device is unpaired from it too. The server still lists this device as paired until it is removed there with rex pair remove.
+
+LABEL may also be the name or pair:// endpoint of a paired server that isn't in the host list, as `rex hosts` shows them. This device is then unpaired from that server.
 
 If the host is your home's and your home is away, the removal is held on this machine and sent the next time `rex hosts` reaches your home.
 

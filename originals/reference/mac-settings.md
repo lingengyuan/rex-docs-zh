@@ -77,13 +77,13 @@ Manage the local server, compatibility, and diagnostics. In Settings > Server > 
 | <span id="setting-rex-server-server-status" data-entry="Server status"></span>Server status | See whether the local server is running and for how long, with version and API details in its info popover. <span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>health, running, stopped, preparing server, failed, error, source checkout, server details, server version, api revision, uptime, running time, how long, started, duration</span> |
 | <span id="setting-rex-server-compatibility" data-entry="Compatibility"></span>Compatibility | When an update, compatibility issue, or pending settings change is detected, see the discrepancy and update or restart the server when appropriate. <span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>incompatible server, restart recommended, update rex app, restart server, upgrade server, newer server, available version, restart required, new features, apply settings, use bundled server, older app, backward compatible, a newer server is available, updating is optional, optional update, new API features are available, newer API features, unavailable features, server settings have changed, cannot connect to this server, this server requires a newer rex app, server and app are incompatible, reconnect, server compatibility, pending changes, update server, restart using included server, restart from source</span> |
 
-### Remote Address
+### Pair from Another Device
 
-Check serving progress, copy the address, or pair another device. In Settings > Server > Remote Address. <span hidden>tailnet, https, endpoint, connectivity</span>
+Check serving progress, copy the address, or pair another device. In Settings > Server > Pair from Another Device. <span hidden>tailnet, https, endpoint, connectivity, remote address</span>
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-remote-address-remote-address" data-entry="Remote Address"></span>Remote Address | Check serving progress and certificate readiness, retry, copy the address, or pair a device using its QR code. <span hidden>In Settings &gt; Server &gt; Remote Address.</span> <span hidden>copy remote address, tailscale connection progress, https, dns, hostname, endpoint, copy, qr, scan, pair, device, iphone, ipad, certificate, waiting for certificate, tls, ssl, secure, starting, stopping, connection progress, retry, connected, disconnected, approval, error, dns recovery</span> |
+| <span id="setting-pair-from-another-device-remote-address" data-entry="Remote Address"></span>Remote Address | Check serving progress and certificate readiness, retry, copy the address, or pair a device using its QR code. <span hidden>In Settings &gt; Server &gt; Pair from Another Device.</span> <span hidden>copy remote address, tailscale connection progress, https, dns, hostname, endpoint, copy, qr, scan, pair, device, iphone, ipad, certificate, waiting for certificate, tls, ssl, secure, starting, stopping, connection progress, retry, connected, disconnected, approval, error, dns recovery, set up tailscale, sign in, no address</span> |
 
 ### Server Version
 
@@ -165,6 +165,14 @@ Choose how many pane icons tabs show, and how tab and shell icons are colored. O
 | <span id="setting-tab-icons-shell-icon-theme" data-entry="Shell icon theme"></span>Shell icon theme | Choose Default artwork, Use theme for background and foreground colors, or Use theme accent for accents. <span hidden>In Settings &gt; Interface &gt; Tab icons.</span> <span hidden>shell colors, shell colours, terminal icon, shell palette, default, use theme, use theme accent, accent, background, foreground, glyph</span> |
 | <span id="setting-tab-icons-show-tab-icons" data-entry="Show tab icons"></span>Show tab icons | Show zero to three pane icons in vertical tabs, or up to five in horizontal tabs. <span hidden>In Settings &gt; Interface &gt; Tab icons.</span> <span hidden>icon count, icons per tab, number of icons, stack size, stack limit, icon count slider, slider, maximum, none, hide icons, no icons, zero icons, one icon, two icons, three icons, four icons, five icons, 0, 1, 2, 3, 4, 5, pane icons</span> |
 
+### Closing tabs
+
+Choose whether closing a session's last tab closes the session or keeps it open with no tabs. Opens from Customize tabs under Toolbar. In Settings > Interface > Closing tabs. <span hidden>tabs, close tab, customize tabs, session</span>
+
+| Setting | Description |
+| --- | --- |
+| <span id="setting-closing-tabs-closing-last-tab" data-entry="Closing last tab"></span>Closing last tab | Choose Close session, or Keep session to leave it open with no tabs. Applies when you close the last tab and when its program exits. <span hidden>In Settings &gt; Interface &gt; Closing tabs.</span> <span hidden>when the last tab closes, close last tab, last tab, final tab, empty session, keep session open, keep session, close session, destroy session, end session, session closes, exit, ctrl-d, control-d, shell exits, program exits, no tabs</span> |
+
 ### Tab behavior
 
 Choose whether horizontal tabs fill the tab bar. Opens from Customize tabs under Toolbar. In Settings > Interface > Tab behavior. <span hidden>tabs, tab bar, tab sizing, customize tabs</span>
@@ -191,6 +199,14 @@ Available with sidebar toolbar layouts: choose whether the sidebar resizes the w
 | <span id="setting-window-sidebar-text-size" data-entry="Sidebar text size"></span>Sidebar text size | Available with vertical tabs: set the size of session and tab titles in the sidebar, or follow the Sidebar icon size in System Settings. <span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>sidebar text, text size, tab title size, session title size, larger text, bigger text, sidebar icon size, sidebar row size, row height, follow system size</span> |
 | <span id="setting-window-preserve-width-when-resizing-sidebar" data-entry="Preserve width when resizing sidebar"></span>Preserve width when resizing sidebar | Available with vertical tabs: resize panes when showing or hiding the sidebar, keeping the window width unchanged. <span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>keep window width, preserve window width, fixed window width, resizing sidebar, window size, resize window, shrink window, grow window, keep window size, show sidebar, hide sidebar, toggle sidebar, collapse sidebar, fold sidebar, pane width, maximized, full screen</span> |
 | <span id="setting-window-use-a-gesture-to-toggle-the-sidebar" data-entry="Use a gesture to toggle the sidebar"></span>Use a gesture to toggle the sidebar | Available with vertical tabs: choose whether a swipe or an Option-swipe shows or hides the sidebar, or turn the gesture off. Hold the ⌥ key to scroll content sideways instead. <span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>show or hide sidebar, option-swipe, option swipe, ⌥, off, disable swipe, turn off swipe, no gesture, disable gesture, magic mouse, mouse, one finger, option scroll, alt scroll, option key, alt key, hold option, modifier, swipe, two finger swipe, two fingers, trackpad, gesture, trackpad gesture, sidebar swipe, swipe sidebar, fold sidebar, horizontal scroll, scroll sideways, sideways, side scroll, scroll left, scroll right, tui, diff, long lines</span> |
+
+### Undo Close
+
+Choose how long until a pane or tab cannot be brought back. In Settings > Interface > Undo Close. <span hidden>undo, closing</span>
+
+| Setting | Description |
+| --- | --- |
+| <span id="setting-undo-close-time-limit" data-entry="Time limit"></span>Time limit | Choose how long until a pane or tab cannot be brought back, or turn Undo Close off. <span hidden>In Settings &gt; Interface &gt; Undo Close.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
 
 ### Padding
 
@@ -312,13 +328,14 @@ Customize Rex's app icon and Dock and menu bar icon visibility. In Settings > Ge
 | <span id="setting-app-icon-app-icon" data-entry="App Icon"></span>App Icon | Choose Rexie, the Dynamic default icon, or one of the Alternates: Bright, Twilight, Vibe, Shell, or Spookie. <span hidden>In Settings &gt; General &gt; App Icon.</span> <span hidden>app icon, application icon, dock icon, custom icon, alternate icon, bright, bright icon, twilight, twilight icon, light icon, dark icon, artwork, dynamic, dynamic icon, rexie, vibe, vibe icon, glowing prompt, prompt icon, terminal prompt icon, spook, spook icon, spookie, ghost icon, blue icon</span> |
 | <span id="setting-app-icon-show-app-icon" data-entry="Show app icon"></span>Show app icon | Show Rex's icon in the Dock and menu bar, the Dock only, or the menu bar only while no window is open. <span hidden>In Settings &gt; General &gt; App Icon.</span> <span hidden>dock and menu bar, dock only, menubar only, menu bar only, dock icon, hide dock icon, show dock icon, dock visibility, application switcher, app switcher, command tab, cmd tab, menubar, menu bar icon, status item, status bar, tray icon, hide menu bar icon, show menu bar icon, hide, show, visibility</span> |
 
-### Launch
+### Startup
 
-Choose whether Rex opens workspace windows at startup. In Settings > General > Launch. <span hidden>launch, startup, start up, opening, background</span>
+Choose whether Rex opens at login and shows a window at startup. In Settings > General > Startup. <span hidden>launch, startup, start up, opening, background, login</span>
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-launch-show-window-on-launch" data-entry="Show window on launch"></span>Show window on launch | Automatically open workspace windows when Rex launches. <span hidden>In Settings &gt; General &gt; Launch.</span> <span hidden>show window on launch, open window on startup, launch in background, hide window on launch, restore windows, start minimized</span> |
+| <span id="setting-startup-open-rex-at-login" data-entry="Open Rex at login"></span>Open Rex at login | Open Rex when you log in to this Mac. <span hidden>In Settings &gt; General &gt; Startup.</span> <span hidden>launch at login, open at login, start at login, login items, login item, autostart, auto start, start at boot, start with mac, run at startup</span> |
+| <span id="setting-startup-show-a-window-when-rex-opens" data-entry="Show a window when Rex opens"></span>Show a window when Rex opens | Automatically open workspace windows when Rex launches. <span hidden>In Settings &gt; General &gt; Startup.</span> <span hidden>show window on launch, open window on startup, launch in background, hide window on launch, restore windows, start minimized</span> |
 
 ## Themes
 
@@ -511,7 +528,7 @@ Try features that aren't finished when Developer Mode is enabled. In Settings > 
 | <span id="setting-experimental-features-terminal-anchoring" data-entry="Terminal anchoring"></span>Terminal anchoring | Pin terminal text to the top or the bottom of each pane. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>anchor, terminal alignment, grid gravity, leftover row</span> |
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher | Open one list of every session, block, and reporting process from Go to Anything. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
 | <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance | Customize window transparency, blur, and inactive appearance. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
-| <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | Reach your saved tailnet hosts through this server, without the Tailscale app. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
+| <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale | Reach your saved tailnet hosts through this server, without the Tailscale app. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
 
 ### Local API
 

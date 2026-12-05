@@ -212,9 +212,9 @@ doesn't work in:
 - an action run by `rex.invoke`
 - a function that a library calls, such as a `table.sort` comparator
 
-There, both functions return `nil` and `failed` without asking anyone, and
-the log gets a warning. To ask from a key, define an action and bind the key
-to its name.
+There, both functions return `nil` and `failed` without asking anyone. At
+the top level of the configuration file, the call is also reported as a
+warning. To ask from a key, define an action and bind the key to its name.
 
 ## Running Without a Person
 
