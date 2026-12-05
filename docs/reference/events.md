@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/events
-> 原文版本：0fed8f7e22f8（抓取于 2026-11-26）
+> 原文版本：69d1a7c91c06（抓取于 2026-12-05）
 
 # 事件
 
@@ -55,6 +55,7 @@ end)
 | `active_window_changed` | 另一个窗口变为活动窗口。 | `window_id` |
 | `block_created` | 创建块。 | `block_id` |
 | `block_closed` | 关闭块。 | `block_id` |
+| `block_owner_changed` | 块的所有者发生变更。 | `block_id`, `owner`, `previous`, `reason` |
 | `session_label_changed` | 重命名会话。 | `label` |
 | `session_view_changed` | 会话布局发生任何变化。 | `revision` |
 | `client_connected` | 客户端连接到会话。 | `client_id`, `principal`, `connected_at` |
@@ -63,6 +64,8 @@ end)
 | `creator_changed` | 会话可以创建的块类型发生变更。 | |
 
 `session_view_changed` 紧随本表中几乎所有其他事件之后触发，因为大多数事件都会改变布局。通过处理该事件可对任何结构变化做出响应，并可调用 `rex.session.view` 获取新的布局。
+
+`block_owner_changed` 中的 `owner` 和 `previous` 是客户端 ID。没有所有者时，相应字段会缺失。`reason` 为 `create`、`take`、`request`、`disown`、`lost`、`disconnect` 或 `restore`。较新的服务端可能会增加更多原因。块关闭时不会触发该事件。
 
 ## 终端事件
 
@@ -75,6 +78,10 @@ end)
 | `terminal.title_changed` | 终端标题发生变化。 | `title`, `owner` |
 | `terminal.bell` | 终端收到响铃字符。 | |
 | `terminal.process_changed` | 前台进程发生变更。 | `generation`, `foreground`, `ancestors` |
+| `terminal.ports_changed` | 终端中程序监听的 TCP 端口发生变更。 | `status`, `ports`, `processes` |
+| `terminal.size_changed` | 终端尺寸发生变化。 | `columns`, `rows`, `cell_width_px`, `cell_height_px`, `owner`, `principal` |
+| `terminal.selection_copied` | 你用鼠标完成文本选择。 | `text`, `id`, `bytes` |
+| `terminal.url_clicked` | 你点击程序打印的链接。 | `url` |
 | `terminal.desktop_notification` | 程序请求桌面通知。 | `title`, `body` |
 | `terminal.progress_report` | 程序上报进度。 | `state`, `progress` |
 | `terminal.clipboard_written` | 程序向剪贴板写入内容。 | `text` |
@@ -86,8 +93,10 @@ end)
 
 - `terminal.child_exited` 针对终端所启动的程序（通常是你的 Shell）。它不会在 Shell 内部运行的每个命令退出时触发。通过 `command` 启动的终端会在该命令退出时触发此事件。
 - `pwd` 是一个形如 `file://hostname/Users/you/src` 的 URL，而非普通路径。它仅由配置了上报功能的 Shell 进行上报。
-- `owner` 是一个包含引起变更的进程的 `pid` 与 `name` 的表。
+- `owner` 是一个包含引起变更的进程的 `pid` 与 `name` 的表。在 `terminal.size_changed` 中，它改为被应用尺寸的客户端 ID。
 - `foreground` 是一个描述前台进程的表，包含 `name`、`cwd`、`pid` 等字段。它可以为 `nil`。
+- `terminal.ports_changed` 保存完整列表，与终端的 `ports` 方法返回的内容相同。该事件可能延迟一秒到几分钟到达。
+- `terminal.selection_copied` 中的 `text` 在选择内容过大时缺失。请用终端的 `blob_read` 方法和 `id` 读取。
 - `records` 是终端最新的完整[程序恢复](../build/program-resume.md)记录列表。每条记录包含 `owner`、`program`、`cwd`、`reported_at`、`chosen`、`trusted`、`rule` 和 `untrusted_reason`，其中为 false 或空的字段会被省略。由于命令中可能包含敏感信息且所有监听者都会收到该事件，因此记录中不包含命令内容。如需读取命令，请调用终端的 `program_resume_records` [方法](../automate/server-api.md#块方法)。
 - `terminal.program_resume_changed` 中的 `reason` 为 `report`、`clear`、`rejected`、`owner_exited` 或 `rules_changed`。较新的服务端可能会增加更多原因。
 

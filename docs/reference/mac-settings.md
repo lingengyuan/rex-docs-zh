@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：8e5f336213fa（抓取于 2026-12-04）
+> 原文版本：3a791575fc0d（抓取于 2026-12-05）
 
 # Mac 设置
 
@@ -69,12 +69,12 @@
 | <span id="setting-rex-server-server-status" data-entry="Server status"></span>Server status（服务端状态） | 查看本地服务端是否正在运行以及运行了多长时间，其信息浮层中提供了版本与 API 详情。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>health, running, stopped, preparing server, failed, error, source checkout, server details, server version, api revision, uptime, running time, how long, started, duration</span> |
 | <span id="setting-rex-server-compatibility" data-entry="Compatibility"></span>Compatibility（兼容性） | 当检测到更新、兼容性问题或待应用的设置变更时，查看差异并在适当时机更新或重启服务端。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>incompatible server, restart recommended, update rex app, restart server, upgrade server, newer server, available version, restart required, new features, apply settings, use bundled server, older app, backward compatible, a newer server is available, updating is optional, optional update, new API features are available, newer API features, unavailable features, server settings have changed, cannot connect to this server, this server requires a newer rex app, server and app are incompatible, reconnect, server compatibility, pending changes, update server, restart using included server, restart from source</span> |
 
-### 远程地址（Remote Address）
-查看服务进度、复制地址或配对其他设备。位于“设置”>“服务端”>“Remote Address”。 <span hidden>tailnet, https, endpoint, connectivity</span>
+### 从其他设备配对（Pair from Another Device）
+查看服务进度、复制地址或配对其他设备。位于“设置”>“服务端”>“Pair from Another Device”。 <span hidden>tailnet, https, endpoint, connectivity, remote address</span>
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-remote-address-remote-address" data-entry="Remote Address"></span>Remote Address（远程地址） | 查看服务进度与证书就绪状态，重试连接、复制地址，或使用其二维码配对设备。<span hidden>In Settings &gt; Server &gt; Remote Address.</span> <span hidden>copy remote address, tailscale connection progress, https, dns, hostname, endpoint, copy, qr, scan, pair, device, iphone, ipad, certificate, waiting for certificate, tls, ssl, secure, starting, stopping, connection progress, retry, connected, disconnected, approval, error, dns recovery</span> |
+| <span id="setting-pair-from-another-device-remote-address" data-entry="Remote Address"></span>Remote Address（远程地址） | 查看服务进度与证书就绪状态，重试连接、复制地址，或使用其二维码配对设备。<span hidden>In Settings &gt; Server &gt; Pair from Another Device.</span> <span hidden>copy remote address, tailscale connection progress, https, dns, hostname, endpoint, copy, qr, scan, pair, device, iphone, ipad, certificate, waiting for certificate, tls, ssl, secure, starting, stopping, connection progress, retry, connected, disconnected, approval, error, dns recovery, set up tailscale, sign in, no address</span> |
 
 ### 服务端版本（Server Version）
 查看服务端版本、其是否与当前应用兼容，以及安装其他版本。位于“设置”>“服务端”>“Server Version”。 <span hidden>version, release, what's new, download</span>
@@ -152,6 +152,14 @@
 | <span id="setting-tab-icons-shell-icon-theme" data-entry="Shell icon theme"></span>Shell icon theme（Shell 图标主题） | 选择默认图形、使用主题的前景与背景色，或使用主题强调色。<span hidden>In Settings &gt; Interface &gt; Tab icons.</span> <span hidden>shell colors, shell colours, terminal icon, shell palette, default, use theme, use theme accent, accent, background, foreground, glyph</span> |
 | <span id="setting-tab-icons-show-tab-icons" data-entry="Show tab icons"></span>Show tab icons（显示标签页图标） | 在垂直标签页中显示 0 到 3 个窗格图标，在水平标签页中最多显示 5 个。<span hidden>In Settings &gt; Interface &gt; Tab icons.</span> <span hidden>icon count, icons per tab, number of icons, stack size, stack limit, icon count slider, slider, maximum, none, hide icons, no icons, zero icons, one icon, two icons, three icons, four icons, five icons, 0, 1, 2, 3, 4, 5, pane icons</span> |
 
+### 关闭标签页（Closing tabs）
+
+选择关闭会话的最后一个标签页时，是关闭会话，还是保持会话打开但不含任何标签页。从“工具栏”下的“自定标签页”打开。位于“设置”>“界面”>“Closing tabs”。 <span hidden>tabs, close tab, customize tabs, session</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-closing-tabs-closing-last-tab" data-entry="Closing last tab"></span>Closing last tab（关闭最后一个标签页） | 选择 Close session（关闭会话），或选择 Keep session（保持会话）使会话保持打开且不含标签页。在你关闭最后一个标签页以及其程序退出时生效。<span hidden>In Settings &gt; Interface &gt; Closing tabs.</span> <span hidden>when the last tab closes, close last tab, last tab, final tab, empty session, keep session open, keep session, close session, destroy session, end session, session closes, exit, ctrl-d, control-d, shell exits, program exits, no tabs</span> |
+
 ### 标签页行为（Tab behavior）
 选择水平标签页是否填满标签栏。从“工具栏”下的“自定标签页”打开。位于“设置”>“界面”>“Tab behavior”。 <span hidden>tabs, tab bar, tab sizing, customize tabs</span>
 
@@ -175,6 +183,14 @@
 | <span id="setting-window-sidebar-text-size" data-entry="Sidebar text size"></span>Sidebar text size（边栏文字大小） | 在垂直标签页下可用：设置边栏中会话和标签页标题的大小，或跟随系统设置中的边栏图标大小。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>sidebar text, text size, tab title size, session title size, larger text, bigger text, sidebar icon size, sidebar row size, row height, follow system size</span> |
 | <span id="setting-window-preserve-width-when-resizing-sidebar" data-entry="Preserve width when resizing sidebar"></span>Preserve width when resizing sidebar（调整边栏大小时保持窗口宽度） | 在垂直标签页下可用：在显示或隐藏边栏时调整窗格大小，保持窗口总宽度不变。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>keep window width, preserve window width, fixed window width, resizing sidebar, window size, resize window, shrink window, grow window, keep window size, show sidebar, hide sidebar, toggle sidebar, collapse sidebar, fold sidebar, pane width, maximized, full screen</span> |
 | <span id="setting-window-use-a-gesture-to-toggle-the-sidebar" data-entry="Use a gesture to toggle the sidebar"></span>Use a gesture to toggle the sidebar（使用手势切换边栏） | 在垂直标签页下可用：选择使用单指/双指轻扫或 Option+轻扫显示/隐藏边栏，亦可关闭手势。按住 ⌥ 键可改为水平滚动内容。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>show or hide sidebar, option-swipe, option swipe, ⌥, off, disable swipe, turn off swipe, no gesture, disable gesture, magic mouse, mouse, one finger, option scroll, alt scroll, option key, alt key, hold option, modifier, swipe, two finger swipe, two fingers, trackpad, gesture, trackpad gesture, sidebar swipe, swipe sidebar, fold sidebar, horizontal scroll, scroll sideways, sideways, side scroll, scroll left, scroll right, tui, diff, long lines</span> |
+
+### 撤销关闭（Undo Close）
+
+选择窗格或标签页在多长时间后无法恢复。位于“设置”>“界面”>“Undo Close”。 <span hidden>undo, closing</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-undo-close-time-limit" data-entry="Time limit"></span>Time limit（时间限制） | 选择窗格或标签页在多长时间后无法恢复，或关闭撤销关闭功能。<span hidden>In Settings &gt; Interface &gt; Undo Close.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
 
 ### 内边距（Padding）
 设置窗格边缘与终端文本之间的间距，以及是否填充程序颜色。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Padding”。 <span hidden>pane padding, terminal padding, inset, margin, margins, gutter, spacing around text, edges, window padding, pane background, background</span>
@@ -287,12 +303,13 @@
 | <span id="setting-app-icon-app-icon" data-entry="App Icon"></span>App Icon（应用图标） | 为应用图标选择 Rexie（动态默认图标），或备选图标之一：Bright、Twilight、Vibe、Shell 或 Spookie。<span hidden>In Settings &gt; General &gt; App Icon.</span> <span hidden>app icon, application icon, dock icon, custom icon, alternate icon, bright, bright icon, twilight, twilight icon, light icon, dark icon, artwork, dynamic, dynamic icon, rexie, vibe, vibe icon, glowing prompt, prompt icon, terminal prompt icon, spook, spook icon, spookie, ghost icon, blue icon</span> |
 | <span id="setting-app-icon-show-app-icon" data-entry="Show app icon"></span>Show app icon（显示应用图标） | 在 Dock 和菜单栏、仅 Dock，或未打开窗口时仅菜单栏中显示 Rex 图标。<span hidden>In Settings &gt; General &gt; App Icon.</span> <span hidden>dock and menu bar, dock only, menubar only, menu bar only, dock icon, hide dock icon, show dock icon, dock visibility, application switcher, app switcher, command tab, cmd tab, menubar, menu bar icon, status item, status bar, tray icon, hide menu bar icon, show menu bar icon, hide, show, visibility</span> |
 
-### 启动（Launch）
-选择 Rex 启动时是否打开工作区窗口。位于“设置”>“通用”>“Launch”。 <span hidden>launch, startup, start up, opening, background</span>
+### 启动（Startup）
+选择 Rex 是否在登录时打开，以及启动时是否显示窗口。位于“设置”>“通用”>“Startup”。 <span hidden>launch, startup, start up, opening, background, login</span>
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-launch-show-window-on-launch" data-entry="Show window on launch"></span>Show window on launch（启动时显示窗口） | 在 Rex 启动时自动打开工作区窗口。<span hidden>In Settings &gt; General &gt; Launch.</span> <span hidden>show window on launch, open window on startup, launch in background, hide window on launch, restore windows, start minimized</span> |
+| <span id="setting-startup-open-rex-at-login" data-entry="Open Rex at login"></span>Open Rex at login（登录时打开 Rex） | 登录这台 Mac 时打开 Rex。<span hidden>In Settings &gt; General &gt; Startup.</span> <span hidden>launch at login, open at login, start at login, login items, login item, autostart, auto start, start at boot, start with mac, run at startup</span> |
+| <span id="setting-startup-show-a-window-when-rex-opens" data-entry="Show a window when Rex opens"></span>Show a window when Rex opens（Rex 打开时显示窗口） | 在 Rex 启动时自动打开工作区窗口。<span hidden>In Settings &gt; General &gt; Startup.</span> <span hidden>show window on launch, open window on startup, launch in background, hide window on launch, restore windows, start minimized</span> |
 
 ## 主题
 
@@ -468,7 +485,7 @@
 | <span id="setting-experimental-features-terminal-anchoring" data-entry="Terminal anchoring"></span>Terminal anchoring（终端锚定） | 将终端文本固定在每个窗格的顶部或底部。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>anchor, terminal alignment, grid gravity, leftover row</span> |
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher（新版快速切换器） | 在“前往任意位置”中打开一个汇总所有会话、块和报告中进程的统一列表。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
 | <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance（高级外观） | 自定义窗口透明度、模糊和非活动外观。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
-| <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale（通过此服务端的 Tailscale 连接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 无需 Tailscale 应用，即可通过此服务端访问你已保存的 tailnet 主机。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
+| <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale（通过此服务端的 Tailscale 连接） | 无需 Tailscale 应用，即可通过此服务端访问你已保存的 tailnet 主机。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
 
 ### 本地 API（Local API）
 在启用“开发者模式”时检查本地服务端的 API 端点。位于“设置”>“开发者”>“Local API”。 <span hidden>local server, control api, development, connection</span>

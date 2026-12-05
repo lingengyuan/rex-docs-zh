@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-settings
-> 原文版本：d5aea9b1904f（抓取于 2026-12-03）
+> 原文版本：248e36d455a0（抓取于 2026-12-05）
 
 # iOS 设置
 
@@ -25,6 +25,7 @@
 | --- | --- |
 | <span id="setting-interface-color-scheme" data-entry="Color Scheme"></span>Color Scheme（配色方案） | 外观 · 使用自动、浅色或深色外观。<span hidden>In Settings &gt; Interface.</span> <span hidden>appearance, display, system, device, mode, automatic, light mode, dark mode</span> |
 | <span id="setting-interface-tint-with-theme" data-entry="Tint with Theme"></span>Tint with Theme（随主题着色） | 外观 · 匹配终端颜色或使用标准 iOS 颜色。<span hidden>In Settings &gt; Interface.</span> <span hidden>theme tint, use theme tint, tinting, matching, neutral, system colors, on, off</span> |
+| <span id="setting-interface-closing-last-tab" data-entry="Closing Last Tab"></span>Closing Last Tab（关闭最后一个标签页） | 标签页 · 最后一个标签页关闭时，关闭会话，或保留一个没有标签页的会话。<span hidden>In Settings &gt; Interface.</span> <span hidden>when the last tab closes, close last tab, last tab, final tab, empty session, keep session open, keep session, close session, destroy session, end session, session closes, no tabs</span> |
 | <span id="setting-interface-match-program-backgrounds" data-entry="Match Program Backgrounds"></span>Match Program Backgrounds（匹配程序背景） | 窗格 · 使用全屏程序的背景为屏幕着色。<span hidden>In Settings &gt; Interface.</span> <span hidden>tint, screen color, header color, terminal background, program background, editor, full screen, tui, neovim, vim, extend, blend, match terminal</span> |
 
 ## 主题
@@ -87,14 +88,16 @@
 
 ## Tailscale
 
-登录 Rex 内置的 Tailscale 即可无需 Tailscale 应用而访问 tailnet 主机、查看其账户和连接状态或退出登录。位于“设置”>“Tailscale”。 <span hidden>tailnet, vpn, wireguard, magicdns, ts.net, sign in, sign out, log out, account, relay, derp, peers, connections</span>
+登录 Rex 内置的 Tailscale 即可无需 Tailscale 应用而访问 tailnet 主机、查看其账户或退出登录。位于“设置”>“Tailscale”。 <span hidden>tailnet, vpn, wireguard, magicdns, ts.net, sign in, sign out, log out, account</span>
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale（使用内置 Tailscale） | 登录后，关闭或重新开启 Rex 内置的 Tailscale。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
-| <span id="setting-tailscale-use-this-device-s-vpn" data-entry="Use This Device’s VPN"></span>Use This Device’s VPN（使用此设备的 VPN） | 在其他 VPN 或代理应用开启时，让内置 Tailscale 通过它连接，而不是绕开它。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, route through, system routing, corporate vpn, bypass</span> |
-| <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server（控制服务器） | 查看内置 Tailscale 登录所用的控制服务器（例如 Headscale）。退出后重新登录可更改该设置。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
-| <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname（首选主机名） | 选择内置 Tailscale 请求的主机名，用于生成其 Tailscale 地址。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
+| <span id="setting-tailscale-connection" data-entry="Connection"></span>Connection（连接） | 连接后，查看此设备的地址、中继，以及 Rex 访问每台设备的方式。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>address, relay, derp, peers, connections, devices, udp, direct</span> |
+| <span id="setting-tailscale-use-built-in-tailscale" data-entry="Use Built-in Tailscale"></span>Use Built-in Tailscale（使用内置 Tailscale） | 高级 · 登录后，关闭或重新开启 Rex 内置的 Tailscale。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>turn off, turn on, disable, enable, stop tailscale</span> |
+| <span id="setting-tailscale-use-this-device-s-vpn" data-entry="Use This Device’s VPN"></span>Use This Device’s VPN（使用此设备的 VPN） | 高级 · 在其他 VPN 或代理应用开启时，让内置 Tailscale 通过它连接，而不是绕开它。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>proxy, other vpn, route through, system routing, corporate vpn, bypass</span> |
+| <span id="setting-tailscale-send-logs-to-tailscale" data-entry="Send Logs to Tailscale"></span>Send Logs to Tailscale（发送日志到 Tailscale） | 高级 · 让内置 Tailscale 将日志发送到 Tailscale。启用网络流日志的 tailnet 需要此设置。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>logging, flow logs, network flow logs, audit logs, logging required, diagnostics</span> |
+| <span id="setting-tailscale-control-server" data-entry="Control Server"></span>Control Server（控制服务器） | 高级 · 查看内置 Tailscale 登录所用的控制服务器（例如 Headscale）。退出后重新登录可更改该设置。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>headscale, self-hosted, login server, coordination server, control url</span> |
+| <span id="setting-tailscale-preferred-hostname" data-entry="Preferred Hostname"></span>Preferred Hostname（首选主机名） | 选择此设备在 tailnet 中的名称。<span hidden>In Settings &gt; Tailscale.</span> <span hidden>machine name, tailnet name, magicdns name, rex-iphone, rex-ipad</span> |
 
 ## 开发者模式
 
@@ -102,7 +105,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics（网络诊断） | 在开启“开发者模式”时，在屏幕上悬浮显示网络路径与主机连接状态。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay</span> |
+| <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics（网络诊断） | 在开启“开发者模式”时，在屏幕上悬浮显示网络路径与主机连接状态，并记录内置 Tailscale 的行为。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay, tailscale log, sign in failed</span> |
 | <span id="setting-developer-mode-cursor-shaders" data-entry="Cursor Shaders"></span>Cursor Shaders（光标着色器） | 光标 · 在开启“开发者模式”时，在光标后方绘制拖尾着色器效果，例如 Warp、Comet 或 Blaze。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>cursor, cursor trail, cursor effect, cursor animation, smear, glow, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, ghostty shader, custom-shader, shadertoy, shader, experimental</span> |
 
 ## 关于

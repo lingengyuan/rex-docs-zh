@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/customize/actions
-> 原文版本：3b755d5e7617（抓取于 2026-11-19）
+> 原文版本：dc1e7fdd4eca（抓取于 2026-12-05）
 
 # 自定义操作
 
@@ -93,7 +93,8 @@ Error: no argument named "bogus"; the action takes file, ratio?
 | `ctx.session_id` | 操作所作用的会话。 |
 | `ctx.block_id` | 操作所作用的块，通常是获得焦点的块。 |
 | `ctx.client_id` | 请求执行该操作的客户端。 |
-| `ctx.origin` | 操作的触发方式：`key`、`palette`、`cli`、`api` 或 `script`。 |
+| `ctx.origin` | 操作的触发方式：`key`、`palette`、`api` 或 `script`。CLI 会报告 `api`。 |
+| `ctx.server` | 拥有该会话的服务端，当它不是运行该操作的服务端时。 |
 
 如果 Rex 无法获取对应的值，相应字段会不存在。
 
@@ -190,6 +191,8 @@ rex.action{
   end,
 }
 ```
+
+`exec` 中的命令在 Lua 执行的位置运行。在 `rex.action` 内，这个位置就是定义该操作的配置文件所在的机器。
 
 在操作等待命令执行期间，服务端会继续处理按键和其他操作，因此耗时较长的命令不会阻塞其他流程。操作仍须在 30 秒内完成，且其启动的任何命令都会在操作返回时停止。如果要执行需要持续运行的命令，可以使用 [`rex.exec.start`](../reference/lua.md#rexexecstartargv-opts) 并设置 `detach = true`。
 

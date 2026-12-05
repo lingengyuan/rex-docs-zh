@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/shell-scripting
-> 原文版本：e23665fce370（抓取于 2026-11-13）
+> 原文版本：0e188acb6181（抓取于 2026-12-05）
 
 # Shell 脚本
 
@@ -12,7 +12,7 @@ rex split -s work -- htop
 rex run -s work --label logs -- tail -f app.log
 ```
 
-如果不仅是连续执行几条命令，建议改用 [Lua 脚本](lua-scripts.md)。Lua 仅需与服务端建立一次连接即可完成本页展示的所有操作，且无需解析 JSON。
+如果不仅是连续执行几条命令，建议改用 [Lua 脚本](lua-scripts.md)。Lua 仅需与服务端建立一次连接即可完成本页的大部分操作，且无需解析 JSON。它不能按名称模拟按键，也不能按标签查找块；读取较长的回滚缓冲区需要多次调用。
 
 ## 记录与跟踪 ID
 

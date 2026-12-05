@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/lua
-> 原文版本：4453ed13189b（抓取于 2026-11-29）
+> 原文版本：c1e3debf14de（抓取于 2026-12-05）
 
 # Rex Lua API
 
@@ -30,15 +30,28 @@ Rex 在两个地方运行 Lua：配置文件和脚本。下文中的每个函数
 | `rex.call`, `rex.session.*`, `rex.block.call` | 失败 | 是 | 是 | 是 |
 | `rex.invoke` | 警告 | 是 | 是 | 是 |
 | `rex.client.queue` | 错误 | 仅操作 | 是 | 是 |
+| `rex.ui.*` | 失败 | 仅操作 | 无效果 | 无效果 |
 | `rex.exec`, `rex.exec.start` | 是 | 是 | 是 | 是 |
-| `rex.layout.*`, `rex.json.*`, `rex.log` | 是 | 是 | 是 | 是 |
+| `rex.layout.*`, `rex.json.*` | 是 | 是 | 是 | 是 |
+| `rex.log` | 无效果 | 无效果 | 是 | 是 |
 | `rex.sleep`, `rex.wait`, `rex.stop` | 缺失 | 缺失 | 是 | 是 |
 | `rex.after`, `rex.every` | 缺失 | 缺失 | 是 | 是 |
-| `rex.args`, `rex.session_id`, `rex.block_id` | 缺失 | 缺失 | 是 | 是 |
+| `rex.args`, `rex.session_id`, `rex.block_id`, `rex.client_id` | 缺失 | 缺失 | 是 | 是 |
 
 - **无效果（No effect）** 表示调用被接受但不会产生任何实际作用。脚本中的按键绑定和主机定义绝不会进入按键映射或服务端。
 - **缺失（Missing）** 表示该名称为 `nil`。调用它会报错，因此在两处共享的文件应先检查其是否存在。
 - **失败（Fails）** 表示调用返回 `nil` 和错误消息，并作为警告报告。
+
+## Lua 在哪里运行
+
+| Lua | 运行于 | API 调用发往 |
+| --- | --- | --- |
+| 配置文件 | 加载该文件的服务端所在的机器。 | 拥有操作所属会话的服务端。 |
+| 脚本 | 运行 `rex do` 的机器。 | `rex do` 连接的服务端。 |
+
+Rex for Mac 和 Rex for Windows 在本地客户端上，从各自自带服务端的配置文件运行每个操作，即使当前聚焦的会话位于远程主机。这与上表所述一致，因为这些服务端加载各自的配置文件；不过它们随客户端一起分发，因此这里明确说明。
+
+Rex for iOS 没有自带服务端，因此在拥有该会话的服务端上，从该服务端的配置文件运行操作。同样，这与上表所述一致。
 
 ## 按键绑定
 
@@ -136,6 +149,58 @@ rex.bind("cmd+d", "pane.split", { direction = "right" })
 
 当没有客户端可请求时，会引发错误。
 
+## 自定义 UI
+
+参见[自定义 UI](../customize/custom-ui.md)。
+
+### `rex.ui.input{ ... }`
+
+在命令面板中请用户输入一行文本，并返回用户输入的内容。没有回答时返回 `nil`、一个原因和详细信息。
+
+```lua
+local name, why = rex.ui.input{ title = "New branch" }
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `title` | 必需。问题的标题。 |
+| `placeholder` | 输入框为空时显示的提示文本。 |
+| `value` | 输入框的初始文本，供用户编辑。 |
+| `confirm` | 提交行的标签。 |
+| `timeout` | 等待回答的秒数。默认为 300，上限为 3600。 |
+
+原因为 `cancelled`、`timeout`、`no_client`、`unsupported`、`busy` 或 `failed`。`detail` 在 `failed` 时为一句说明，其他原因为 `nil`。参见[无回答时的返回值](../customize/custom-ui.md#无回答时的返回值)。
+
+提示只在操作的 `run` 及其直接调用的函数中有效。在其他任何位置调用，都会返回 `nil` 和 `failed`。在通过 `rex do` 运行的脚本中，它始终返回 `nil` 和 `unsupported`。
+
+### `rex.ui.pick{ ... }`
+
+在命令面板中显示列表，并返回用户所选列表项的 `id`。它接受与 `rex.ui.input` 相同的选项，以及以下选项：
+
+```lua
+local fruit = rex.ui.pick{
+  title = "Pick a fruit",
+  items = { "Apple", "Banana", "Cherry" },
+}
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `items` | 必需。供选择的列表，最多 2,000 项。 |
+| `multiple` | 设为 `true` 时，用户可以选多项，结果为 `id` 列表。 |
+| `allow_other` | 设为 `true` 时，用户可以用输入的文本作答，结果为表 `{ text = "..." }`。 |
+
+每个列表项是一个表，或一个同时作为其 `id` 和 `title` 的字符串：
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 必需。`rex.ui.pick` 为该列表项返回的值。在列表内唯一。 |
+| `title` | 列表项的主要文本。默认为 `id`。 |
+| `subtitle` | 第二行较弱化的副标题文本。 |
+| `icon` | [图标名称](../customize/custom-ui.md#图标)之一。 |
+| `detail` | 行末的短文本。 |
+| `selected` | 设为 `true` 时该项默认处于勾选状态。仅在启用 `multiple` 时有效。 |
+
 ## 调用 Rex
 
 参见 [Lua 脚本](../automate/lua-scripts.md#调用-rex)。
@@ -169,6 +234,7 @@ local view, err = rex.session.view{}
 | `zoom_block` | 切换或设置块是否填满其所在窗口。 |
 | `resize_pane` | 移动两个块之间的边框。 |
 | `resize_layer` | 设置浮动层的位置和大小。 |
+| `set_layer_state` | 最小化浮动层或将其恢复为正常状态。 |
 | `raise_layer`, `lower_layer` | 更改浮动层的叠放顺序。 |
 | `move_window` | 在标签页顺序中移动窗口。 |
 | `focus_block` | 聚焦某个块。 |
@@ -179,7 +245,8 @@ local view, err = rex.session.view{}
 | `set_label` | 设置会话的标签。 |
 | `set_window_label` | 设置窗口的标签。 |
 | `set_block_label` | 设置块的标签。 |
-| `attach`, `detach` | 更改脚本接收事件的目标会话。 |
+| `own_block`, `disown_block` | 为发起调用的客户端认领块，或放弃块。 |
+| `attach`, `detach` | 更改脚本接收事件的目标会话。仅在通过 `rex do` 运行的脚本中生效。 |
 | `help` | 描述会话中可用的方法。 |
 
 如需了解方法的参数与结果，请附带完整方法名称运行 `rex api describe`：
@@ -197,6 +264,18 @@ local result, err = rex.call("session.list")
 ```
 
 `rex api list` 可打印所有方法。
+
+`rex.call` 不会自动填充任何 ID。要向块发送输入事件（例如粘贴、按键或滚轮滚动），调用 `block.event` 并写出所有 ID：
+
+```lua
+rex.call("block.event", {
+  session_id = rex.session_id,
+  block_id   = rex.block_id,
+  event      = { type = "paste", payload = { text = "make test" } },
+})
+```
+
+事件直接发往块，因此按键绑定不会看到它。[`block.event`](api.md#blockevent) 说明了每种事件。
 
 ### `rex.block.call(creator, method[, args])`
 
@@ -218,10 +297,19 @@ local title = rex.block.call(terminal, "title", {}).title
 | `size` | 返回终端的尺寸（以字符单元格和像素为单位）。 |
 | `write` | 向终端写入字节，如同键盘输入。 |
 | `reset` | 重置终端。 |
+| `clear` | 清除屏幕和回滚缓冲区，保留当前行。 |
 | `resize` | 请求调整终端尺寸。 |
 | `set_theme` | 替换终端的默认颜色。 |
 | `program_status` | 返回程序报告的状态记录。 |
+| `program_resume_records` | 返回程序为[程序恢复](../build/program-resume.md)报告的命令。 |
 | `list_dir` | 列出指定路径下的目录。 |
+| `ports` | 列出终端内程序监听的 TCP 端口。 |
+| `modes` | 列出终端模式以及各模式是否开启。 |
+| `input_mode` | 返回终端处理键盘输入的方式，例如是否回显。 |
+| `clipboard_read` | 读取程序复制到剪贴板的文本。 |
+| `blob_read` | 读取过大、无法放入单个回复或事件的结果。 |
+| `upload_begin` | 开始向终端所在机器上传文件。 |
+| `download_begin` | 开始从终端所在机器下载文件。 |
 
 ### `rex.layout`
 
@@ -389,6 +477,8 @@ Rex 未知的选项会被忽略并输出警告。
 
 非零退出状态码依然属于有效结果，而非错误。请检查 `ok` 字段。
 
+命令在定义它的文件所在的同一台机器上运行。Rex for Mac 中的操作会在 Mac 上启动命令，即使其会话位于远程主机。
+
 当配置文件中的操作等待命令执行时，服务端会继续处理按键和其他操作。而在其他所有场景下，该等待均会阻塞脚本。
 
 ### `rex.exec.start(argv[, opts])`
@@ -462,3 +552,4 @@ local text = rex.json.encode({ name = "work", panes = { 1, 2 } })
 | `rex.args` | 脚本的参数（作为表）。未传递参数时为空表。 |
 | `rex.session_id` | 脚本所针对运行的会话 ID。 |
 | `rex.block_id` | 脚本所针对运行的块 ID，若无则为 `nil`。 |
+| `rex.client_id` | 通过 [`-C`](../automate/cli.md#命令目标) 或 `REX_CLIENT` 指定的客户端 ID，或为 `nil`。 |

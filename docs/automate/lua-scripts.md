@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/lua-scripts
-> 原文版本：95c00c40bfd9（抓取于 2026-11-13）
+> 原文版本：7bdf315c2414（抓取于 2026-12-05）
 
 # Lua 脚本
 
@@ -168,7 +168,7 @@ local ev = rex.wait(
 - `filter` 为可选项。表用于匹配字段与该表相等的事件；函数则会在传入事件时被调用，并在返回 `true` 时视为匹配。
 - `timeout` 为可选项，单位为秒。若不指定，`rex.wait` 将永久等待。
 
-`rex.wait` 将事件作为表返回。如果超时先发生，则返回 `nil` 和 `"timeout"`。
+`rex.wait` 返回两个表，即事件及其 `ctx`，与[处理程序](lua-events.md)得到的是同样的两个表。如果超时先发生，则返回 `nil` 和 `"timeout"`。
 
 [事件参考](../reference/events.md)列出了所有事件及其字段。
 
@@ -215,6 +215,8 @@ end
 ```
 
 命令是一个列表：首项为程序，后续为各项参数。没有 Shell 会对其进行解析，因此包含空格的路径或来自 `rex.args` 的值无需加引号。若需使用 Shell，可显式调用：`{ "sh", "-c", line }`。
+
+命令在运行 `rex do` 的机器上执行。在 Mac 上，`rex -S studio do build.lua` 作用于 `studio` 上的会话，但它的命令在 Mac 上运行。
 
 以非零状态码退出的命令仍会返回结果。可检查 `r.ok`，或通过 `r.code` 获取准确的状态码，通过 `r.stderr` 获取其向标准错误打印的内容。仅当命令完全无法运行时（例如程序未安装），`rex.exec` 才会返回 `nil` 和错误消息。
 

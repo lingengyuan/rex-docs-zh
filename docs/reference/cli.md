@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：7c05a333b303（抓取于 2026-12-04）
+> 原文版本：1f2ff2bd7dbb（抓取于 2026-12-05）
 
 # CLI 命令
 
@@ -161,18 +161,23 @@ rex do ~/.config/rex/init.lua --action dev_layout branch=main
 
 向终端发送输入。
 
-TEXT 按原样发送，不附加换行符。之后可使用 `rex send-key` enter 按下回车。若省略 TEXT，Rex 发送从标准输入读取的内容。
+TEXT 按原样发送，不附加换行符。若省略 TEXT，Rex 发送从标准输入读取的内容。
+
+使用 `--submit` 可运行命令或提交提示词。Rex 将 TEXT 粘贴后按回车，作为一整段输入，中间不会插入其他内容。这适用于 Shell，也适用于把长输入当作粘贴处理的程序，例如编码智能体。Rex 会先去掉 TEXT 末尾的一个换行符，因此从标准输入管道传入的一行只会被提交一次。
 
 当省略 `--block` 时，如果 REX_BLOCK 指定了一个活跃块，Rex 将使用该块；否则使用默认窗口中获得焦点的块。
 
 | 选项 | 说明 |
 | --- | --- |
 | `-b, --block BLOCK` | 发送至块 BLOCK。 |
+| `--submit` | 粘贴 TEXT，然后按回车。 |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
 
 ```sh
-rex send 'make test'
+rex send --submit 'make test'
+rex send --submit -b agent "$(cat prompt.txt)"
+printf 'make\n' | rex send --submit -b build
 rex send -b logs $'\003'
 printf 'y\n' | rex send
 rex send -s build -w 2 'ls'
@@ -196,7 +201,6 @@ Rex 使用美式键盘布局解析可打印字符，因为 send-key 不接收物
 ```sh
 rex send-key enter
 rex send-key ctrl+c
-rex send 'make test' && rex send-key enter
 rex send-key -b logs ctrl+c
 rex send-key shift+left shift+left
 rex send-key --action release ctrl+[KeyQ]
@@ -787,18 +791,23 @@ rex window move -s work build --to ops --before deploy --focus
 
 向终端发送输入。
 
-TEXT 按原样发送，不附加换行符。之后可使用 `rex send-key` enter 按下回车。若省略 TEXT，Rex 发送从标准输入读取的内容。
+TEXT 按原样发送，不附加换行符。若省略 TEXT，Rex 发送从标准输入读取的内容。
+
+使用 `--submit` 可运行命令或提交提示词。Rex 将 TEXT 粘贴后按回车，作为一整段输入，中间不会插入其他内容。这适用于 Shell，也适用于把长输入当作粘贴处理的程序，例如编码智能体。Rex 会先去掉 TEXT 末尾的一个换行符，因此从标准输入管道传入的一行只会被提交一次。
 
 当省略 `--block` 时，如果 REX_BLOCK 指定了一个活跃块，Rex 将使用该块；否则使用默认窗口中获得焦点的块。
 
 | 选项 | 说明 |
 | --- | --- |
 | `-b, --block BLOCK` | 发送至块 BLOCK。 |
+| `--submit` | 粘贴 TEXT，然后按回车。 |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
 
 ```sh
-rex send 'make test'
+rex send --submit 'make test'
+rex send --submit -b agent "$(cat prompt.txt)"
+printf 'make\n' | rex send --submit -b build
 rex send -b logs $'\003'
 printf 'y\n' | rex send
 rex send -s build -w 2 'ls'
@@ -822,7 +831,6 @@ Rex 使用美式键盘布局解析可打印字符，因为 send-key 不接收物
 ```sh
 rex send-key enter
 rex send-key ctrl+c
-rex send 'make test' && rex send-key enter
 rex send-key -b logs ctrl+c
 rex send-key shift+left shift+left
 rex send-key --action release ctrl+[KeyQ]
@@ -1298,7 +1306,7 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | `--auth-key-file FILE` | 使用从 FILE 读取的一次性 tailscale 认证密钥注册新节点（'-' 代表标准输入）。 |
 | `--advertise-tag TAG` | 此次调用注册新节点时通告 ACL TAG（tag:name）（可重复指定）。 |
 | `--control-url URL` | 将此次调用启动的节点向 URL 处的控制服务器（如 Headscale）注册。 |
-| `--outbound` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 同时允许本机上的命令和应用通过该节点访问 tailnet 主机。 |
+| `--outbound` | 同时允许本机上的命令和应用通过该节点访问 tailnet 主机。 |
 | `--json` | 将生成的状态以 JSON 格式输出。 |
 
 ### `rex server tailscale off`
@@ -1539,6 +1547,8 @@ rex keymap --json | jq '.bindings[] | select(.keys[0] == "cmd+d")'
 
 FROM 说明主机来自哪个服务端，当主服务端为本机时省略。SOURCE 为声明主机的 init.lua 代码行，对于通过 `rex hosts` 添加的主机显示为 “stored”，对于尚未发送到主服务端的更改显示为 “held”。
 
+通过 `rex pair` 添加的已配对服务端显示为 “paired with this device” 或 “paired with another device”。只有已与该服务端配对的设备才能使用它。列表下方列出本设备已配对、但不在主机列表中的服务端。
+
 如果主服务端离线，列表会显示上次连通时的主机，并说明那是多久之前。警告输出到标准错误。
 
 | 选项 | 说明 |
@@ -1569,6 +1579,8 @@ FROM 说明主机来自哪个服务端，当主服务端为本机时省略。SOU
 
 更改保存到主机来源的服务端：你的主服务端或本机。编辑在 init.lua 中声明的主机会存储一个取代该声明的主机。原代码行保留在文件中，但不再生效。
 
+如果 `--endpoint` 省略了已配对服务端的 pair:// 端点，本设备会与该服务端解除配对，效果与 `rex hosts remove` 相同。
+
 如果该主机属于主服务端且主服务端离线，更改会暂存在本机上并在 `rex hosts` 下次连接到主服务端时发送。
 
 | 选项 | 说明 |
@@ -1584,6 +1596,10 @@ FROM 说明主机来自哪个服务端，当主服务端为本机时省略。SOU
 从主机来源的服务端（你的主服务端或本机）移除名为 LABEL 的主机（忽略大小写）。
 
 移除在 init.lua 中声明的主机会将其隐藏。原代码行保留在文件中，但不再生效。
+
+如果该主机是本设备已配对的服务端，本设备也会与其解除配对。在服务端用 `rex pair remove` 移除之前，该服务端仍会将本设备列为已配对。
+
+LABEL 也可以是已配对服务端的名称或 pair:// 端点，即便该服务端不在主机列表中，`rex hosts` 也会显示它们。此时本设备会与该服务端解除配对。
 
 如果该主机属于主服务端且主服务端离线，移除操作会暂存在本机上并在 `rex hosts` 下次连接到主服务端时发送。
 
