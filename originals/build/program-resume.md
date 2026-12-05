@@ -113,6 +113,15 @@ doesn't explicitly define how its rules apply on other systems such as
 Windows. In all cases, apply the same concepts. If there are places that
 are unclear, we may update the specification to be explicit about it.
 
+Paths in a report are paths on the system where the program and the
+terminal run. On Windows, an absolute path starts with a drive letter,
+as in `C:\Users\me\code` or `C:/Users/me/code`, or with a network
+share, as in `\\server\share\code`. Windows reads `\code` and `/code`
+from the root of the current drive, and `C:code` from the current
+directory of drive `C`, so none of them are absolute. Neither is
+`/C:/Users/me/code`, the form that `file:` URLs use. A bare command name
+contains no `/`, no `\`, and no drive letter.
+
 ## Syntax
 
 ```
@@ -834,6 +843,7 @@ rejected report removes the records of its owner.
 
 | Date       | Revision | Changes |
 | ---------- | -------- | ------- |
+| 2026-12-01 | 0.6      | Absolute paths and command names on Windows. |
 | 2026-11-25 | 0.5      | Stricter command lookup. A missing `cwd` or a failed resume is not resumed. More guidance and clarifications. |
 | 2026-11-24 | 0.4      | Rename token environment variable |
 | 2026-11-24 | 0.3      | `mac`, `time`, `cwd` |

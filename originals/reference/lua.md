@@ -38,11 +38,13 @@ Anything short of working is noted at the top of the function's docs.
 | `rex.call`, `rex.session.*`, `rex.block.call` | Fails | Yes | Yes | Yes |
 | `rex.invoke` | Warning | Yes | Yes | Yes |
 | `rex.client.queue` | Error | Actions only | Yes | Yes |
+| `rex.ui.*` | Fails | Actions only | No effect | No effect |
 | `rex.exec`, `rex.exec.start` | Yes | Yes | Yes | Yes |
-| `rex.layout.*`, `rex.json.*`, `rex.log` | Yes | Yes | Yes | Yes |
+| `rex.layout.*`, `rex.json.*` | Yes | Yes | Yes | Yes |
+| `rex.log` | No effect | No effect | Yes | Yes |
 | `rex.sleep`, `rex.wait`, `rex.stop` | Missing | Missing | Yes | Yes |
 | `rex.after`, `rex.every` | Missing | Missing | Yes | Yes |
-| `rex.args`, `rex.session_id`, `rex.block_id` | Missing | Missing | Yes | Yes |
+| `rex.args`, `rex.session_id`, `rex.block_id`, `rex.client_id` | Missing | Missing | Yes | Yes |
 
 - **No effect** means the call is accepted and does nothing useful. A script's
   key bindings and hosts never reach a keymap or the server.
@@ -50,6 +52,23 @@ Anything short of working is noted at the top of the function's docs.
   between both should check for it first.
 - **Fails** means the call returns `nil` and an error message, and is reported
   as a warning.
+
+## Where Lua Runs
+
+| Lua | Runs On | API Calls Go To |
+| --- | --- | --- |
+| Configuration file | The machine of the server that loaded it. | The server that owns the action's session. |
+| Script | The machine you run `rex do` on. | The server `rex do` connects to. |
+
+Rex for Mac and Rex for Windows run every action from its own bundled server's
+configuration file, on the local client, even when the focused session is on a
+remote host. This is in line with what the table says above since these servers
+are loading their own configuration files, but we spell it out explicitly since
+they are bundled with clients.
+
+Rex for iOS has no bundled server, so it runs an action on the server that
+owns the session, from that server's configuration file. Similarly, this
+matches what the table above says.
 
 ## Key Bindings
 
@@ -163,6 +182,64 @@ discarded if it fails. In a script, each one is performed immediately.
 
 Raises an error when there is no client to ask.
 
+## Custom UI
+
+See [Custom UI](https://www.superlogical.com/rex/docs/customize/custom-ui.md).
+
+### `rex.ui.input{ ... }`
+
+Asks the person for a line of text in the command palette, and returns what
+they typed. Returns `nil`, a reason, and a detail when there's no answer.
+
+```lua
+local name, why = rex.ui.input{ title = "New branch" }
+```
+
+| Option | Description |
+| --- | --- |
+| `title` | Required. Names the question. |
+| `placeholder` | The hint shown while the field is empty. |
+| `value` | The text the field starts with, for the person to edit. |
+| `confirm` | The label of the row that submits. |
+| `timeout` | Seconds to wait for an answer. Defaults to 300, and is at most 3600. |
+
+The reason is `cancelled`, `timeout`, `no_client`, `unsupported`, `busy`, or
+`failed`. The detail is a sentence for `failed`, and `nil` for the others. See
+[When There Is No Answer](https://www.superlogical.com/rex/docs/customize/custom-ui.md#when-there-is-no-answer).
+
+A prompt only works inside an action's `run` and the functions it calls
+directly. Anywhere else, it returns `nil` and `failed`. In a script run with
+`rex do`, it always returns `nil` and `unsupported`.
+
+### `rex.ui.pick{ ... }`
+
+Shows a list in the command palette and returns the `id` of the item the
+person chose. It takes the same options as `rex.ui.input`, and these:
+
+```lua
+local fruit = rex.ui.pick{
+  title = "Pick a fruit",
+  items = { "Apple", "Banana", "Cherry" },
+}
+```
+
+| Option | Description |
+| --- | --- |
+| `items` | Required. The list to choose from, of at most 2,000 items. |
+| `multiple` | `true` lets the person choose several. The result is then a list of ids. |
+| `allow_other` | `true` lets the person answer with typed text. The result is then `{ text = "..." }`. |
+
+Each item is a table, or a string that is both its `id` and its `title`:
+
+| Field | Description |
+| --- | --- |
+| `id` | Required. What `rex.ui.pick` returns for the item. Unique within the list. |
+| `title` | The item's main text. Defaults to `id`. |
+| `subtitle` | A second, quieter line. |
+| `icon` | One of the [icon names](https://www.superlogical.com/rex/docs/customize/custom-ui.md#icons). |
+| `detail` | Short text at the far end of the row. |
+| `selected` | `true` starts the item chosen. Only with `multiple`. |
+
 ## Calling Rex
 
 See [Lua Scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#calling-rex).
@@ -198,6 +275,7 @@ local view, err = rex.session.view{}
 | `zoom_block` | Toggle or set whether a block fills its window. |
 | `resize_pane` | Move the border between two blocks. |
 | `resize_layer` | Set a floating layer's position and size. |
+| `set_layer_state` | Minimize a floating layer or return it to normal. |
 | `raise_layer`, `lower_layer` | Change a floating layer's stacking order. |
 | `move_window` | Move a window in the tab order. |
 | `focus_block` | Focus a block. |
@@ -208,7 +286,8 @@ local view, err = rex.session.view{}
 | `set_label` | Set the session's label. |
 | `set_window_label` | Set a window's label. |
 | `set_block_label` | Set a block's label. |
-| `attach`, `detach` | Change which session a script hears events from. |
+| `own_block`, `disown_block` | Claim blocks for the calling client, or give them up. |
+| `attach`, `detach` | Change which session a script hears events from. Only in scripts run with `rex do`. |
 | `help` | Describe the methods available through the session. |
 
 For the arguments and result of a method, run `rex api describe` with its
@@ -228,6 +307,20 @@ local result, err = rex.call("session.list")
 ```
 
 `rex api list` prints every method.
+
+`rex.call` fills in no IDs. To send a block an input event, such as a paste, a
+key, or a wheel scroll, call `block.event` with every ID written out:
+
+```lua
+rex.call("block.event", {
+  session_id = rex.session_id,
+  block_id   = rex.block_id,
+  event      = { type = "paste", payload = { text = "make test" } },
+})
+```
+
+The event goes straight to the block, so key bindings never see it.
+[`block.event`](https://www.superlogical.com/rex/docs/reference/api.md#blockevent) describes each kind of event.
 
 ### `rex.block.call(creator, method[, args])`
 
@@ -250,10 +343,19 @@ The terminal's methods are:
 | `size` | Return the terminal's size in cells and pixels. |
 | `write` | Write bytes to the terminal as if they were typed. |
 | `reset` | Reset the terminal. |
+| `clear` | Clear the screen and scrollback, keeping the current line. |
 | `resize` | Request a size for the terminal. |
 | `set_theme` | Replace the terminal's default colors. |
 | `program_status` | Return the status records programs have reported. |
+| `program_resume_records` | Return the commands programs reported for [Program Resume](https://www.superlogical.com/rex/docs/build/program-resume.md). |
 | `list_dir` | List the directories under a path. |
+| `ports` | List the TCP ports that programs in the terminal listen on. |
+| `modes` | List the terminal modes and whether each is on. |
+| `input_mode` | Return how the terminal handles typed input, such as whether it is echoed. |
+| `clipboard_read` | Read text a program copied to the clipboard. |
+| `blob_read` | Read a result too large for one reply or event. |
+| `upload_begin` | Start uploading a file to the terminal's machine. |
+| `download_begin` | Start downloading a file from the terminal's machine. |
 
 ### `rex.layout`
 
@@ -454,6 +556,9 @@ The result has:
 
 A non-zero exit is still a result, not an error. Check `ok`.
 
+The command runs on the same machine as the file that defines it. An action
+in Rex for Mac starts it on the Mac, even when its session is on a remote host.
+
 While an action in the configuration file waits for a command, the server
 keeps handling keys and other actions. Everywhere else, the wait blocks the
 script.
@@ -543,3 +648,4 @@ Set in scripts run with `rex do` only.
 | `rex.args` | The script's arguments, as a table. Empty when none were passed. |
 | `rex.session_id` | The ID of the session the script runs against. |
 | `rex.block_id` | The ID of the block the script runs against, or `nil`. |
+| `rex.client_id` | The ID of the client named with [`-C`](https://www.superlogical.com/rex/docs/automate/cli.md#command-targets) or `REX_CLIENT`, or `nil`. |

@@ -197,8 +197,9 @@ local ev = rex.wait(
   `true`.
 - `timeout` is optional, in seconds. Without it, `rex.wait` waits forever.
 
-`rex.wait` returns the event as a table. If the timeout passes first, it
-returns `nil` and `"timeout"`.
+`rex.wait` returns two tables, the event and its `ctx`, the same two a
+[handler](https://www.superlogical.com/rex/docs/automate/lua-events.md) gets. If the timeout passes first, it returns
+`nil` and `"timeout"`.
 
 The [events reference](https://www.superlogical.com/rex/docs/reference/events.md) lists the events and their fields.
 
@@ -260,6 +261,10 @@ end
 The command is a list: the program, then each of its arguments. No shell
 reads it, so a path with spaces or a value from `rex.args` needs no quoting.
 To use a shell, ask for one: `{ "sh", "-c", line }`.
+
+The command runs on the machine you run `rex do` on. On a Mac,
+`rex -S studio do build.lua` acts on a session on `studio`, but its commands
+run on the Mac.
 
 A command that exits with a non-zero status still returns a result. Check
 `r.ok`, or `r.code` for the exact status, and `r.stderr` for what it printed

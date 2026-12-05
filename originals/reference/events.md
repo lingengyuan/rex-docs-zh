@@ -64,6 +64,7 @@ against, or for every session with `--all`.
 | `active_window_changed` | A different window becomes the active one. | `window_id` |
 | `block_created` | A block is created. | `block_id` |
 | `block_closed` | A block is closed. | `block_id` |
+| `block_owner_changed` | A block's owner changes. | `block_id`, `owner`, `previous`, `reason` |
 | `session_label_changed` | The session is renamed. | `label` |
 | `session_view_changed` | The session's layout changes in any way. | `revision` |
 | `client_connected` | A client attaches to the session. | `client_id`, `principal`, `connected_at` |
@@ -74,6 +75,11 @@ against, or for every session with `--all`.
 `session_view_changed` follows almost every other event in this table, because
 most of them change the layout. Handle it to react to any structural change,
 and call `rex.session.view` to get the new layout.
+
+In `block_owner_changed`, `owner` and `previous` are client IDs, and either is
+absent when there is no owner. `reason` is `create`, `take`, `request`,
+`disown`, `lost`, `disconnect`, or `restore`. Newer servers may add more. The
+event doesn't fire when a block closes.
 
 ## Terminal Events
 
@@ -87,6 +93,10 @@ the name, or in full as `com.superlogical.terminal.` followed by the name.
 | `terminal.title_changed` | The terminal's title changes. | `title`, `owner` |
 | `terminal.bell` | The terminal receives a bell character. | |
 | `terminal.process_changed` | The foreground process changes. | `generation`, `foreground`, `ancestors` |
+| `terminal.ports_changed` | The TCP ports that programs in the terminal listen on change. | `status`, `ports`, `processes` |
+| `terminal.size_changed` | The terminal's size changes. | `columns`, `rows`, `cell_width_px`, `cell_height_px`, `owner`, `principal` |
+| `terminal.selection_copied` | You finish selecting text with the mouse. | `text`, `id`, `bytes` |
+| `terminal.url_clicked` | You click a link a program printed. | `url` |
 | `terminal.desktop_notification` | The program asks for a desktop notification. | `title`, `body` |
 | `terminal.progress_report` | The program reports progress. | `state`, `progress` |
 | `terminal.clipboard_written` | The program writes to the clipboard. | `text` |
@@ -102,9 +112,14 @@ A few notes on these:
 - `pwd` is a URL such as `file://hostname/Users/you/src`, not a plain path. It
   is only reported by shells set up to report it.
 - `owner` is a table with the `pid` and `name` of the process that made the
-  change.
+  change. In `terminal.size_changed` it is instead the ID of the client whose
+  size was applied.
 - `foreground` is a table describing the process in the foreground, with
   `name`, `cwd`, `pid`, and more. It can be `nil`.
+- `terminal.ports_changed` holds the whole list, the same as the terminal's
+  `ports` method returns. It can take from a second to a few minutes to arrive.
+- `text` in `terminal.selection_copied` is absent when the selection is too
+  large. Read it with the terminal's `blob_read` method and `id`.
 - `records` is the terminal's whole new list of
   [Program Resume](https://www.superlogical.com/rex/docs/build/program-resume.md) records. Each has `owner`,
   `program`, `cwd`, `reported_at`, `chosen`, `trusted`, `rule`, and

@@ -16,8 +16,10 @@ rex run -s work --label logs -- tail -f app.log
 ```
 
 For anything beyond a few commands in a row, consider a
-[Lua script](https://www.superlogical.com/rex/docs/automate/lua-scripts.md) instead. Lua can do everything on this
-page with one connection to the server and without parsing JSON.
+[Lua script](https://www.superlogical.com/rex/docs/automate/lua-scripts.md) instead. Lua can do most of this page
+with one connection to the server and without parsing JSON. It can't press a
+key by name or find a block by its label, and reading a long scrollback takes
+more than one call.
 
 ## Keeping Track of IDs
 

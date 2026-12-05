@@ -9,7 +9,7 @@ canonical_url: https://www.superlogical.com/rex/docs/automate/cli
 
 `rex` is both an administrative tool for Rex as well as a foundation for
 automation. As an administrative tool, it can create sessions, split panes,
-list active clients, force disconnect a client, etc. As an automation tool,
+list and inspect connected clients, etc. As an automation tool,
 it has a complete, powerful Lua scripting interface.
 
 Rex adds `rex` to the `PATH` of every terminal it opens, and sets up the

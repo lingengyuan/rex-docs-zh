@@ -111,7 +111,8 @@ were passed.
 | `ctx.session_id` | The session the action applies to. |
 | `ctx.block_id` | The block the action applies to, usually the focused one. |
 | `ctx.client_id` | The client that asked for the action. |
-| `ctx.origin` | How the action was run: `key`, `palette`, `cli`, `api`, or `script`. |
+| `ctx.origin` | How the action was run: `key`, `palette`, `api`, or `script`. The CLI reports `api`. |
+| `ctx.server` | The server that owns the session, when it isn't the one running the action. |
 
 A field is absent when Rex doesn't know its value.
 
@@ -221,6 +222,10 @@ rex.action{
   end,
 }
 ```
+
+The command in `exec` runs where the Lua is being executed. Within
+a `rex.action`, that is the machine where the configuration file that defines
+the action is.
 
 While an action waits for a command, the server keeps handling keys and
 other actions, so a slow command doesn't hold anything else up. The action
