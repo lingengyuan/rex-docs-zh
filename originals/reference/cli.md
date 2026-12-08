@@ -1262,6 +1262,20 @@ Show server status.
 | --- | --- |
 | `--json` | Output server information as JSON. |
 
+### `rex server device-policy`
+
+Show the device policy on this machine.
+
+An administrator can lock or force various features of Rex with a policy file that only an administrator can write. On macOS, a configuration profile can also set the policy. On Windows, so can Group Policy or Intune, through the registry value RexDevicePolicy in the key HKLM\SOFTWARE\Policies\Superlogical\Rex. This command reads the policy directly and reports what it says. This doesn't show the policy of the running server.
+
+A configuration profile can apply to the whole Mac or to one user. When Rex can tell which, it shows "(whole Mac)" or "(this user only)" after the profile. A profile for one user doesn't apply to a server that runs as another user, such as root.
+
+The command exits with status 1 if a policy exists but cannot be trusted, for example because others can write the file. Rex then locks every feature. An administrator's install script can use the status to check its work.
+
+| Flag | Description |
+| --- | --- |
+| `--json` | Output the policy as JSON. |
+
 ### `rex server logs`
 
 Show detached server logs.

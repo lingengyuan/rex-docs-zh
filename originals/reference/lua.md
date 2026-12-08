@@ -35,11 +35,13 @@ Anything short of working is noted at the top of the function's docs.
 | `rex.set` | Yes | Error | No effect | Error |
 | `rex.match.*` | Yes | Yes | Yes | Yes |
 | `rex.on` | Warning | Error | Yes | Error |
-| `rex.call`, `rex.session.*`, `rex.block.call` | Fails | Yes | Yes | Yes |
+| `rex.call`, `rex.session.*`, `rex.block`, `rex.block.call` | Fails | Yes | Yes | Yes |
 | `rex.invoke` | Warning | Yes | Yes | Yes |
 | `rex.client.queue` | Error | Actions only | Yes | Yes |
+| `rex.client.*` | Fails | Yes | Yes | Yes |
 | `rex.ui.*` | Fails | Actions only | No effect | No effect |
 | `rex.exec`, `rex.exec.start` | Yes | Yes | Yes | Yes |
+| `rex.exec.session` | Fails | Yes | Yes | Yes |
 | `rex.layout.*`, `rex.json.*` | Yes | Yes | Yes | Yes |
 | `rex.log` | No effect | No effect | Yes | Yes |
 | `rex.sleep`, `rex.wait`, `rex.stop` | Missing | Missing | Yes | Yes |
@@ -91,6 +93,9 @@ a mode and a slash.
 
 Binds a key to a Lua function called as `fn(ctx, ev)`. Return `true` to mark
 the key as handled. Not allowed in a mode.
+
+`ctx` is the same table an action's `run` gets, with `ctx.origin` set to
+`key`. `ctx.client_id` is the client that pressed the key.
 
 `ev.keybinding` is the key that was pressed. For a sequence, `ev.prefix` is a
 list of the keys before it.
@@ -245,7 +250,7 @@ Each item is a table, or a string that is both its `id` and its `title`:
 See [Lua Scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#calling-rex).
 
 Every call in this section returns a result table, or `nil` and an error
-message. A failure never raises an error.
+message. A failure never raises an error, except where an entry says so.
 
 ### `rex.session.<method>(args)`
 
@@ -297,6 +302,66 @@ full name:
 rex api describe session.new_split
 ```
 
+Any other name is sent to the server too, so a script run by an older `rex do`
+can still call a method that only a newer server has. A name the server
+doesn't have raises an error that suggests the name you likely meant:
+
+```lua
+rex.session.new_spilt{ direction = "horizontal" }
+-- session.new_spilt: no such method. Did you mean new_split?
+```
+
+To try a method that only some servers have, call it with `pcall`. A method
+in the table above still returns `nil` and an error message when the server
+doesn't have it.
+
+Every name on `rex.session` is a function, so `if rex.session.foo then` is
+always true. It doesn't tell you whether the server has `foo`.
+
+### `rex.client.<method>(args)`
+
+Calls a client method, such as `perform` or `inspect`. `client_id` is filled
+in from `ctx.client_id` when it is left out.
+
+```lua
+rex.client.perform{
+  action = "client.scroll.lines",
+  args   = { count = -5 },
+}
+```
+
+The call always goes to the server running the Lua, because that is the
+server the client is connected to. A name the server doesn't have raises an
+error, as it does for `rex.session`.
+
+Where `ctx.client_id` is absent, such as in a handler for `terminal.bell`,
+pass `client_id`. Without it, the call returns `nil` and an error message.
+
+Some methods, such as `set_label` and `undo_close`, always act on the client
+that sends the request. In the configuration file, that is the client in
+`ctx.client_id`, so this action labels the client that runs it:
+
+```lua
+rex.action{
+  name  = "label_studio",
+  title = "Label Studio",
+  run   = function(ctx, args)
+    rex.client.set_label{ label = "studio" }
+  end,
+}
+```
+
+A script run with `rex do` is a client of its own, so these methods return
+`nil` and an error message there, even with `-C`. Methods that take a
+`client_id`, such as `perform`, act on the client `-C` names. An older server
+refuses `set_label` and `undo_close` from Lua.
+
+`rex.client.queue` is the one exception. It isn't sent to the server. See
+[`rex.client.queue`](#rexclientqueuename-args).
+
+For the arguments and result of a method, run `rex api describe` with its
+full name, such as `client.perform`.
+
 ### `rex.call(method[, args])`
 
 Calls any server method by its full name, including the ones `rex.session`
@@ -342,6 +407,7 @@ The terminal's methods are:
 | `title` | Return the terminal's title. |
 | `size` | Return the terminal's size in cells and pixels. |
 | `write` | Write bytes to the terminal as if they were typed. |
+| `input` | Send text, pastes, and key presses in one write. |
 | `reset` | Reset the terminal. |
 | `clear` | Clear the screen and scrollback, keeping the current line. |
 | `resize` | Request a size for the terminal. |
@@ -356,6 +422,75 @@ The terminal's methods are:
 | `blob_read` | Read a result too large for one reply or event. |
 | `upload_begin` | Start uploading a file to the terminal's machine. |
 | `download_begin` | Start downloading a file from the terminal's machine. |
+
+`input` takes a list of `parts`, each one a `text`, a `paste`, or a `key`, and
+sends them in one write, so no other input can land between them. A paste
+followed by `enter` submits the text whether or not the program has turned on
+bracketed paste:
+
+```lua
+rex.block.call(terminal, "input", {
+  parts = { { paste = "make test" }, { key = "enter" } },
+})
+```
+
+`format` returns only part of the terminal when given an `area`. This returns
+the live screen without the scrollback:
+
+```lua
+local screen = rex.block.call(terminal, "format", {
+  area = { from = { tag = "active", x = 0, y = 0 } },
+})
+```
+
+An older server ignores `area` and returns the whole terminal.
+`rex api describe com.superlogical.terminal.format` describes the positions
+`area` takes.
+
+### `rex.block([target[, creator]])`
+
+Returns a handle on one block. Methods called on the handle go to that block.
+
+```lua
+local tests = rex.block("tests")
+tests:write{ data = "make test\r" }
+```
+
+Without `target`, it is the current block, the one `ctx.block_id` names. It
+raises an error when there is no current block.
+
+`target` is a block ID or anything else `-b` accepts, such as a label. Anything
+but a full ID is looked up once, when the handle is made, so the handle keeps
+its block even if another block takes the label later. If no block matches, or
+more than one does, it returns `nil` and an error message.
+
+`creator` is the full name of a kind of block, such as
+`com.superlogical.terminal`. Every call on the handle then fails unless the
+block is of that kind.
+
+The handle has:
+
+| Method | Description |
+| --- | --- |
+| `b:method(args)` | Calls the block's method of that name, such as `b:program_status{}`. |
+| `b:close([args])` | Closes the block. |
+| `b:event(ev)` | Sends the block an event, such as `{ type = "paste", text = "hi" }`. Returns `true` when it is delivered. |
+| `b:call(name[, args])` | Calls the block's method `name`, even one named `close`, `event`, or `call`. |
+| `b.id` | The block's ID. |
+| `b.session_id` | The ID of the session that holds the block. |
+
+Each method returns the same as `rex.block.call`. Call methods with a colon.
+Calling one with a dot, as in `b.write{}`, raises an error.
+
+A handle can go anywhere a block ID goes in a call's arguments, as in
+`rex.session.focus_block{ block_id = b }`. When `block_id` is a handle and the
+call has no `session_id`, the call uses the handle's session. A handle in any
+other field is sent as just its block ID. `rex.call` fills in nothing, so pass
+`session_id` yourself there.
+
+A handle keeps its block when focus moves, so it can be kept in a variable and
+used later. `rex.server(label).block` returns a handle on a block of that
+server.
 
 ### `rex.layout`
 
@@ -386,7 +521,9 @@ See [Lua Events](https://www.superlogical.com/rex/docs/automate/lua-events.md). 
 ### `rex.on(event, fn)`
 
 Calls `fn(ctx, ev)` each time `event` happens. `ev` holds the event's fields.
-`ctx` has `session_id`, and `block_id` for a block event.
+`ctx` is the same table an action's `run` gets, with `ctx.origin` set to
+`event`. `ctx.block_id` is set for a block event, and `ctx.client_id` for an
+event caused by a client, such as `client_connected`.
 
 The [events reference](https://www.superlogical.com/rex/docs/reference/events.md) lists the event names.
 
@@ -397,6 +534,11 @@ Blocks until `event` happens, and returns `ev` and `ctx`. Returns `nil` and
 
 `filter` is a table of fields the event must match, or a function called as
 `filter(ev, ctx)` that returns `true` for a match.
+
+A field in the table can be a block handle, which matches the block's ID, so
+`{ block_id = pane }` works the same as `{ block_id = pane.id }`. A function
+has to compare with `pane.id`, because Lua never treats a handle as equal to a
+string.
 
 ### `rex.sleep(seconds)`
 
@@ -588,6 +730,54 @@ The handle has:
 A command lasts as long as the work that started it. When an action, handler,
 or timer returns, or a script's top level finishes, Rex stops the commands it
 started. A command started with `detach = true` is never stopped this way.
+
+### `rex.exec.session(argv[, opts])`
+
+Runs a command on the session's host, waits for it to exit, and returns a
+result table. Returns `nil` and an error message only when the command never
+ran, such as when there is no session to run it in.
+
+```lua
+local r, err = rex.exec.session(
+  { "git", "branch", "--show-current" }, { block = ctx.block_id })
+```
+
+Rex runs the command in a terminal it creates in the session and closes when
+the command exits. The terminal isn't placed in any window. The command runs
+where the session is, even when that is a remote host, and finds programs on
+the same `PATH` your shell sets up. Anything the shell's startup files or
+prompt hooks print, such as a message of the day, is left out of `output`.
+
+`opts` is an optional table:
+
+| Option | Description |
+| --- | --- |
+| `cwd` | The working directory. Defaults to your home directory. |
+| `block` | A terminal, such as `ctx.block_id`. The command starts in the working directory of the program running there. `cwd` wins when both are set. |
+| `env` | Environment variables to set, as for `rex.exec`. `false` removes one. They win over the shell's startup files. |
+| `interactive` | `true` also reads the shell's interactive startup files, such as `~/.zshrc`, and runs its prompt hooks. |
+| `timeout` | Seconds to wait for the command to exit. Defaults to 10. |
+| `max_bytes` | The most output to return, in bytes. |
+
+The result has:
+
+| Field | Description |
+| --- | --- |
+| `code` | The exit status, or `-1` if a signal ended the command or it timed out. |
+| `output` | What the command printed, as the terminal shows it, without colors. |
+| `timed_out` | `true` if `timeout` stopped the command. |
+| `truncated` | `true` if `output` was cut at `max_bytes`. |
+| `ok` | `true` if `code` is 0 and the command didn't time out. |
+
+The command sees a terminal, not a pipe. Rex sets `PAGER` and `GIT_PAGER` to
+`cat` unless `env` sets them, so `git log` doesn't wait in a pager. A program
+that prints columns in a terminal still does, so use `ls -1` for one name per
+line. `output` is only what the terminal's scrollback holds, so a very large
+output loses its start.
+
+A call takes about 70 ms on a local server. For a session on a remote host,
+each of the few API calls it makes adds a round trip. It waits the same way
+`rex.exec` does.
 
 ### `rex.after(seconds, fn)`
 

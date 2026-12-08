@@ -106,7 +106,15 @@ rex send-key -b logs enter
 ```
 
 `rex send` doesn't press Enter for you. Follow it with `rex send-key enter`,
-or include the newline in the text. It also reads from stdin:
+or include the newline in the text. To paste the text and press Enter as one
+piece of input, pass `--submit`. This also submits long prompts to programs
+that treat long input as a paste, such as coding agents:
+
+```sh
+rex send --submit -b logs 'make test'
+```
+
+It also reads from stdin:
 
 ```sh
 printf 'make test\n' | rex send -b logs

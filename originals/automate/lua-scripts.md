@@ -174,6 +174,36 @@ rex.session.new_window{
 `rex.layout.vertical` split the space between two layouts, with the first
 argument giving the first one's share. They can be nested.
 
+## Calling Blocks
+
+`rex.block` is an ergonomic helper to call block methods. It is a
+convenience over direct `rex.block.call` but it is much more readable
+and highly recommended.
+
+`rex.block` returns a handle on one block. You can call a block's methods
+directly on the handle, like an object, with a colon:
+
+```lua
+local tests = rex.block("tests")   -- the block labeled "tests"
+
+tests:write{ data = "make test\r" }
+local status = tests:program_status{}
+tests:close{}
+```
+
+`rex.block()` with no argument is the current block in the context.
+
+An argument to `rex.block` is the block label. This is looked up with
+the same logic as `-b` in the CLI: it can be a human-edited label, a
+short ID, or a full ID. If no block can be found, or more than
+one matches, `rex.block` returns `nil` and an error message.
+
+Once you have a block handle, the label can be changed and the handle
+remains valid.
+
+Within Lua, a handle can go anywhere you use a block ID. For example:
+`rex.session.focus_block{ block_id = tests }`.
+
 ## Sleeping and Waiting
 
 A script often needs to start something and then act on how it ended.
@@ -193,8 +223,8 @@ local ev = rex.wait(
 
 - `event` is the name of the event to wait for.
 - `filter` is optional. A table matches an event whose fields equal the
-  table's. A function is called with the event and matches when it returns
-  `true`.
+  table's. A [block handle](#calling-blocks) in the table matches its block's ID. A
+  function is called with the event and matches when it returns `true`.
 - `timeout` is optional, in seconds. Without it, `rex.wait` waits forever.
 
 `rex.wait` returns two tables, the event and its `ctx`, the same two a
@@ -264,7 +294,8 @@ To use a shell, ask for one: `{ "sh", "-c", line }`.
 
 The command runs on the machine you run `rex do` on. On a Mac,
 `rex -S studio do build.lua` acts on a session on `studio`, but its commands
-run on the Mac.
+run on the Mac. To run one on the session's host instead, see
+[Running on the Session's Host](#running-on-the-sessions-host).
 
 A command that exits with a non-zero status still returns a result. Check
 `r.ok`, or `r.code` for the exact status, and `r.stderr` for what it printed
@@ -305,6 +336,33 @@ running.
 
 To watch a command run, start it in a terminal block instead, as in
 [the example below](#example-run-tests-in-a-split).
+
+### Running on the Session's Host
+
+`rex.exec.session` runs a command on the host of the session the script works
+on, and returns what it printed and how it exited:
+
+```lua
+local r, err = rex.exec.session(
+  { "git", "branch", "--show-current" }, { block = rex.block_id })
+if r == nil then error(err, 0) end
+if not r.ok then error(r.output, 0) end
+```
+
+Rex runs the command in a terminal it creates in the session,
+and closes the terminal when the command exits. The command is run using
+a terminal block that is hidden by default, but while it is running a client
+could manipulate it.
+
+The `block` option starts the command in the working
+directory of the program in that terminal.
+
+Because the program sees a terminal, its output comes back as one string,
+`r.output`, the way the terminal shows it. A program that prints columns in a
+terminal, such as `ls`, still does, so use `ls -1` for one name per line.
+
+The [Lua API reference](https://www.superlogical.com/rex/docs/reference/lua.md#rexexecsessionargv-opts) lists every
+option and field.
 
 ## Example: Run Tests in a Split
 
