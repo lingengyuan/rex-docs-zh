@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts
-> 原文版本：4a48aaa5db26（抓取于 2026-11-13）
+> 原文版本：ec8d431d9e8d（抓取于 2026-12-08）
 
 # 快捷键
 
@@ -127,6 +127,8 @@ end)
 ```
 
 该函数可以调用任意 Rex API，例如上例中的 `rex.session.new_window`。[Lua API 参考](../reference/lua.md)提供了完整列表。
+
+`ctx` 是[自定义操作](actions.md#the-run-function)收到的同一个表。`ctx.origin` 为 `key`，`ctx.client_id` 是按下该键的客户端。通过 `rex.client` 发起的调用（例如 `rex.client.perform`）作用于该客户端。
 
 如果函数返回 `false` 或未返回任何内容，Rex 会尝试绑定到同一按键的次新函数；若均未处理，则将按键发送给获得焦点的终端。
 

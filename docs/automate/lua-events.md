@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/lua-events
-> 原文版本：05299a522884（抓取于 2026-11-13）
+> 原文版本：c82771bcb4ee（抓取于 2026-12-08）
 
 # Lua 事件
 
@@ -43,6 +43,8 @@ end)
 | --- | --- |
 | `ctx.session_id` | 事件发生所在的会话。 |
 | `ctx.block_id` | 事件来源的块（针对块事件）。 |
+| `ctx.client_id` | 引发该事件的客户端。 |
+| `ctx.origin` | 目前始终为 `event`。 |
 
 处理程序内部的 API 调用默认使用事件所在的会话，而非脚本启动时所在的会话，因此单个处理程序能够跨它监听到的所有会话工作。
 

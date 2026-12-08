@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/shell-scripting
-> 原文版本：0e188acb6181（抓取于 2026-12-05）
+> 原文版本：649b0f72fab6（抓取于 2026-12-08）
 
 # Shell 脚本
 
@@ -92,7 +92,13 @@ rex send -b logs 'make test'
 rex send-key -b logs enter
 ```
 
-`rex send` 不会自动按下回车键。请在后面跟上 `rex send-key enter`，或者在输入文本中包含换行符。它也支持从标准输入读取：
+`rex send` 不会自动按下回车键。请在后面跟上 `rex send-key enter`，或者在输入文本中包含换行符。若要粘贴文本并一并按下回车键，请传入 `--submit`。这也会向将长输入视为粘贴操作的程序提交长提示词，例如编码 agent：
+
+```sh
+rex send --submit -b logs 'make test'
+```
+
+它也支持从标准输入读取：
 
 ```sh
 printf 'make test\n' | rex send -b logs

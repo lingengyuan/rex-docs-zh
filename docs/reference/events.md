@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/events
-> 原文版本：69d1a7c91c06（抓取于 2026-12-05）
+> 原文版本：24a791de2393（抓取于 2026-12-08）
 
 # 事件
 
@@ -53,8 +53,8 @@ end)
 | `window_closed` | 关闭窗口。 | `window_id` |
 | `window_label_changed` | 重命名窗口。 | `window_id`, `label` |
 | `active_window_changed` | 另一个窗口变为活动窗口。 | `window_id` |
-| `block_created` | 创建块。 | `block_id` |
-| `block_closed` | 关闭块。 | `block_id` |
+| `block_created` | 创建块。 | `block_id`, `creator_name`, `flavor`, `label` |
+| `block_closed` | 关闭块。 | `block_id`, `creator_name`, `flavor`, `label`, `reason` |
 | `block_owner_changed` | 块的所有者发生变更。 | `block_id`, `owner`, `previous`, `reason` |
 | `session_label_changed` | 重命名会话。 | `label` |
 | `session_view_changed` | 会话布局发生任何变化。 | `revision` |
@@ -64,6 +64,8 @@ end)
 | `creator_changed` | 会话可以创建的块类型发生变更。 | |
 
 `session_view_changed` 紧随本表中几乎所有其他事件之后触发，因为大多数事件都会改变布局。通过处理该事件可对任何结构变化做出响应，并可调用 `rex.session.view` 获取新的布局。
+
+在 `block_closed` 中，`label` 是块关闭时的标签。当客户端关闭该块、该块所在的图层或窗口时，`reason` 为 `request`；当块自行关闭时（例如终端中的程序退出），`reason` 为 `exit`；当会话被销毁或服务端停止时，`reason` 为 `session`。较新的服务端可能会增加更多原因，因此遇到未知原因时按 `request` 处理。较旧的服务端在 `block_created` 和 `block_closed` 中只发送 `block_id`。
 
 `block_owner_changed` 中的 `owner` 和 `previous` 是客户端 ID。没有所有者时，相应字段会缺失。`reason` 为 `create`、`take`、`request`、`disown`、`lost`、`disconnect` 或 `restore`。较新的服务端可能会增加更多原因。块关闭时不会触发该事件。
 

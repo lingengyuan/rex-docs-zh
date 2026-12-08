@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/lua
-> 原文版本：c1e3debf14de（抓取于 2026-12-05）
+> 原文版本：114436414dbc（抓取于 2026-12-08）
 
 # Rex Lua API
 
@@ -27,11 +27,13 @@ Rex 在两个地方运行 Lua：配置文件和脚本。下文中的每个函数
 | `rex.set` | 是 | 错误 | 无效果 | 错误 |
 | `rex.match.*` | 是 | 是 | 是 | 是 |
 | `rex.on` | 警告 | 错误 | 是 | 错误 |
-| `rex.call`, `rex.session.*`, `rex.block.call` | 失败 | 是 | 是 | 是 |
+| `rex.call`, `rex.session.*`, `rex.block`, `rex.block.call` | 失败 | 是 | 是 | 是 |
 | `rex.invoke` | 警告 | 是 | 是 | 是 |
 | `rex.client.queue` | 错误 | 仅操作 | 是 | 是 |
+| `rex.client.*` | 失败 | 是 | 是 | 是 |
 | `rex.ui.*` | 失败 | 仅操作 | 无效果 | 无效果 |
 | `rex.exec`, `rex.exec.start` | 是 | 是 | 是 | 是 |
+| `rex.exec.session` | 失败 | 是 | 是 | 是 |
 | `rex.layout.*`, `rex.json.*` | 是 | 是 | 是 | 是 |
 | `rex.log` | 无效果 | 无效果 | 是 | 是 |
 | `rex.sleep`, `rex.wait`, `rex.stop` | 缺失 | 缺失 | 是 | 是 |
@@ -70,6 +72,8 @@ rex.bind("cmd+d", "pane.split", { direction = "right" })
 ### `rex.bind(key, fn)`
 
 将按键绑定到以 `fn(ctx, ev)` 形式调用的 Lua 函数。返回 `true` 将按键标记为已处理。不允许在模式中使用。
+
+`ctx` 是操作的 `run` 函数所接收的同一个表，其中 `ctx.origin` 设置为 `key`。`ctx.client_id` 是按下该按键的客户端。
 
 `ev.keybinding` 为所按下的按键。对于按键序列，`ev.prefix` 为其前面的按键列表。
 
@@ -205,7 +209,7 @@ local fruit = rex.ui.pick{
 
 参见 [Lua 脚本](../automate/lua-scripts.md#调用-rex)。
 
-本节中的每个调用均返回一个结果表，或在失败时返回 `nil` 和错误消息。调用失败绝不会引发错误。
+本节中的每个调用均返回一个结果表，或在失败时返回 `nil` 和错误消息。除非条目另有说明，调用失败绝不会引发错误。
 
 ### `rex.session.<method>(args)`
 
@@ -255,6 +259,50 @@ local view, err = rex.session.view{}
 rex api describe session.new_split
 ```
 
+其他名称也会发往服务端。因此，较旧版本 `rex do` 运行的脚本仍可调用只有较新服务端才提供的方法。服务端没有该名称时，会引发错误，并建议你可能想用的名称：
+
+```lua
+rex.session.new_spilt{ direction = "horizontal" }
+-- session.new_spilt: no such method. Did you mean new_split?
+```
+
+如需尝试只有部分服务端提供的方法，请用 `pcall` 调用。当服务端没有上表中的方法时，该方法仍返回 `nil` 和错误消息。
+
+`rex.session` 上的每个名称都是函数，因此 `if rex.session.foo then` 始终为真。它无法判断服务端是否有 `foo`。
+
+### `rex.client.<method>(args)`
+
+调用客户端方法，例如 `perform` 或 `inspect`。省略 `client_id` 时，会从 `ctx.client_id` 填充。
+
+```lua
+rex.client.perform{
+  action = "client.scroll.lines",
+  args   = { count = -5 },
+}
+```
+
+调用始终发往运行该 Lua 的服务端，因为客户端连接到该服务端。服务端没有该方法时，会像 `rex.session` 一样引发错误。
+
+在没有 `ctx.client_id` 的情况下，例如 `terminal.bell` 的处理程序中，需要传入 `client_id`。否则调用返回 `nil` 和错误消息。
+
+某些方法（例如 `set_label` 和 `undo_close`）始终作用于发送请求的客户端。在配置文件中，该客户端就是 `ctx.client_id` 中的客户端，因此以下操作会为运行它的客户端设置标签：
+
+```lua
+rex.action{
+  name  = "label_studio",
+  title = "Label Studio",
+  run   = function(ctx, args)
+    rex.client.set_label{ label = "studio" }
+  end,
+}
+```
+
+通过 `rex do` 运行的脚本本身就是客户端，因此即使指定 `-C`，这些方法也会在那里返回 `nil` 和错误消息。接受 `client_id` 的方法（例如 `perform`）会作用于 `-C` 指定的客户端。较旧的服务端会拒绝来自 Lua 的 `set_label` 和 `undo_close`。
+
+`rex.client.queue` 是唯一例外。它不会发往服务端。参见 [`rex.client.queue`](#rexclientqueuename-args)。
+
+如需了解方法的参数与结果，请用完整方法名称（例如 `client.perform`）运行 `rex api describe`。
+
 ### `rex.call(method[, args])`
 
 按完整名称调用任何服务端方法，包括 `rex.session` 未涵盖的方法。
@@ -296,6 +344,7 @@ local title = rex.block.call(terminal, "title", {}).title
 | `title` | 返回终端的标题。 |
 | `size` | 返回终端的尺寸（以字符单元格和像素为单位）。 |
 | `write` | 向终端写入字节，如同键盘输入。 |
+| `input` | 一次写入文本、粘贴内容和按键。 |
 | `reset` | 重置终端。 |
 | `clear` | 清除屏幕和回滚缓冲区，保留当前行。 |
 | `resize` | 请求调整终端尺寸。 |
@@ -310,6 +359,56 @@ local title = rex.block.call(terminal, "title", {}).title
 | `blob_read` | 读取过大、无法放入单个回复或事件的结果。 |
 | `upload_begin` | 开始向终端所在机器上传文件。 |
 | `download_begin` | 开始从终端所在机器下载文件。 |
+
+`input` 接受一个 `parts` 列表。每项可以是 `text`、`paste` 或 `key`。它会在一次写入中发送全部内容，因此其他输入无法插入它们之间。即使程序未启用括号粘贴模式（bracketed paste），粘贴内容后接 `enter` 也会提交文本：
+
+```lua
+rex.block.call(terminal, "input", {
+  parts = { { paste = "make test" }, { key = "enter" } },
+})
+```
+
+指定 `area` 时，`format` 只返回终端的一部分。以下示例返回不含回滚缓冲区的活动屏幕：
+
+```lua
+local screen = rex.block.call(terminal, "format", {
+  area = { from = { tag = "active", x = 0, y = 0 } },
+})
+```
+
+较旧的服务端会忽略 `area` 并返回整个终端。`rex api describe com.superlogical.terminal.format` 说明了 `area` 接受的坐标。
+
+### `rex.block([target[, creator]])`
+
+返回一个块的句柄。对该句柄调用的方法会发往该块。
+
+```lua
+local tests = rex.block("tests")
+tests:write{ data = "make test\r" }
+```
+
+省略 `target` 时，使用当前块，即 `ctx.block_id` 指定的块。没有当前块时会引发错误。
+
+`target` 可以是块 ID，也可以是 `-b` 接受的其他值，例如标签。除完整 ID 外的值只在创建句柄时查找一次，因此即使其他块后来占用该标签，句柄仍指向原来的块。没有匹配块或匹配到多个块时，返回 `nil` 和错误消息。
+
+`creator` 是块类型的完整名称，例如 `com.superlogical.terminal`。之后对句柄的每次调用都会失败，除非该块属于此类型。
+
+句柄包含：
+
+| 方法 | 说明 |
+| --- | --- |
+| `b:method(args)` | 调用该名称的块方法，例如 `b:program_status{}`。 |
+| `b:close([args])` | 关闭块。 |
+| `b:event(ev)` | 向块发送事件，例如 `{ type = "paste", text = "hi" }`。投递成功时返回 `true`。 |
+| `b:call(name[, args])` | 调用块方法 `name`，即使该方法名为 `close`、`event` 或 `call`。 |
+| `b.id` | 块的 ID。 |
+| `b.session_id` | 持有该块的会话 ID。 |
+
+每个方法都返回与 `rex.block.call` 相同的值。调用方法时使用冒号。使用点号调用（例如 `b.write{}`）会引发错误。
+
+在调用参数中，凡可接收块 ID 的位置都可使用句柄，例如 `rex.session.focus_block{ block_id = b }`。当 `block_id` 是句柄且调用未指定 `session_id` 时，调用使用句柄所属的会话。句柄出现在其他字段中时，仅作为块 ID 发送。`rex.call` 不会填充任何值，因此在那里需要自行传入 `session_id`。
+
+焦点移动时，句柄仍保留其块。因此可以将句柄保存在变量中供以后使用。`rex.server(label).block` 返回该服务端上一个块的句柄。
 
 ### `rex.layout`
 
@@ -337,7 +436,7 @@ local title = rex.block.call(terminal, "title", {}).title
 
 ### `rex.on(event, fn)`
 
-每当发生 `event` 时调用 `fn(ctx, ev)`。`ev` 保存事件的各个字段。`ctx` 包含 `session_id`，对于块事件还包含 `block_id`。
+每当发生 `event` 时调用 `fn(ctx, ev)`。`ev` 保存事件的各个字段。`ctx` 是操作的 `run` 函数所接收的同一个表，其中 `ctx.origin` 设置为 `event`。对于块事件，会设置 `ctx.block_id`；对于客户端引起的事件（例如 `client_connected`），会设置 `ctx.client_id`。
 
 [事件参考](events.md)列出了事件名称。
 
@@ -346,6 +445,8 @@ local title = rex.block.call(terminal, "title", {}).title
 阻塞直到发生 `event`，并返回 `ev` 和 `ctx`。若先达到 `timeout` 秒，则返回 `nil` 和 `"timeout"`。
 
 `filter` 是事件必须匹配的字段表，或是以 `filter(ev, ctx)` 形式调用并在匹配时返回 `true` 的函数。
+
+表中的字段可以是块句柄，它会匹配该块的 ID。因此 `{ block_id = pane }` 与 `{ block_id = pane.id }` 等效。函数中必须与 `pane.id` 比较，因为 Lua 不会将句柄视为与字符串相等。
 
 ### `rex.sleep(seconds)`
 
@@ -503,6 +604,42 @@ Rex 未知的选项会被忽略并输出警告。
 | `h.pid` | 命令的进程 ID。 |
 
 命令的存续周期与其启动者的工作周期相同。当操作、处理程序或定时器返回，或者脚本顶层执行结束时，Rex 会停止其启动的命令。使用 `detach = true` 启动的命令绝不会以此方式被停止。
+
+### `rex.exec.session(argv[, opts])`
+
+在会话所在主机上运行命令，等待其退出，并返回结果表。仅在命令从未运行时返回 `nil` 和错误消息，例如没有可运行命令的会话时。
+
+```lua
+local r, err = rex.exec.session(
+  { "git", "branch", "--show-current" }, { block = ctx.block_id })
+```
+
+Rex 会在会话中创建一个终端，并在命令退出后关闭它。该终端不会放入任何窗口。命令在会话所在机器上运行，即使该机器是远程主机；它会在你的 Shell 设置的同一 `PATH` 中查找程序。Shell 启动文件或提示钩子输出的内容（例如当日消息）不会包含在 `output` 中。
+
+`opts` 是一个可选表：
+
+| 选项 | 说明 |
+| --- | --- |
+| `cwd` | 工作目录。默认为你的主目录。 |
+| `block` | 终端，例如 `ctx.block_id`。命令在该终端中运行的程序的工作目录启动。同时设置两者时，以 `cwd` 为准。 |
+| `env` | 要设置的环境变量，与 `rex.exec` 相同。设为 `false` 可移除对应变量。它们优先于 Shell 的启动文件。 |
+| `interactive` | 设为 `true` 时，还会读取 Shell 的交互式启动文件（例如 `~/.zshrc`），并运行其提示钩子。 |
+| `timeout` | 等待命令退出的秒数。默认为 10。 |
+| `max_bytes` | 最多返回的输出字节数。 |
+
+结果包含以下内容：
+
+| 字段 | 说明 |
+| --- | --- |
+| `code` | 退出状态码；若因信号或超时结束命令则为 `-1`。 |
+| `output` | 命令打印的内容，与终端显示一致，但不含颜色。 |
+| `timed_out` | 若因 `timeout` 终止命令则为 `true`。 |
+| `truncated` | 若 `output` 在 `max_bytes` 处截断则为 `true`。 |
+| `ok` | 当 `code` 为 0 且命令未超时时为 `true`。 |
+
+命令看到的是终端，而不是管道。除非 `env` 另行设置，Rex 会将 `PAGER` 和 `GIT_PAGER` 设为 `cat`，因此 `git log` 不会等待分页器。在终端中按列打印内容的程序仍会如此，因此要用 `ls -1` 让每行只显示一个名称。`output` 仅包含终端回滚缓冲区中的内容，因此输出过大时会丢失开头。
+
+本地服务端上的调用约需 70 ms。对于远程主机上的会话，它发出的少量 API 调用各自增加一次往返耗时。等待方式与 `rex.exec` 相同。
 
 ### `rex.after(seconds, fn)`
 

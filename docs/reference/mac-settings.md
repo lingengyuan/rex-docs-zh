@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：3a791575fc0d（抓取于 2026-12-05）
+> 原文版本：3bfcb42324ae（抓取于 2026-12-08）
 
 # Mac 设置
 
@@ -499,5 +499,5 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-web-client-origins-allowed-origins" data-entry="Allowed origins"></span>Allowed origins（获准的来源） | 查看获准的来源并移除自定条目。<span hidden>In Settings &gt; Developer &gt; Web Client Origins. Needs Developer Mode.</span> <span hidden>allowlist, delete, remove, hosted client, default, permissions</span> |
-| <span id="setting-web-client-origins-origin-pattern" data-entry="Origin pattern"></span>Origin pattern（来源模式） | 输入重启 Rex 后获准接入的浏览器源或通配符子域名。<span hidden>In Settings &gt; Developer &gt; Web Client Origins. Needs Developer Mode.</span> <span hidden>add origin, allowed origin, wildcard, subdomain, domain, https, web client</span> |
+| <span id="setting-web-client-origins-allowed-origins" data-entry="Allowed origins"></span>Allowed origins（获准的来源） | 查看获准的来源，并移除不再需要的条目。<span hidden>In Settings &gt; Developer &gt; Web Client Origins. Needs Developer Mode.</span> <span hidden>allowlist, delete, remove, permissions</span> |
+| <span id="setting-web-client-origins-origin-pattern" data-entry="Origin pattern"></span>Origin pattern（来源模式） | 输入浏览器源或通配符子域名，在 Rex 服务端重启后允许其接入。<span hidden>In Settings &gt; Developer &gt; Web Client Origins. Needs Developer Mode.</span> <span hidden>add origin, allowed origin, wildcard, subdomain, domain, https, web client</span> |

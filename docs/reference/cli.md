@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：1f2ff2bd7dbb（抓取于 2026-12-05）
+> 原文版本：b7b195eca87b（抓取于 2026-12-08）
 
 # CLI 命令
 
@@ -1263,6 +1263,20 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | 选项 | 说明 |
 | --- | --- |
 | `--json` | 将服务端信息以 JSON 格式输出。 |
+
+### `rex server device-policy`
+
+显示本机的设备策略。
+
+管理员可以通过只有管理员可写的策略文件，锁定或强制启用 Rex 的多项功能。在 macOS 上，也可通过配置描述文件设置策略。在 Windows 上，也可通过组策略或 Intune 设置策略，它们使用 HKLM\SOFTWARE\Policies\Superlogical\Rex 项下的 RexDevicePolicy 注册表值。此命令直接读取策略并报告其内容，不显示正在运行的服务端所使用的策略。
+
+配置描述文件可应用于整台 Mac 或单个用户。Rex 能够判断应用范围时，会在描述文件后显示“(whole Mac)”或“(this user only)”。单个用户的描述文件不适用于以其他用户（如 root）身份运行的服务端。
+
+如果存在策略但无法确认其可信性（例如其他用户可写入文件），命令以状态码 1 退出。此时 Rex 会锁定所有功能。管理员的安装脚本可以使用此状态码检查安装结果。
+
+| 选项 | 说明 |
+| --- | --- |
+| `--json` | 将策略以 JSON 格式输出。 |
 
 ### `rex server logs`
 

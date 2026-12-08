@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/lua-scripts
-> 原文版本：7bdf315c2414（抓取于 2026-12-05）
+> 原文版本：a175bfca0244（抓取于 2026-12-08）
 
 # Lua 脚本
 
@@ -94,7 +94,7 @@ rex.stop(3)
 
 ## 调用 Rex
 
-脚本启动时包含若干描述其运行位置的值：
+脚本启动时会获得若干值，用于描述其运行位置：
 
 | 变量 | 说明 |
 | --- | --- |
@@ -147,6 +147,29 @@ rex.session.new_window{
 
 `rex.layout.block` 代表一个块。`rex.layout.horizontal` 和 `rex.layout.vertical` 在两个布局之间划分空间，首个参数指定第一个布局所占的比例。它们可以相互嵌套。
 
+## 调用块
+
+`rex.block` 是一个便于调用块方法的辅助工具。它比直接使用 `rex.block.call` 更方便，也更易读，强烈建议使用。
+
+`rex.block` 返回一个块的句柄。可以像调用对象一样，用冒号直接在句柄上调用块的方法：
+
+```lua
+local tests = rex.block("tests")   -- 标签为 "tests" 的块
+
+tests:write{ data = "make test\r" }
+local status = tests:program_status{}
+tests:close{}
+```
+
+不带参数的 `rex.block()` 返回当前上下文中的块。
+
+`rex.block` 的参数是块标签。其查找逻辑与 CLI 中的 `-b` 相同：可以使用用户编辑的标签、短 ID 或完整 ID。如果找不到块，或有多个块匹配，`rex.block` 将返回 `nil` 和错误消息。
+
+取得块句柄后，可以修改块标签，句柄仍然有效。
+
+在 Lua 中，凡是可以使用块 ID 的地方，都可以使用句柄。例如：
+`rex.session.focus_block{ block_id = tests }`。
+
 ## 休眠与等待
 
 脚本常常需要启动某项操作，然后根据其结束状态进行处理。
@@ -165,7 +188,7 @@ local ev = rex.wait(
 ```
 
 - `event` 是要等待的事件名称。
-- `filter` 为可选项。表用于匹配字段与该表相等的事件；函数则会在传入事件时被调用，并在返回 `true` 时视为匹配。
+- `filter` 为可选项。表用于匹配字段与该表相等的事件；表中的[块句柄](#调用块)匹配其块的 ID；函数则会在传入事件时被调用，并在返回 `true` 时视为匹配。
 - `timeout` 为可选项，单位为秒。若不指定，`rex.wait` 将永久等待。
 
 `rex.wait` 返回两个表，即事件及其 `ctx`，与[处理程序](lua-events.md)得到的是同样的两个表。如果超时先发生，则返回 `nil` 和 `"timeout"`。
@@ -216,7 +239,7 @@ end
 
 命令是一个列表：首项为程序，后续为各项参数。没有 Shell 会对其进行解析，因此包含空格的路径或来自 `rex.args` 的值无需加引号。若需使用 Shell，可显式调用：`{ "sh", "-c", line }`。
 
-命令在运行 `rex do` 的机器上执行。在 Mac 上，`rex -S studio do build.lua` 作用于 `studio` 上的会话，但它的命令在 Mac 上运行。
+命令在运行 `rex do` 的机器上执行。在 Mac 上，`rex -S studio do build.lua` 作用于 `studio` 上的会话，但它的命令在 Mac 上运行。如需在会话所在主机上运行命令，请参阅[在会话所在主机上运行命令](#在会话所在主机上运行命令)。
 
 以非零状态码退出的命令仍会返回结果。可检查 `r.ok`，或通过 `r.code` 获取准确的状态码，通过 `r.stderr` 获取其向标准错误打印的内容。仅当命令完全无法运行时（例如程序未安装），`rex.exec` 才会返回 `nil` 和错误消息。
 
@@ -247,6 +270,25 @@ local r = h:wait()
 命令的存活时间与启动它的脚本部分相同。当脚本顶层执行结束，或者处理程序或定时器返回时，Rex 会停止它启动的命令。若命令需要保持运行，可传入 `detach = true`。
 
 若要观察命令的运行过程，可改在终端块中启动它，如[下文示例](#示例在分屏中运行测试)所示。
+
+### 在会话所在主机上运行命令
+
+`rex.exec.session` 在脚本所作用的会话所在主机上运行命令，并返回其输出内容与退出状态：
+
+```lua
+local r, err = rex.exec.session(
+  { "git", "branch", "--show-current" }, { block = rex.block_id })
+if r == nil then error(err, 0) end
+if not r.ok then error(r.output, 0) end
+```
+
+Rex 会在会话中创建一个终端，并在该终端内运行命令。命令退出时，Rex 会关闭该终端。命令使用一个默认隐藏的终端块运行，但运行期间客户端可以操作它。
+
+`block` 选项会让命令在该终端中程序所在的工作目录下启动。
+
+由于程序运行在终端中，其输出会作为一个字符串 `r.output` 返回，与终端显示的方式一致。在终端中按列打印内容的程序（例如 `ls`）仍然会按列打印。如需每行显示一个名称，请使用 `ls -1`。
+
+[Lua API 参考](../reference/lua.md#rexexecsessionargv-opts)列出了所有可用选项和字段。
 
 ## 示例：在分屏中运行测试
 
