@@ -225,7 +225,8 @@ rex.action{
 
 The command in `exec` runs where the Lua is being executed. Within
 a `rex.action`, that is the machine where the configuration file that defines
-the action is.
+the action is. To run it on the host of the action's session instead, use
+[`rex.exec.session`](https://www.superlogical.com/rex/docs/reference/lua.md#rexexecsessionargv-opts).
 
 While an action waits for a command, the server keeps handling keys and
 other actions, so a slow command doesn't hold anything else up. The action
