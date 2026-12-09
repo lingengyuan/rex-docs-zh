@@ -1,6 +1,6 @@
 # Rex 官方文档中文译文目录
 
-本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 39 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
+本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 40 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
 
 - [Rex 是什么](what-is-rex.md)
 - [安装](installation.md)
@@ -64,6 +64,10 @@
 
 1. [在 Windows 上安装](windows/installation.md)
 2. [在 Windows 上运行](windows/running.md)
+
+### 通用
+
+1. [设备策略](server/device-policy.md)
 
 ## Beta
 

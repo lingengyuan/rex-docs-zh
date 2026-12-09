@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/windows/running
-> 原文版本：9ae974c95c79（抓取于 2026-12-02）
+> 原文版本：ba764eaca503（抓取于 2026-12-09）
 
 # 在 Windows 上运行
 
@@ -8,6 +8,8 @@
 [服务端模式](../linux/server-modes.md)、
 [共享服务端](../linux/shared-server.md) 与
 [登录服务端](../linux/login-server.md) 仅适用于 Linux 和 FreeBSD，并不适用于 Windows。
+
+若要在受管的 PC 上禁用 Rex 的远程功能，请参阅[设备策略](../server/device-policy.md#windows)。
 
 ## 快速入门
 
@@ -229,7 +231,7 @@ rex server install --user -- --env NAME
 
 终端的 `TERM` 会被设置为 `xterm-256color`，且 `rex terminfo setup` 在 Windows 上会被拒绝执行。关闭终端会立即终止其中的所有进程。
 
-在服务端重启后，终端可以恢复其在 PowerShell、`cmd.exe`、nushell 或 Git Bash 中运行的程序。有关恢复内容的说明，参见[会话恢复](../features/session-restore.md#在-windows-上恢复)。
+在服务端重启后，终端可以恢复其在 PowerShell、`cmd.exe`、nushell 或 Git Bash 中运行的程序。有关恢复内容的说明，参见[会话恢复](../features/session-restore.md#可恢复的程序)。
 
 ## Windows 上不可用的功能
 

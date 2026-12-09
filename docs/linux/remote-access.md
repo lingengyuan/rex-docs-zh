@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/remote-access
-> 原文版本：3513256f910b（抓取于 2026-11-13）
+> 原文版本：b9ee38948ef8（抓取于 2026-12-09）
 
 # 远程访问
 
@@ -20,6 +20,8 @@
 | Tailnet 地址 | 机器上已安装 Tailscale | 共享服务端与登录服务端 | 是 |
 | 明文 HTTP | `--allow-anonymous` | 所有模式 | 否 |
 | 其他 VPN | `--allow-anonymous` | 所有模式 | 否 |
+
+组织可通过[设备策略](../server/device-policy.md)禁用 Tailscale 等监听器。
 
 ## SSH
 
@@ -220,6 +222,8 @@ NixOS 模块为各个监听器提供了对应的配置选项：
 | `services.rex.loginServer.allowAnonymous` | 针对登录服务端的明文 HTTP 监听器 |
 
 在开启 `socketActivation` 时，该模块的套接字单元还会同时容纳 Serve 套接字，因此通过 Tailscale Serve 发起的请求可以直接启动服务端。
+
+若要为机器上的所有 Rex 实例禁用这些监听器，请设置 `programs.rex.devicePolicy`。详见[设备策略](../server/device-policy.md#nixos-系统)。
 
 ## Windows
 

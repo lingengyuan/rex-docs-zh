@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/features/session-restore
-> 原文版本：9531de24f9a6（抓取于 2026-12-01）
+> 原文版本：11b1e7e6980c（抓取于 2026-12-09）
 
 # 会话恢复
 
@@ -43,7 +43,7 @@ Claude Code 会回到同一个窗格、同一个对话，并附带规则保留�
 - 一条信任该命令的[信任规则](#更改恢复的内容)。Rex 为 Claude Code 自带一条。
 - Rex 可用于启动程序的 Shell：bash、zsh、fish、nushell、sh、ash、dash、ksh、mksh、oksh、pdksh 或 yash。
 
-在 Windows 上，支持的 Shell 见[在 Windows 上恢复](#在-windows-上恢复)。
+在 Windows 上，支持的 Shell 见[终端与 Shell](../windows/running.md#终端与-shell)。
 
 ### Pi 的恢复
 
@@ -87,6 +87,26 @@ rex.set("resume.trust.claude.flags.--dangerously-skip-permissions", "drop")
 
 `rex config check` 会列出生效的规则和已关闭的规则。更改在服务端重新加载配置后生效。规则支持的所有功能参见[恢复规则](../customize/resume-rules.md)。
 
+## 重启的可执行文件路径
+
+重启时可执行文件的路径由以下三种情况决定：
+
+1. **程序上报了绝对路径。** 此时 Rex 会验证该路径是否指向正在运行的进程（即仅在验证时跟随符号链接）。如果验证通过，则会保存并执行该路径。
+
+2. **Rex 中的信任规则使用了绝对路径。** 此时直接使用该路径。
+
+3. **上报的是裸名称（如 `claude`）。** 此时会使用下文详述的 `PATH` 查找机制。
+
+在所有情况下，你都可以在程序恢复记录中查看可执行文件路径。如果设置了 `program_path`，则使用该路径；否则使用 `command` 的第一个元素（即绝对路径）。
+
+```json
+{"records":[{"owner":{"pid":81022,"name":"codex"},"program":"codex","program_path":"/opt/homebrew/bin/codex","cwd":"/Users/you/code/app","reported_at":"2026-12-07T18:02:11Z","chosen":true,"trusted":true,"rule":"codex","command":["codex","resume","019a2f7e-5b1c-7d3e-9f40-6a8b2c1d0e57"]}]}
+```
+
+对于上述第 3 种情况（裸名称），Rex 会在程序启动时的 `PATH` 中查找该名称。Rex 会在进程启动时记录其环境变量，并在查找时使用这些变量。
+
+非绝对路径的 `PATH` 条目（例如 `.`）会被跳过。在 Windows 上，查找会像 `cmd.exe` 一样尝试 `PATHEXT` 中的扩展名，但绝不会查找当前目录。通过 [`detect` 规则](../customize/resume-rules.md#识别程序)找到的程序也采用相同的查找方式。
+
 ## 程序无法恢复时
 
 程序无法恢复时，其窗格会变为普通 Shell，仍位于同一目录，就像没有保存过该程序。出现这种情况的原因包括：
@@ -94,6 +114,7 @@ rex.set("resume.trust.claude.flags.--dangerously-skip-permissions", "drop")
 - 重启时生效的规则不信任该命令，例如你移除了规则，或移除或丢弃了命令使用的某个标志。
 - `init.lua` 在加载完成前因错误停止。在完整加载之前，Rex 不信任任何内容。
 - 程序上报了目录，而该目录已不存在。
+- [保存的程序文件](#重启的可执行文件路径)已被移除（例如程序已卸载），或无法再运行。Rex 绝不会回退到仅使用程序名称。
 - Rex 已经尝试恢复过同一个已保存程序一次，例如在崩溃之前。它不会尝试第二次。
 - 你的 Shell 不是 Rex 可用于启动程序的那类 Shell。
 - 该服务端上的程序恢复已关闭，因为它以 root 身份运行，或在 Windows 上以 SYSTEM 身份运行。
@@ -104,6 +125,7 @@ rex.set("resume.trust.claude.flags.--dangerously-skip-permissions", "drop")
 - 该次运行没有可恢复的会话，例如 `claude -p`。
 - 你退出了程序。程序退出约 2 秒后，其记录会消失。
 - 服务端停止时，没有任何规则信任它。
+- Rex 找不到任何可信任的程序文件。详见[重启的可执行文件路径](#重启的可执行文件路径)。
 
 ## 关闭会话恢复
 
@@ -148,10 +170,10 @@ rex block call -b "$REX_BLOCK" program_resume_records
 ```
 
 ```json
-{"records":[{"owner":{"pid":96556,"name":"2.1.332"},"program":"claude","cwd":"/Users/you/Developer/superlogical/rex-docs","reported_at":"2026-11-25T22:31:28Z","chosen":true,"trusted":true,"rule":"claude","command":["claude","--resume","4394937c-b07a-4bd5-b6d0-034e7091ff1f","--model","opus"]}]}
+{"records":[{"owner":{"pid":96556,"name":"2.1.332"},"program":"claude","program_path":"/Users/you/.local/bin/claude","cwd":"/Users/you/Developer/superlogical/rex-docs","reported_at":"2026-11-25T22:31:28Z","chosen":true,"trusted":true,"rule":"claude","command":["claude","--resume","4394937c-b07a-4bd5-b6d0-034e7091ff1f","--model","opus"]}]}
 ```
 
-`chosen` 是重启时会恢复的记录，`trusted` 表示是否有规则信任它。对于受信任的记录，`command` 是重启时运行的命令。如果程序上报的是其他内容，例如规则会丢弃的某个标志，记录还会包含 `reported_command`，即程序发送的原始命令。
+`chosen` 是重启时会恢复的记录，`trusted` 表示是否有规则信任它。对于受信任的记录，`command` 是重启时运行的命令。如果程序上报的是其他内容，例如规则会丢弃的某个标志，记录还会包含 `reported_command`，即程序发送的原始命令。`program_path` 是[重启时为该命令的程序运行的文件](#重启的可执行文件路径)。
 
 不受信任的记录则包含 `untrusted_reason`：
 
@@ -164,7 +186,9 @@ rex block call -b "$REX_BLOCK" program_resume_records
 | `word_excepted` | 程序启动时带有规则在 `except` 中列出的子命令，例如 `crush run` 中的 `run`。 |
 | `extra_argument` | 被识别程序的命令行包含规则未命名的参数。 |
 | `flags_differ` | 命令超出了没有 `flags` 的规则范围，或已保存的命令带有规则现在丢弃的标志。 |
-| `program_differs` | 上报该记录的进程不是命令启动的程序。 |
+| `program_differs` | 上报该记录的进程不是命令启动的程序，或上报的路径指向了其他文件。 |
+| `program_not_found` | 程序的 `PATH` 中没有任何绝对路径条目包含该程序。 |
+| `program_in_dir` | `PATH` 为该程序找到的每个文件都位于它运行的目录内，且都不是正在运行的程序。 |
 | `wrapped` | 程序在另一个不是 Shell 的程序之下运行。 |
 | `launch_unreadable` | Rex 无法读取程序的启动方式。 |
 | `config_incomplete` | `init.lua` 在加载完成前因错误停止。 |
@@ -178,6 +202,6 @@ rex block call -b "$REX_BLOCK" program_resume_records
 2026/11/25 14:38:27 INFO  terminal: not resuming saved program, starting a shell command="rex server run" program=claude reason=not_trusted trust_reason=no_rule rule=""
 ```
 
-`reason` 是 `not_trusted`、`settings_incomplete`、`dir_gone`、`already_tried`、`shell_unsupported`、`program_resume_off` 或 `unknown_source` 之一，后者表示较新版本的 Rex 保存该程序的方式无法由当前版本检查。从未保存的程序不会记录任何内容。
+`reason` 是 `not_trusted`、`settings_incomplete`、`dir_gone`、`program_gone`、`program_unusable`、`already_tried`、`shell_unsupported`、`program_resume_off` 或 `unknown_source` 之一，后者表示较新版本的 Rex 保存该程序的方式无法由当前版本检查。`program_gone` 表示保存的程序文件已不存在（通常是因为程序已卸载），而 `program_unusable` 表示文件存在但无法运行。从未保存的程序不会记录任何内容。
 
 对于由 `rex server start` 或 Mac 应用启动的服务端，使用 `rex server logs` 读取日志。对于 systemd 用户服务，运行 `journalctl --user -u rex`。共享服务端参见[日志](../linux/shared-server.md#日志)，Windows 上参见[日志](../windows/running.md#日志)。

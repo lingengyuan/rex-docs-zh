@@ -1,6 +1,6 @@
 # 翻译任务清单
 
-剩余 0 篇，进度 37 / 37。每篇的路径由页面名决定：
+剩余 0 篇，进度 38 / 38。每篇的路径由页面名决定：
 
 - 原文：`originals/<页面>.md`
 - 译文：`docs/<页面>.md`
@@ -14,7 +14,7 @@
 
 ## Features（1）
 
-- [x] `features/session-restore` — [原文](https://www.superlogical.com/rex/docs/features/session-restore) — 版本 `9531de24f9a6`
+- [x] `features/session-restore` — [原文](https://www.superlogical.com/rex/docs/features/session-restore) — 版本 `11b1e7e6980c`
 
 ## Customize（6）
 
@@ -22,7 +22,7 @@
 - [x] `customize/keyboard-shortcuts` — [原文](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts) — 版本 `ec8d431d9e8d`
 - [x] `customize/key-sequences` — [原文](https://www.superlogical.com/rex/docs/customize/key-sequences) — 版本 `948e67da2d21`
 - [x] `customize/key-modes` — [原文](https://www.superlogical.com/rex/docs/customize/key-modes) — 版本 `34a6bcda7099`
-- [x] `customize/resume-rules` — [原文](https://www.superlogical.com/rex/docs/customize/resume-rules) — 版本 `6c342aeae76d`
+- [x] `customize/resume-rules` — [原文](https://www.superlogical.com/rex/docs/customize/resume-rules) — 版本 `18895fd50d92`
 - [x] `customize/actions` — [原文](https://www.superlogical.com/rex/docs/customize/actions) — 版本 `aa89a8c32d2e`
 
 ## Automate（6）
@@ -49,19 +49,20 @@
 - [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `5568908f64e0`
 - [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `114436414dbc`
 - [x] `reference/events` — [原文](https://www.superlogical.com/rex/docs/reference/events) — 版本 `24a791de2393`
-- [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `9a913bbcf2ab`
+- [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `3d021c6cf68a`
 
-## Server（9）
+## Server（10）
 
 - [x] `linux/installation` — [原文](https://www.superlogical.com/rex/docs/linux/installation) — 版本 `650bbc3546d5`
 - [x] `linux/server-modes` — [原文](https://www.superlogical.com/rex/docs/linux/server-modes) — 版本 `6347050ac0f5`
 - [x] `linux/shared-server` — [原文](https://www.superlogical.com/rex/docs/linux/shared-server) — 版本 `b8c64c903f70`
-- [x] `linux/login-server` — [原文](https://www.superlogical.com/rex/docs/linux/login-server) — 版本 `200e6a2ef404`
-- [x] `linux/remote-access` — [原文](https://www.superlogical.com/rex/docs/linux/remote-access) — 版本 `3513256f910b`
+- [x] `linux/login-server` — [原文](https://www.superlogical.com/rex/docs/linux/login-server) — 版本 `c9c745b0fc3e`
+- [x] `linux/remote-access` — [原文](https://www.superlogical.com/rex/docs/linux/remote-access) — 版本 `b9ee38948ef8`
 - [x] `linux/upgrading` — [原文](https://www.superlogical.com/rex/docs/linux/upgrading) — 版本 `22d295cc8467`
 - [x] `freebsd/installation` — [原文](https://www.superlogical.com/rex/docs/freebsd/installation) — 版本 `283ca2fca487`
 - [x] `windows/installation` — [原文](https://www.superlogical.com/rex/docs/windows/installation) — 版本 `d8ddbca6aab1`
-- [x] `windows/running` — [原文](https://www.superlogical.com/rex/docs/windows/running) — 版本 `9f9b44a3ecc6`
+- [x] `windows/running` — [原文](https://www.superlogical.com/rex/docs/windows/running) — 版本 `ba764eaca503`
+- [x] `server/device-policy` — [原文](https://www.superlogical.com/rex/docs/server/device-policy) — 版本 `e7b7190b3733`
 
 ## Beta（1）
 

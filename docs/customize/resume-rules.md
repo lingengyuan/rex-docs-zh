@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/customize/resume-rules
-> 原文版本：6c342aeae76d（抓取于 2026-12-01）
+> 原文版本：18895fd50d92（抓取于 2026-12-09）
 
 # 恢复规则
 
@@ -140,13 +140,17 @@ rex.set("resume.trust.lazygit", {
 })
 ```
 
-`command` 是一个列表。第一个元素是程序名或绝对路径；像 `lazygit` 这样的名称只匹配该名称，绝不匹配 `/tmp/x/lazygit` 这样的路径。对于有多个名称的程序，第一个元素可以是一个名称列表：
+`command` 是一个列表。第一个元素是程序名或绝对路径。对于有多个名称的程序，第一个元素可以是一个名称列表：
 
 ```lua
 rex.set("resume.trust.cursor", {
   command = { { "agent", "cursor-agent" }, "--resume", rex.match.uuid },
 })
 ```
+
+程序也可以上报其绝对路径而非名称，例如 `/opt/homebrew/bin/codex resume <uuid>`，以便在重启时运行其自身的文件。系统会优先尝试指定了该路径本身的规则。如果没有这样的规则，那么按名称指定该程序的规则（例如内置的 `codex` 规则）也会信任该上报，只要该路径指向正在运行的程序或其启动器（例如 npm 的 node 脚本）。如果路径仅以正确名称结尾（例如 `/tmp/x/codex`），则会得到 `program_differs`。相对路径（例如 `./codex`）绝不会按名称匹配。
+
+在 Windows 上，程序名称会忽略大小写以及 `PATHEXT` 中的扩展名，因此 `C:\Tools\Codex.EXE` 会被视为 `codex`，且路径必须以盘符开头。
 
 后面每个元素是以下之一：
 
@@ -276,7 +280,7 @@ Rex 会查看每个终端的前台程序。后台作业永远不会被识别。
 - 在另一个程序（例如 `sudo htop`）下运行的程序不会恢复，这与会上报的程序相同。
 - 自行上报的程序始终优先于识别。
 - 被识别的程序恢复后会被再次识别，因此每次重启后都会恢复。关闭 `detect` 或移除规则会立即停止这一行为。
-- 程序会以规则中给它的名称恢复，例如恢复为 `ssh`，而不是在 `PATH` 中找到的 `/usr/bin/ssh`。
+- 程序会以规则中给它的名称恢复，例如恢复为 `ssh`，而不是在 `PATH` 中找到的 `/usr/bin/ssh`。重启时会运行该名称在程序启动时的 `PATH` 中找到的文件，这与自行上报的程序相同。详见[重启的可执行文件路径](../features/session-restore.md#重启的可执行文件路径)。
 
 只有命令行会带回。以下内容永远不会带回：
 
@@ -496,7 +500,9 @@ rex block call -b "$REX_BLOCK" program_resume_records
 | 原因 | 说明 |
 | --- | --- |
 | `no_rule` | 没有规则命名该命令。位于 `rex.match.under` 目录之外的路径会给出此原因。 |
-| `program_differs` | 该进程不是命令启动的程序。 |
+| `program_differs` | 该进程不是命令启动的程序，或命令以指向其他文件的路径开头。 |
+| `program_not_found` | 程序启动时的 `PATH` 中没有任何绝对路径条目包含该程序。 |
+| `program_in_dir` | `PATH` 为该程序找到的每个文件都位于它运行的目录内，且都不是正在运行的程序。详见[重启的可执行文件路径](../features/session-restore.md#重启的可执行文件路径)。 |
 | `wrapped` | 该进程在不是 shell 的程序或自身之下运行，例如沙箱。 |
 | `flag_not_listed` | 程序启动时带有规则未列出的标志。 |
 | `flag_value` | 标志的值不符合规则，例如为不带值的标志提供了值。 |

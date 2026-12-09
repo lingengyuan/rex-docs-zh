@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/login-server
-> 原文版本：200e6a2ef404（抓取于 2026-11-13）
+> 原文版本：c9c745b0fc3e（抓取于 2026-12-09）
 
 # 登录服务端
 
@@ -108,6 +108,8 @@ journalctl -u rex-login-server.service
 Alpine 没有 journal，因此日志保存在 `/var/log/rex-login-server.log` 中。在 FreeBSD 上，日志保存在 `/var/log/messages` 中，详见 [FreeBSD](#freebsd)。
 
 登录服务端仅在 `/run/rex/login-server.sock` 上监听，该套接字仅供 root 使用。若要允许他人从其他计算机连接，请参阅[远程访问](remote-access.md)。
+
+在配置了[设备策略](../server/device-policy.md)的机器上，登录服务端会跳过策略禁用的监听器，并记录每项被跳过的监听器及原因，但始终会保留其 Unix 套接字。与普通服务端一样，登录服务端仅在重启后才会对监听器应用更改后的策略。
 
 ## 按需启动
 
