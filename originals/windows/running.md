@@ -12,6 +12,9 @@ the account that installs the Windows service.
 [Login Server](https://www.superlogical.com/rex/docs/linux/login-server.md) are for Linux and FreeBSD, and don't
 apply here.
 
+To turn off Rex's remote features on the PCs you manage, see
+[Device Policy](https://www.superlogical.com/rex/docs/server/device-policy.md#windows).
+
 ## Quickstart
 
 This section documents the recommended setup to get up and running quickly.
@@ -328,7 +331,7 @@ refused on Windows. Closing a terminal ends every process in it at once.
 
 After the server restarts, a terminal can resume the program it ran in
 PowerShell, `cmd.exe`, nushell or Git Bash. See
-[Session Restore](https://www.superlogical.com/rex/docs/features/session-restore.md#resuming-on-windows) for what
+[Session Restore](https://www.superlogical.com/rex/docs/features/session-restore.md#programs-that-resume) for what
 comes back.
 
 ## Not Available on Windows
