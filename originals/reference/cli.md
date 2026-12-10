@@ -261,6 +261,8 @@ A link to localhost is forwarded first, so it still reaches this machine when th
 
   export BROWSER=rex-open
 
+Sign-in links are supported. Protocols such as OAuth often redirect the browser back to a local port the application is listening on. `rex open` discovers this and instructs the client to create the appropriate forward. The forward is automatically closed when the sign in is completed. Pass `-v` to see what is discovered.
+
 An argument that names a file here is a file. Anything else that starts with a scheme, such as https: or mailto:, is a URL.
 
 The app that opens them is, in order: the client `--client` or REX_CLIENT names, the client that owns the block `rex open` runs in, the client that owns the focused block of the default window, or the only app connected to the server. With several apps connected and none of those to choose by, name one with `--client`. Pass `-v` to see which app was used and why.
@@ -1860,6 +1862,106 @@ Only files and hooks that Rex installed are removed, including older copies of t
 Print the guide that Rex's skill gives agents.
 
 An agent with the skill installed reads the guide through the skill. An agent without it can run this command to read the same guide.
+
+### `rex microphone`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Send audio to the server machine's microphone.
+
+Send audio to Rex Microphone, a microphone of the server's machine
+
+The session's microphone block plays its owner's audio into Rex Microphone, where any program on the machine can record it. send takes the block over, plays the audio in real time, and gives the block back.
+
+Audio is 16 kHz mono 16-bit PCM: a WAV file in that format, or raw samples on stdin.
+
+```sh
+rex microphone status
+say -o hello.wav --data-format=LEI16@16000 'hello there'
+rex microphone send hello.wav
+rex microphone send --wait hello.wav
+sudo rex microphone install
+rex microphone access
+```
+
+### `rex microphone status`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Show whether Rex Microphone is ready.
+
+| Flag | Description |
+| --- | --- |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+
+### `rex microphone send FILE`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Play a WAV file, or raw PCM from stdin with -, into Rex Microphone.
+
+| Flag | Description |
+| --- | --- |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+| `--wait` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Wait until a program records from Rex Microphone before playing. |
+
+### `rex microphone install`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Install the Rex Microphone driver on this Mac (needs sudo)
+
+Copies the driver from Rex Server's bundle into /Library/Audio/Plug-Ins/HAL and restarts the Mac's audio service to load it, which interrupts audio on the Mac for a moment. Does nothing when the same driver is already installed. Rex for Mac runs this as root from a launch daemon you allow in System Settings.
+
+| Flag | Description |
+| --- | --- |
+| `--from string` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Install the driver bundle at PATH instead of the one in Rex Server's bundle. |
+
+### `rex microphone access`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Ask for Rex Server's permission to use the microphone
+
+macOS asks Rex Server the first time a program in a Rex terminal records, and the program waits until someone answers at the Mac. access asks now instead, and waits for the answer. Run it at the Mac. It prints granted or denied, and exits with status 1 when denied.
+
+### `rex speaker`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Hear what plays on the server machine's speaker.
+
+Hear Rex Speaker, a speaker of the server's machine
+
+The session's speaker block sends what programs on the machine play into Rex Speaker to its owner, such as a phone running Rex. record takes the block over, saves what plays to a WAV file, and gives the block back.
+
+On Linux, Rex Speaker becomes the default output only while its owner listens. On macOS, choose Rex Speaker as the output in a program's settings or in System Settings &gt; Sound.
+
+```sh
+rex speaker status
+rex speaker record --duration 10s answer.wav
+```
+
+### `rex speaker status`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Show whether Rex Speaker is ready.
+
+| Flag | Description |
+| --- | --- |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+
+### `rex speaker record FILE`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Save what plays on Rex Speaker to a WAV file.
+
+| Flag | Description |
+| --- | --- |
+| `--duration DURATION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Record for DURATION. Defaults to `10s`. |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
 
 ### `rex version`
 
