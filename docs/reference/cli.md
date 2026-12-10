@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：b7b195eca87b（抓取于 2026-12-08）
+> 原文版本：bb619ca06c94（抓取于 2026-12-10）
 
 # CLI 命令
 
@@ -258,6 +258,8 @@ rex kill build logs
 指向 localhost 的链接会先被转发，因此在另一台电脑上打开时仍会访问本机。你可以将 `rex open` 作为 `$BROWSER` 使用，用于通过本地端口页面登录的工具。部分工具期望 `$BROWSER` 是单个程序名称、不带参数。对于此类工具，rex 也安装为了 `rex-open`，其作用与 `rex open` 相同：
 
   export BROWSER=rex-open
+
+支持登录链接。OAuth 等协议通常会将浏览器重定向回应用程序正在监听的本地端口。`rex open` 会识别此类情况，并指示客户端创建相应的端口转发。登录完成后，该转发会自动关闭。传入 `-v` 可查看识别到的信息。
 
 如果参数在本机上对应一个文件，则按文件处理；其他任何以 scheme（如 `https:` 或 `mailto:`）开头的参数则按 URL 处理。
 
@@ -1876,6 +1878,106 @@ Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一�
 打印 Rex Skill 提供给 Agent 的指南。
 
 安装了该 Skill 的 Agent 可以通过 Skill 直接读取该指南。未安装该 Skill 的 Agent 可以运行此命令读取同一指南。
+
+### `rex microphone`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+向服务端机器的麦克风发送音频。
+
+向服务端机器的麦克风 Rex Microphone 发送音频。
+
+会话的 microphone 块会将其所有者的音频播放到 Rex Microphone 中，机器上的任何程序都可以从中录制。`send` 会接管该块，实时播放音频，然后归还该块。
+
+音频格式为 16 kHz 单声道 16 位 PCM：该格式的 WAV 文件，或通过 stdin 传入的原始采样数据。
+
+```sh
+rex microphone status
+say -o hello.wav --data-format=LEI16@16000 'hello there'
+rex microphone send hello.wav
+rex microphone send --wait hello.wav
+sudo rex microphone install
+rex microphone access
+```
+
+### `rex microphone status`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+显示 Rex Microphone 是否就绪。
+
+| 标志 | 说明 |
+| --- | --- |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+
+### `rex microphone send FILE`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+将 WAV 文件或通过 `-` 从 stdin 读取的原始 PCM 播放到 Rex Microphone。
+
+| 标志 | 说明 |
+| --- | --- |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+| `--wait` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 等待有程序从 Rex Microphone 录制后再开始播放。 |
+
+### `rex microphone install`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+在此 Mac 上安装 Rex Microphone 驱动（需要 sudo）。
+
+将驱动从 Rex Server 的程序包复制到 `/Library/Audio/Plug-Ins/HAL` 并重启 Mac 的音频服务以加载它，这会短暂中断 Mac 上的音频。如果已安装相同版本的驱动，则不执行任何操作。Rex Mac 客户端会通过你在系统设置中允许的 launch daemon 以 root 身份运行此操作。
+
+| 标志 | 说明 |
+| --- | --- |
+| `--from string` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 安装位于 PATH 的驱动包，而非 Rex Server 程序包中的驱动。 |
+
+### `rex microphone access`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+请求 Rex Server 使用麦克风的权限。
+
+当 Rex 终端中的程序首次录制时，macOS 会向 Rex Server 询问权限，程序会一直等待直到有人在 Mac 上作出响应。`access` 会改为立即请求权限并等待响应。请在 Mac 本机上运行它。它会输出 `granted` 或 `denied`，并在被拒绝时以状态码 1 退出。
+
+### `rex speaker`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+收听服务端机器扬声器播放的内容。
+
+收听服务端机器的扬声器 Rex Speaker。
+
+会话的 speaker 块会将机器上的程序播放到 Rex Speaker 的音频发送给该块的所有者（例如运行 Rex 的手机）。`record` 会接管该块，将播放的内容保存为 WAV 文件，然后归还该块。
+
+在 Linux 上，仅当 Rex Speaker 的所有者在收听时，它才会成为默认输出设备。在 macOS 上，请在程序设置或“系统设置”>“声音”中选择 Rex Speaker 作为输出设备。
+
+```sh
+rex speaker status
+rex speaker record --duration 10s answer.wav
+```
+
+### `rex speaker status`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+显示 Rex Speaker 是否就绪。
+
+| 标志 | 说明 |
+| --- | --- |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+
+### `rex speaker record FILE`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+将 Rex Speaker 播放的内容保存为 WAV 文件。
+
+| 标志 | 说明 |
+| --- | --- |
+| `--duration DURATION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 录制时长 DURATION。默认为 `10s`。 |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
 
 ### `rex version`
 

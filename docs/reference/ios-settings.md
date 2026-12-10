@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-settings
-> 原文版本：248e36d455a0（抓取于 2026-12-05）
+> 原文版本：355ef4755a04（抓取于 2026-12-10）
 
 # iOS 设置
 
@@ -46,11 +46,17 @@
 | --- | --- |
 | <span id="setting-terminal-terminal-font" data-entry="Terminal Font"></span>Terminal Font（终端字体） | 版式 · 选择终端的字体系列。<span hidden>In Settings &gt; Terminal.</span> <span hidden>font, typeface, monospace, family, menlo, sf mono, system font, jetbrains mono, geist mono, iosevka, ioskeley mono, roboto mono, condensed, narrow</span> |
 | <span id="setting-terminal-font-size" data-entry="Font Size"></span>Font Size（字号） | 版式 · 设置此设备上的终端文本大小。<span hidden>In Settings &gt; Terminal.</span> <span hidden>text size, bigger, larger, smaller, zoom, points, pt</span> |
+| <span id="setting-terminal-line-height" data-entry="Line Height"></span>Line Height（行高） | 版式 · 增加或减少终端行与行之间的间距。<span hidden>In Settings &gt; Terminal.</span> <span hidden>line spacing, cell height, leading, adjust-cell-height, taller, compact, spacing, percent</span> |
 | <span id="setting-terminal-improve-text-contrast" data-entry="Improve Text Contrast"></span>Improve Text Contrast（提升文本对比度） | 颜色 · 调整低对比度文本与其背景的对比度；在强制使用主题调色板时生效。<span hidden>In Settings &gt; Terminal.</span> <span hidden>minimum contrast, automatic, legibility, readability, accessibility, unreadable, faint, pale, colors, on, off</span> |
 | <span id="setting-terminal-force-theme-palette-for-text" data-entry="Force Theme Palette for Text"></span>Force Theme Palette for Text（对文本强制使用主题调色板） | 颜色 · 将 RGB 与扩展文本颜色映射到最接近的主题颜色，随后修正对比度。<span hidden>In Settings &gt; Terminal.</span> <span hidden>force theme colors, 256 colors, truecolor, rgb, ansi, extended colors, nearest, palette</span> |
+| <span id="setting-terminal-bold-text-uses-bright-colors" data-entry="Bold Text Uses Bright Colors"></span>Bold Text Uses Bright Colors（粗体文本使用亮色） | 颜色 · 始终使用主题的亮色 ANSI 颜色绘制粗体文本，或仅对浅色/深色主题生效。<span hidden>In Settings &gt; Terminal.</span> <span hidden>bold, bright, bold is bright, bold-is-bright, bold color, bold colour, bright colors, ansi, emphasis, light themes, dark themes, always, off</span> |
 | <span id="setting-terminal-cursor-style" data-entry="Cursor Style"></span>Cursor Style（光标样式） | 光标 · 选择方块、竖线或下划线光标。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, caret, shape, block, bar, beam, underline</span> |
 | <span id="setting-terminal-blink-speed" data-entry="Blink Speed"></span>Blink Speed（闪烁速度） | 光标 · 让光标慢速、正常、快速闪烁或完全不闪烁。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, blink, blinking, flash, solid, steady, off, slow, fast</span> |
+| <span id="setting-terminal-adjust-thickness" data-entry="Adjust Thickness"></span>Adjust Thickness（调整粗细） | 光标 · 设置光标的线条粗细，范围从 0.5 到 3 像素：即 Bar 和 Underline 的宽度，以及 Block 的边框。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, cursor thickness, width, weight, stroke, thick, thin, pixels, px, slider, adjust-cursor-thickness, outline, border, hollow, inactive, unfocused</span> |
+| <span id="setting-terminal-rounded-corners" data-entry="Rounded Corners"></span>Rounded Corners（圆角） | 光标 · 将光标的边角圆滑处理，类似 macOS 文本光标。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, round, rounded cursor, corner radius, capsule, pill, soft, square</span> |
+| <span id="setting-terminal-smooth-movement" data-entry="Smooth Movement"></span>Smooth Movement（平滑移动） | 光标 · 让光标在单元格之间平滑滑动，而不是直接跳转。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, animate, animation, glide, slide, smooth, motion, ease, jump</span> |
 | <span id="setting-terminal-force-style" data-entry="Force Style"></span>Force Style（强制光标样式） | 光标 · 当程序请求更改光标样式时，保持你设定的样式。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, override, ignore, lock, shape, decscusr</span> |
+| <span id="setting-terminal-cursor-shader" data-entry="Cursor Shader"></span>Cursor Shader（光标着色器） | 光标 · 在光标移动时在其后方绘制拖尾着色器效果（如 Warp、Comet 或 Blaze），或关闭着色器。<span hidden>In Settings &gt; Terminal.</span> <span hidden>cursor, cursor shaders, cursor trail, cursor effect, cursor animation, smear, glow, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, ghostty shader, custom-shader, shadertoy, shader, off</span> |
 | <span id="setting-terminal-smooth-scrolling" data-entry="Smooth Scrolling"></span>Smooth Scrolling（平滑滚动） | 滚动 · 平滑滚动历史记录，而非按单行滚动。<span hidden>In Settings &gt; Terminal.</span> <span hidden>scroll, scrollback, history, pixel, fling, momentum, drag</span> |
 | <span id="setting-terminal-smooth-terminal-resizing" data-entry="Smooth Terminal Resizing"></span>Smooth Terminal Resizing（平滑调整终端大小） | 调整大小 · 在终端改变大小后立即重排文本。<span hidden>In Settings &gt; Terminal.</span> <span hidden>smooth resize, resizing, reflow, re-wrap, rewrap, rotation, rotate, orientation, jitter, jump, flicker, stage manager, split view, preview, on, off</span> |
 | <span id="setting-terminal-prefer-generated-titles" data-entry="Prefer Generated Titles"></span>Prefer Generated Titles（优先使用生成的标题） | 标题 · 显示正在运行的程序及其目录，而非 shell 标题。<span hidden>In Settings &gt; Terminal.</span> <span hidden>titles, tab title, window title, program name, directory, shell title, osc, rename</span> |
@@ -101,12 +107,11 @@
 
 ## 开发者模式
 
-开发者 · 显示用于网络与终端的高级设置。位于“设置”>“开发者模式”。 <span hidden>developer, debug, diagnostics</span>
+开发者 · 启用对高级设置的访问。位于“设置”>“开发者模式”。 <span hidden>developer, debug, diagnostics</span>
 
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics（网络诊断） | 在开启“开发者模式”时，在屏幕上悬浮显示网络路径与主机连接状态，并记录内置 Tailscale 的行为。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay, tailscale log, sign in failed</span> |
-| <span id="setting-developer-mode-cursor-shaders" data-entry="Cursor Shaders"></span>Cursor Shaders（光标着色器） | 光标 · 在开启“开发者模式”时，在光标后方绘制拖尾着色器效果，例如 Warp、Comet 或 Blaze。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>cursor, cursor trail, cursor effect, cursor animation, smear, glow, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, ghostty shader, custom-shader, shadertoy, shader, experimental</span> |
 
 ## 关于
 

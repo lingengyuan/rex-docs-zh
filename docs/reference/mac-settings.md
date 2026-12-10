@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：3bfcb42324ae（抓取于 2026-12-08）
+> 原文版本：eedd483002fd（抓取于 2026-12-10）
 
 # Mac 设置
 
@@ -365,21 +365,25 @@
 
 | 设置项 | 说明 |
 | --- | --- |
+| <span id="setting-colors-use-display-p3-color-space" data-entry="Use Display P3 color space"></span>Use Display P3 color space（使用 Display P3 色彩空间） | 将主题与程序颜色解析为 Display P3 色彩空间，类似于 Ghostty 的 window-colorspace。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>p3, display p3, wide gamut, wide colour, color space, colour space, colorspace, window-colorspace, ghostty, srgb, saturated, vivid, on, off</span> |
 | <span id="setting-colors-improve-text-contrast" data-entry="Improve text contrast"></span>Improve text contrast（提升文本对比度） | 调整低对比度文本与其背景的对比度；在使用主题调色板时生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>minimum contrast, automatic, legibility, accessibility, unreadable, faint, pale, yellow, ansi, truecolor, theme, on, off</span> |
 | <span id="setting-colors-force-theme-palette-for-text" data-entry="Force theme palette for text"></span>Force theme palette for text（对文本强制使用主题调色板） | 将 RGB 与扩展文本颜色映射到最接近的主题颜色，随后修正对比度。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>force theme colors, force theme colours, remap, match colors, palette, ansi, rgb, truecolor, 256 colors, extended colors, replace, consistent, on, off</span> |
-| <span id="setting-colors-use-display-p3-color-space" data-entry="Use Display P3 color space"></span>Use Display P3 color space（使用 Display P3 色彩空间） | 将主题与程序颜色解析为 Display P3 色彩空间，类似于 Ghostty 的 window-colorspace。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>p3, display p3, wide gamut, wide colour, color space, colour space, colorspace, window-colorspace, ghostty, srgb, saturated, vivid, on, off</span> |
+| <span id="setting-colors-bold-text-uses-bright-colors" data-entry="Bold text uses bright colors"></span>Bold text uses bright colors（粗体文本使用亮色） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 始终使用主题的亮色 ANSI 颜色绘制粗体文本，或仅对浅色/深色主题生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>use bright colors for bold text, bold, bright, bold is bright, bold-is-bright, bold color, bold color, bold colour, bright colors, bright colours, ansi, emphasis, highlight, ghostty, iterm, light, dark, light themes, dark themes, appearance, always, off</span> |
 
 ### 光标（Cursor）
-预览并调整终端光标形状、闪烁和着色器效果。位于“设置”>“终端”>“Cursor”。 <span hidden>caret, insertion, indicator, cursor preview</span>
+预览并调整终端光标形状、闪烁、粗细、移动和着色器效果。位于“设置”>“终端”>“Cursor”。 <span hidden>caret, insertion, indicator, cursor preview</span>
 
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-cursor-blink-speed" data-entry="Blink speed"></span>Blink speed（闪烁速度） | 选择关闭、较慢、正常、较快或自定以编辑闪烁间隔。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>flashing, steady, slow, fast, normal, off, custom</span> |
 | <span id="setting-cursor-blink-interval" data-entry="Blink interval"></span>Blink interval（闪烁间隔） | 当闪烁速度设为自定时，以毫秒为单位设置光标闪烁的时间间隔。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>speed, duration, frequency, ms, custom</span> |
 | <span id="setting-cursor-cursor-style" data-entry="Cursor style"></span>Cursor style（光标样式） | 选择方块（Block）、竖线（Bar）或下划线（Underline）光标。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>shape, beam, caret, block, bar, underline</span> |
-| <span id="setting-cursor-force-style" data-entry="Force style"></span>Force style（强制光标样式） | 忽略应用程序更改光标形状的请求。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>override, application, ignore, shape</span> |
-| <span id="setting-cursor-cursor-shaders" data-entry="Cursor shaders"></span>Cursor shaders（光标着色器） | 在终端光标后方绘制拖尾着色器效果，例如 Warp、Comet 或 Blaze。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor trail, cursor effect, cursor animation, smear, glow, ghostty shader, custom-shader, shadertoy, on, off</span> |
-| <span id="setting-cursor-shader" data-entry="Shader"></span>Shader（着色器效果） | 在开启“光标着色器”时，选择所绘制的效果，例如 Warp、Comet 或 Blaze。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor shader, trail style, effect, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen</span> |
+| <span id="setting-cursor-adjust-thickness" data-entry="Adjust thickness"></span>Adjust thickness（调整粗细） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 设置光标的线条粗细，范围从 0.5 到 3 像素：即 Bar 和 Underline 的宽度，以及 Block 的边框。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor thickness, width, weight, stroke, thick, thin, bold, pixels, px, slider, adjust-cursor-thickness, outline, border, hollow, inactive, unfocused</span> |
+| <span id="setting-cursor-rounded-corners" data-entry="Rounded corners"></span>Rounded corners（圆角） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 将光标的边角圆滑处理，类似 macOS 文本光标。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>round, rounded cursor, corner radius, capsule, pill, soft, insertion point, square</span> |
+| <span id="setting-cursor-smooth-movement" data-entry="Smooth movement"></span>Smooth movement（平滑移动） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 让光标在单元格之间平滑滑动，而不是直接跳转。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>animate, animation, glide, slide, smooth caret, motion, ease, cursor movement, jump</span> |
+| <span id="setting-cursor-force-style" data-entry="Force style"></span>Force style（强制光标样式） | 忽略程序更改光标形状的请求。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>override, application, ignore, shape</span> |
+| <span id="setting-cursor-cursor-shaders" data-entry="Cursor shaders"></span>Cursor shaders（光标着色器） | 在 Cursor shader 菜单中选择着色器以开启光标着色器，或选择 Off 以关闭。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor trail, cursor effect, cursor animation, smear, glow, ghostty shader, custom-shader, shadertoy, on, off</span> |
+| <span id="setting-cursor-cursor-shader" data-entry="Cursor shader"></span>Cursor shader（光标着色器） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择在终端光标后方绘制的拖尾效果（如 Warp、Comet 或 Blaze），或选择 Off。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>shader, trail style, effect, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, off, none</span> |
 
 ### 键盘（Keyboard）
 显示按键序列提示，并选择修饰键在终端输入中的行为。位于“设置”>“终端”>“Keyboard”。 <span hidden>input, keys, shortcuts, modifier</span>
