@@ -10,7 +10,7 @@ Rex 官方文档的社区中文译文。
 
 ## 范围与阅读
 
-已覆盖官方文档的全部公开页面，共 40 篇（均已译完）。登录 Discord 后才显示的内容（例如 Linux、FreeBSD 和 Windows 的安装命令）不在翻译范围内。
+已覆盖官方文档的全部公开页面，共 43 篇（均已译完）。登录 Discord 后才显示的内容（例如 Linux、FreeBSD 和 Windows 的安装命令）不在翻译范围内。
 
 译文存放在 `docs/` 下，目录结构与官方文档一致，完整导航也同步放在 [docs/README.md](docs/README.md)。译文与原文不一致时，以原文为准。
 
@@ -59,6 +59,11 @@ Rex 官方文档的社区中文译文。
 - **FreeBSD**：[在 FreeBSD 上安装](docs/freebsd/installation.md)
 - **Windows**：[在 Windows 上安装](docs/windows/installation.md) → [在 Windows 上运行](docs/windows/running.md)
 - **通用**：[设备策略](docs/server/device-policy.md)
+
+**Security（安全）**
+1. [在工作中使用 Rex](docs/security/adopt-rex-at-work.md)
+2. [后量子密码（PQC）](docs/security/post-quantum.md)
+3. [隐私与遥测](docs/security/privacy.md)
 
 **Beta**
 1. [社区 MCP](docs/beta/community-mcp.md)

@@ -1,6 +1,6 @@
 # Rex 官方文档中文译文目录
 
-本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 40 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
+本目录按官网侧边栏顺序排列，与 [pages.txt](../pages.txt) 保持一致，共 43 篇（均已译完）。译文与原文不一致时，以 [官方文档](https://www.superlogical.com/rex/docs) 为准。
 
 - [Rex 是什么](what-is-rex.md)
 - [安装](installation.md)
@@ -68,6 +68,12 @@
 ### 通用
 
 1. [设备策略](server/device-policy.md)
+
+## Security（安全）
+
+1. [在工作中使用 Rex](security/adopt-rex-at-work.md)
+2. [后量子密码（PQC）](security/post-quantum.md)
+3. [隐私与遥测](security/privacy.md)
 
 ## Beta
 

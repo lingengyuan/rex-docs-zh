@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-actions
-> 原文版本：db6ae8213193（抓取于 2026-12-10）
+> 原文版本：74f1a4045df6（抓取于 2026-12-11）
 
 # iOS 操作
 
@@ -66,6 +66,7 @@
 | <span id="action-client-host-add" data-entry="Add Remote Host…"></span>Add Remote Host…（添加远程主机…） | `client.host.add` <span hidden>host remote add server machine url http https connect</span> |
 | <span id="action-client-host-remove" data-entry="Remove Host…"></span>Remove Host…（移除主机…） | `client.host.remove` <span hidden>remove forget delete disconnect host remote server machine</span> |
 | <span id="action-client-host-forward-port" data-entry="Forward Port…"></span>Forward Port…（端口转发…） | `client.host.forward_port` <span hidden>port forward forwarding tunnel localhost open browser ssh `-L` local remote host</span> |
+| <span id="action-client-host-close-port-forward" data-entry="Close Port Forward…"></span>Close Port Forward…（关闭端口转发…） | `client.host.close_port_forward` <span hidden>port forward forwarding tunnel close stop disable remove end kill cancel unforward</span> |
 
 ## 标签页
 

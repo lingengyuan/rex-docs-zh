@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：bb619ca06c94（抓取于 2026-12-10）
+> 原文版本：5cb76a93bce7（抓取于 2026-12-11）
 
 # CLI 命令
 
@@ -1881,8 +1881,6 @@ Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一�
 
 ### `rex microphone`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 向服务端机器的麦克风发送音频。
 
 向服务端机器的麦克风 Rex Microphone 发送音频。
@@ -1902,28 +1900,22 @@ rex microphone access
 
 ### `rex microphone status`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 显示 Rex Microphone 是否就绪。
 
 | 标志 | 说明 |
 | --- | --- |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+| `-s, --session SESSION` | 使用会话 SESSION。 |
 
 ### `rex microphone send FILE`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 将 WAV 文件或通过 `-` 从 stdin 读取的原始 PCM 播放到 Rex Microphone。
 
 | 标志 | 说明 |
 | --- | --- |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
-| `--wait` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 等待有程序从 Rex Microphone 录制后再开始播放。 |
+| `-s, --session SESSION` | 使用会话 SESSION。 |
+| `--wait` | 等待有程序从 Rex Microphone 录制后再开始播放。 |
 
 ### `rex microphone install`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 在此 Mac 上安装 Rex Microphone 驱动（需要 sudo）。
 
@@ -1931,19 +1923,15 @@ rex microphone access
 
 | 标志 | 说明 |
 | --- | --- |
-| `--from string` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 安装位于 PATH 的驱动包，而非 Rex Server 程序包中的驱动。 |
+| `--from string` | 安装位于 PATH 的驱动包，而非 Rex Server 程序包中的驱动。 |
 
 ### `rex microphone access`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 请求 Rex Server 使用麦克风的权限。
 
 当 Rex 终端中的程序首次录制时，macOS 会向 Rex Server 询问权限，程序会一直等待直到有人在 Mac 上作出响应。`access` 会改为立即请求权限并等待响应。请在 Mac 本机上运行它。它会输出 `granted` 或 `denied`，并在被拒绝时以状态码 1 退出。
 
 ### `rex speaker`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 收听服务端机器扬声器播放的内容。
 
@@ -1960,24 +1948,20 @@ rex speaker record --duration 10s answer.wav
 
 ### `rex speaker status`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 显示 Rex Speaker 是否就绪。
 
 | 标志 | 说明 |
 | --- | --- |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+| `-s, --session SESSION` | 使用会话 SESSION。 |
 
 ### `rex speaker record FILE`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 将 Rex Speaker 播放的内容保存为 WAV 文件。
 
 | 标志 | 说明 |
 | --- | --- |
-| `--duration DURATION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 录制时长 DURATION。默认为 `10s`。 |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+| `--duration DURATION` | 录制时长 DURATION。默认为 `10s`。 |
+| `-s, --session SESSION` | 使用会话 SESSION。 |
 
 ### `rex version`
 

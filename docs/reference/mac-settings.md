@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：eedd483002fd（抓取于 2026-12-10）
+> 原文版本：6682c61437d8（抓取于 2026-12-11）
 
 # Mac 设置
 
@@ -285,7 +285,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-app-version-software-update" data-entry="Software Update"></span>Software Update（软件更新） | 查看 Rex 是否为最新版本，检查更新，以及下载或安装更新。<span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>check for updates, check now, update now, up to date, latest version, current version, last checked, relaunch to update, restart to update, install update, download update, new version, sparkle</span> |
-| <span id="setting-app-version-update-channel" data-entry="Update Channel"></span>Update Channel（更新通道） | 选择接收 Stable、Preview 或 Snapshot 更新。点击信息按钮可设置是否自动下载并安装更新。<span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>bleeding edge, testing, snapshot, preview, stable, release channel, version, upgrade, automatic updates, auto update, auto download, background download, download new updates, install on quit, auto install, auto relaunch, auto restart, install updates automatically, silent update, unattended update, relaunch when idle, low data mode, hotspot, tethering, cellular, metered, expensive network, save data, download paused</span> |
+| <span id="setting-app-version-update-channel" data-entry="Update Channel"></span>Update Channel（更新通道） | 选择接收 Stable、Preview 或 Snapshot 更新。点击信息按钮可设置检查更新的频率以及是否自动下载并安装更新。<span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>bleeding edge, testing, snapshot, preview, stable, release channel, version, upgrade, automatic updates, auto update, auto download, background download, download new updates, install on quit, auto install, auto relaunch, auto restart, install updates automatically, silent update, unattended update, relaunch when idle, low data mode, hotspot, tethering, cellular, metered, expensive network, save data, download paused, check frequency, check interval, how often, update schedule, hourly, daily, weekly, every hour, every day, every week, manually, manual check, never check, stop checking, turn off update checks, disable update checks</span> |
 
 ### 客户端信息（Client Info）
 选择此 Mac 在 Rex 服务端和命令行中的显示方式。位于“设置”>“通用”>“Client Info”。 <span hidden>client, device, identity, `rex client ls`, command line, cli</span>
@@ -440,12 +440,20 @@
 | --- | --- |
 | <span id="setting-titles-prefer-generated-titles" data-entry="Prefer generated titles"></span>Prefer generated titles（优先使用生成的标题） | 显示正在运行的程序及其目录，而非 shell 设置的标题。<span hidden>In Settings &gt; Terminal &gt; Titles.</span> <span hidden>shell title, generated title, program name, process name, directory, working directory, path, ignore shell titles, always use generated titles, automatic, on, off</span> |
 
+### 新建会话（New Sessions）
+
+设置新会话启动时所在的文件夹。位于“设置”>“终端”>“New Sessions”。 <span hidden>new session, working directory, cwd, folder, directory, start in, default folder, default directory</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-new-sessions-default-folder" data-entry="Default folder"></span>Default folder（默认文件夹） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择新会话启动时所在的文件夹。<span hidden>In Settings &gt; Terminal &gt; New Sessions.</span> <span hidden>path, directory, folder, default folder, default directory, projects, git, code, home, tilde, choose directory, working directory, cwd</span> |
+
 ### Shell 设置（Shell）
 选择打开新的本地终端时运行的命令。位于“设置”>“终端”>“Shell”。 <span hidden>startup, session, command line, login</span>
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-shell-startup-command" data-entry="Startup command"></span>Startup command（启动命令） | 设置可执行文件与参数，留空则使用默认登录 shell。<span hidden>In Settings &gt; Terminal &gt; Shell.</span> <span hidden>shell, zsh, bash, fish, executable, arguments, launch, startup, working directory</span> |
+| <span id="setting-shell-startup-command" data-entry="Startup command"></span>Startup command（启动命令） | 设置可执行文件与参数，留空则使用默认登录 shell。<span hidden>In Settings &gt; Terminal &gt; Shell.</span> <span hidden>shell, zsh, bash, fish, executable, arguments, launch, startup</span> |
 
 ## 远程主机
 

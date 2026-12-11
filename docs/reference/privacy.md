@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/privacy
-> 原文版本：3d021c6cf68a（抓取于 2026-12-09）
+> 原文版本：c349424da958（抓取于 2026-12-11）
 
 # 隐私与遥测
 

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-actions
-> 原文版本：e77bc794d0fd（抓取于 2026-12-10）
+> 原文版本：d7c4c4fc176a（抓取于 2026-12-11）
 
 # Mac 操作
 
@@ -77,6 +77,7 @@ rex.bind("cmd+k", "client.scroll.lines", { count = -1 })
 | <span id="action-client-host-disconnect" data-entry="Disconnect Host…"></span>Disconnect Host…（断开主机…） `host` 为字符串。已保存主机的名称或标识符。省略则该操作列出主机供选择。 | `client.host.disconnect` <span hidden>disconnect pause stop offline turn off sleep host remote server machine</span> |  |
 | <span id="action-client-host-connect" data-entry="Connect Host…"></span>Connect Host…（连接主机…） `host` 为字符串。已保存主机的名称或标识符。省略则该操作列出主机供选择。 | `client.host.connect` <span hidden>connect resume start online turn on wake host remote server machine</span> |  |
 | <span id="action-client-host-forward-port" data-entry="Forward Port…"></span>Forward Port…（端口转发…） | `client.host.forward_port` <span hidden>port forward forwarding tunnel localhost open browser ssh `-L` local remote host</span> |  |
+| <span id="action-client-host-close-port-forward" data-entry="Close Port Forward…"></span>Close Port Forward…（关闭端口转发…） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | `client.host.close_port_forward` <span hidden>port forward forwarding tunnel close stop disable remove end kill cancel unforward</span> |  |
 
 ## 标签页
 
@@ -175,6 +176,8 @@ rex.bind("cmd+k", "client.scroll.lines", { count = -1 })
 | <span id="action-client-mode-enter" data-entry="Enter Mode"></span>Enter Mode（进入模式） 启用某个模式所绑定的按键，直到退出该模式为止。 `name` 为必填字符串。要进入的模式，使用配置中的名称。`once` 为布尔值。该模式自身的某个按键执行后退出该模式。默认值为 false。 | `client.mode.enter` <span hidden>mode enter key table prefix resize modal</span> |  |
 | <span id="action-client-mode-exit" data-entry="Exit Mode"></span>Exit Mode（退出模式） | `client.mode.exit` <span hidden>mode exit leave quit key table escape</span> |  |
 | <span id="action-client-mode-exit-all" data-entry="Exit All Modes"></span>Exit All Modes（退出所有模式） | `client.mode.exit_all` <span hidden>mode exit leave quit all key table escape</span> |  |
+| <span id="action-client-list-next" data-entry="Highlight Next List Row"></span>Highlight Next List Row（高亮下一列表行） 将打开的列表中的高亮下移一行。 <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | `client.list.next` <span hidden>list row item next down move highlight select switcher palette vim j</span> |  |
+| <span id="action-client-list-previous" data-entry="Highlight Previous List Row"></span>Highlight Previous List Row（高亮上一列表行） 将打开的列表中的高亮上移一行。 <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | `client.list.previous` <span hidden>list row item previous up move highlight select switcher palette vim k</span> |  |
 | <span id="action-client-key-hints-show" data-entry="Show Key Hints"></span>Show Key Hints（显示按键提示） 列出在绑定它的按键序列中接下来可用的按键。 | `client.key_hints.show` <span hidden>keys hints which key sequence prefix shortcuts bindings help cheat sheet</span> |  |
 
 ## 查找
@@ -290,6 +293,7 @@ rex.bind("cmd+k", "client.scroll.lines", { count = -1 })
 | <span id="action-client-setting-terminal-links-custom-schemes" data-entry="Links That Open Apps"></span>Links That Open Apps（打开应用的链接） 选择在打开启动其他应用的链接前是先询问、始终打开还是从不打开。 `value` 取值为 `ask`、`always` 或 `never` 之一。要选择的取值。省略则切换到下一个取值。 | `client.setting.terminal.links.custom_schemes` <span hidden>ask first before opening always never open confirm prompt allow block custom scheme ssh vscode setting preference</span> |  |
 | <span id="action-client-setting-terminal-path-browser-recent-paths" data-entry="Show Recently Used Paths"></span>Show Recently Used Paths（显示最近使用的路径） 在“Insert Path”中优先列出最近选择过的路径。 `value` 为布尔值。true 开启该设置，false 关闭。省略则切换。 | `client.setting.terminal.path_browser.recent_paths` <span hidden>recents recent files history mru frequent insert path browser setting preference</span> |  |
 | <span id="action-client-setting-terminal-titles-prefer-generated" data-entry="Prefer Generated Titles"></span>Prefer Generated Titles（优先使用生成的标题） 以正在运行的程序名称命名标签页，而非使用 Shell 设置的标题。 `value` 为布尔值。true 开启该设置，false 关闭。省略则切换。 | `client.setting.terminal.titles.prefer_generated` <span hidden>shell title generated program process name directory ignore shell titles tab pane setting preference</span> |  |
+| <span id="action-client-setting-terminal-new-sessions-default-folder" data-entry="New Session Default Folder"></span>New Session Default Folder（新会话默认文件夹） 设置新会话启动时所在的文件夹。`value` 为必填字符串。要设置的文本。 <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | `client.setting.terminal.new_sessions.default_folder` <span hidden>new session working directory cwd folder directory path default home setting preference</span> |  |
 | <span id="action-client-setting-terminal-shell-command" data-entry="Startup Command"></span>Startup Command（启动命令） 设置新本地终端启动时运行的命令。 `value` 为必填字符串。要设置的文本。 | `client.setting.terminal.shell.command` <span hidden>shell zsh bash fish executable arguments launch startup login command setting preference</span> |  |
 | <span id="action-client-setting-remote-hosts-ssh-agent" data-entry="SSH Agent"></span>SSH Agent（SSH 代理） 选择访问 `ssh://` 主机时 `ssh` 请求密钥所使用的代理。 `value` 取值为 `system`、`secretive`、`1password`、`bitwarden`、`yubikey_agent`、`gpg_agent` 或 `custom` 之一。要选择的取值。省略则切换到下一个取值。 | `client.setting.remote_hosts.ssh.agent` <span hidden>ssh agent keys SSH_AUTH_SOCK IdentityAgent system macOS Secretive 1Password Bitwarden yubikey gpg custom setting preference</span> |  |
 | <span id="action-client-setting-remote-hosts-ssh-custom-path" data-entry="SSH Agent Socket"></span>SSH Agent Socket（SSH 代理套接字） 设置自定义 SSH 代理的套接字路径。 `value` 为必填字符串。要设置的文本。 | `client.setting.remote_hosts.ssh.custom_path` <span hidden>socket path SSH_AUTH_SOCK custom agent agent.sock setting preference</span> |  |

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/upgrading
-> 原文版本：238bfff974d3（抓取于 2026-12-04）
+> 原文版本：5c29378e2fab（抓取于 2026-12-11）
 
 # 升级
 
@@ -23,6 +23,7 @@
 | Nix profile | `nix profile upgrade --regex '.*superlogical.*'` |
 | 安装脚本 | 运行初次安装时所用的相同命令。 |
 | `--tarball` | 携带 `--tarball` 再次运行安装脚本。 |
+| `--user` | 携带 `--user` 再次运行安装脚本。 |
 | Amazon Linux 2 | 再次运行安装脚本。 |
 | Windows | 参阅 [Windows](#windows)。 |
 

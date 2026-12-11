@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/installation
-> 原文版本：90fb9318e67a（抓取于 2026-12-04）
+> 原文版本：9e6edd6ccfa0（抓取于 2026-12-11）
 
 # 在 Linux 上安装
 
@@ -54,6 +54,7 @@ Alpine 软件包包含 Rex 的 musl 构建版本。由于 Rex 在运行时需要
 | --- | --- |
 | `--channel NAME` | 从 `stable`、`preview` 或 `snapshot` 通道安装。 |
 | `--tarball` | 仅将 `rex` 二进制文件安装至 `/usr/local/bin`，不包含服务。需要 glibc 2.26 或更高版本，或者 musl（此时会安装 musl 构建版）。再次运行脚本即可更新。 |
+| `--user` | 无需 sudo，仅将 `rex` 二进制文件安装至 `~/.local/bin`。在带 systemd 的 Linux 上，随后会自动为你运行 `rex server install`。携带 `--user` 再次运行脚本即可更新。 |
 | `--dry-run` | 打印将要执行的每条命令而不实际运行。 |
 
 在 `sh -s --` 之后传递选项。例如，若要仅安装二进制文件而不安装服务：
@@ -61,6 +62,14 @@ Alpine 软件包包含 Rex 的 musl 构建版本。由于 Rex 在运行时需要
 ```sh
 curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --tarball
 ```
+
+若要无需 sudo 将其安装到当前用户账户下，请使用 `--user` 标志：
+
+```sh
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user
+```
+
+脚本会将 `rex` 放入 `~/.local/bin`，并在该目录尚未加入 `PATH` 时提示你。Rex 客户端通过 SSH 连接时也会在该位置查找 `rex`。
 
 ## 发布通道
 
