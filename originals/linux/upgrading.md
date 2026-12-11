@@ -32,6 +32,7 @@ running. See [What Restarts](#what-restarts).
 | Nix profile      | `nix profile upgrade --regex '.*superlogical.*'`                   |
 | Install script   | Run the same command you installed with.                           |
 | `--tarball`      | Run the install script again with `--tarball`.                     |
+| `--user`         | Run the install script again with `--user`.                        |
 | Amazon Linux 2   | Run the install script again.                                      |
 | Windows          | See [Windows](#windows).                                           |
 

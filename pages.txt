@@ -40,3 +40,6 @@ community/community-mcp
 community/discord
 what-is-rex
 server/device-policy
+security/adopt-rex-at-work
+security/post-quantum
+security/privacy
