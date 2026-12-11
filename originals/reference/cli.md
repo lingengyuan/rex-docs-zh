@@ -1865,8 +1865,6 @@ An agent with the skill installed reads the guide through the skill. An agent wi
 
 ### `rex microphone`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Send audio to the server machine's microphone.
 
 Send audio to Rex Microphone, a microphone of the server's machine
@@ -1886,28 +1884,22 @@ rex microphone access
 
 ### `rex microphone status`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Show whether Rex Microphone is ready.
 
 | Flag | Description |
 | --- | --- |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+| `-s, --session SESSION` | Use session SESSION. |
 
 ### `rex microphone send FILE`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Play a WAV file, or raw PCM from stdin with -, into Rex Microphone.
 
 | Flag | Description |
 | --- | --- |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
-| `--wait` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Wait until a program records from Rex Microphone before playing. |
+| `-s, --session SESSION` | Use session SESSION. |
+| `--wait` | Wait until a program records from Rex Microphone before playing. |
 
 ### `rex microphone install`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Install the Rex Microphone driver on this Mac (needs sudo)
 
@@ -1915,19 +1907,15 @@ Copies the driver from Rex Server's bundle into /Library/Audio/Plug-Ins/HAL and 
 
 | Flag | Description |
 | --- | --- |
-| `--from string` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Install the driver bundle at PATH instead of the one in Rex Server's bundle. |
+| `--from string` | Install the driver bundle at PATH instead of the one in Rex Server's bundle. |
 
 ### `rex microphone access`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Ask for Rex Server's permission to use the microphone
 
 macOS asks Rex Server the first time a program in a Rex terminal records, and the program waits until someone answers at the Mac. access asks now instead, and waits for the answer. Run it at the Mac. It prints granted or denied, and exits with status 1 when denied.
 
 ### `rex speaker`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Hear what plays on the server machine's speaker.
 
@@ -1944,24 +1932,20 @@ rex speaker record --duration 10s answer.wav
 
 ### `rex speaker status`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Show whether Rex Speaker is ready.
 
 | Flag | Description |
 | --- | --- |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+| `-s, --session SESSION` | Use session SESSION. |
 
 ### `rex speaker record FILE`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Save what plays on Rex Speaker to a WAV file.
 
 | Flag | Description |
 | --- | --- |
-| `--duration DURATION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Record for DURATION. Defaults to `10s`. |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+| `--duration DURATION` | Record for DURATION. Defaults to `10s`. |
+| `-s, --session SESSION` | Use session SESSION. |
 
 ### `rex version`
 

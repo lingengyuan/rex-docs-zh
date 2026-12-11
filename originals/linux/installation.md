@@ -78,6 +78,7 @@ distributions without a Rex repository, it explains the options and exits.
 | ---------------- | ------------------------------------------------------------------------ |
 | `--channel NAME` | Install from `stable`, `preview`, or `snapshot`.                         |
 | `--tarball`      | Install only the `rex` binary, into `/usr/local/bin`, with no services. Needs glibc 2.26 or later, or musl, where it installs the musl build. Run the script again to update. |
+| `--user`         | Install only the `rex` binary, into `~/.local/bin`, without sudo. On Linux with systemd, it then runs `rex server install` for you. Run the script again with `--user` to update. |
 | `--dry-run`      | Print every command without running it.                                  |
 
 Pass options after `sh -s --`. For example, to install only the binary,
@@ -86,6 +87,16 @@ with no services:
 ```sh
 curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --tarball
 ```
+
+To do a sudoless installation that installs to your user account, use
+the `--user` flag:
+
+```sh
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user
+```
+
+The script puts `rex` in `~/.local/bin`, and tells you if that directory
+isn't on your `PATH` yet. Rex client SSH connections find `rex` there, too.
 
 ## Channels
 

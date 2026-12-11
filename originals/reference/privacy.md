@@ -1,6 +1,6 @@
 ---
 title: "Privacy & Telemetry"
-canonical_url: https://www.superlogical.com/rex/docs/reference/privacy
+canonical_url: https://www.superlogical.com/rex/docs/security/privacy
 ---
 
 # Privacy & Telemetry

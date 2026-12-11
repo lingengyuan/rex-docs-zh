@@ -308,7 +308,7 @@ Check for, download, and install Rex.app updates, and choose how they arrive. In
 | Setting | Description |
 | --- | --- |
 | <span id="setting-app-version-software-update" data-entry="Software Update"></span>Software Update | See whether Rex is up to date, check for updates, and download or install one. <span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>check for updates, check now, update now, up to date, latest version, current version, last checked, relaunch to update, restart to update, install update, download update, new version, sparkle</span> |
-| <span id="setting-app-version-update-channel" data-entry="Update Channel"></span>Update Channel | Choose Stable, Preview, or Snapshot updates. Its info button sets whether updates download and install on their own. <span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>bleeding edge, testing, snapshot, preview, stable, release channel, version, upgrade, automatic updates, auto update, auto download, background download, download new updates, install on quit, auto install, auto relaunch, auto restart, install updates automatically, silent update, unattended update, relaunch when idle, low data mode, hotspot, tethering, cellular, metered, expensive network, save data, download paused</span> |
+| <span id="setting-app-version-update-channel" data-entry="Update Channel"></span>Update Channel | Choose Stable, Preview, or Snapshot updates. Its info button sets how often Rex checks and whether updates download and install on their own. <span hidden>In Settings &gt; General &gt; App Version.</span> <span hidden>bleeding edge, testing, snapshot, preview, stable, release channel, version, upgrade, automatic updates, auto update, auto download, background download, download new updates, install on quit, auto install, auto relaunch, auto restart, install updates automatically, silent update, unattended update, relaunch when idle, low data mode, hotspot, tethering, cellular, metered, expensive network, save data, download paused, check frequency, check interval, how often, update schedule, hourly, daily, weekly, every hour, every day, every week, manually, manual check, never check, stop checking, turn off update checks, disable update checks</span> |
 
 ### Client Info
 
@@ -480,13 +480,21 @@ Choose how terminal tabs and pane headers are named. In Settings > Terminal > Ti
 | --- | --- |
 | <span id="setting-titles-prefer-generated-titles" data-entry="Prefer generated titles"></span>Prefer generated titles | Show the running program and its directory instead of titles that shells set. <span hidden>In Settings &gt; Terminal &gt; Titles.</span> <span hidden>shell title, generated title, program name, process name, directory, working directory, path, ignore shell titles, always use generated titles, automatic, on, off</span> |
 
+### New Sessions
+
+Set the folder new sessions start in. In Settings > Terminal > New Sessions. <span hidden>new session, working directory, cwd, folder, directory, start in, default folder, default directory</span>
+
+| Setting | Description |
+| --- | --- |
+| <span id="setting-new-sessions-default-folder" data-entry="Default folder"></span>Default folder <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | Choose the folder new sessions start in. <span hidden>In Settings &gt; Terminal &gt; New Sessions.</span> <span hidden>path, directory, folder, default folder, default directory, projects, git, code, home, tilde, choose directory, working directory, cwd</span> |
+
 ### Shell
 
 Choose the command run when a new local terminal opens. In Settings > Terminal > Shell. <span hidden>startup, session, command line, login</span>
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-shell-startup-command" data-entry="Startup command"></span>Startup command | Set the executable and arguments, or leave empty for the default login shell. <span hidden>In Settings &gt; Terminal &gt; Shell.</span> <span hidden>shell, zsh, bash, fish, executable, arguments, launch, startup, working directory</span> |
+| <span id="setting-shell-startup-command" data-entry="Startup command"></span>Startup command | Set the executable and arguments, or leave empty for the default login shell. <span hidden>In Settings &gt; Terminal &gt; Shell.</span> <span hidden>shell, zsh, bash, fish, executable, arguments, launch, startup</span> |
 
 ## Remote Hosts
 
