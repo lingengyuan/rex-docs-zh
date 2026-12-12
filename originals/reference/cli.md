@@ -269,6 +269,30 @@ The app that opens them is, in order: the client `--client` or REX_CLIENT names,
 
 A Rex terminal sets BROWSER to rex-open for the programs it starts, unless BROWSER is already set. To have terminals leave BROWSER alone, set REX_BROWSER=off in the server's environment.
 
+### `rex app [FOLDER]`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Open the Rex app on this machine.
+
+Open the GUI Rex client, if one exists.
+
+This command opens the graphical Rex client installed on this machine, if one exists. This command will exit as soon as the app is started. It does not wait for the app to exit or complete startup.
+
+If FOLDER is given, the client opens a new tab in that folder. If the client is already running, the tab opens in the running client.
+
+This command always targets the local machine. In a terminal on a remote server, this command will target that server, not the computer where you're potentially running the command.
+
+`rex app` opens the first client it finds in this order:
+
+  1. The path in REX_APP, if it exists. All official Rex clients set this      environment variable so terminals within that client target the same      client. Custom clients can also use this environment variable.   2. The installed Rex app, varying by platform:
+
+     On macOS, that is the Rex app that this rex is bundled with. If Rex      was installed standalone, we ask macOS for the app with Rex's bundle      ID, and prefer a copy in your Applications folder.
+
+     On Windows, `rex app` looks for rexapp.exe in the folder where Rex for      Windows was installed for you, then where it was installed for all      users, then in %LOCALAPPDATA%\Superlogical\Rex, and last on PATH.
+
+Pass `-v` to see which app was used and why.
+
 ### `rex cp [-r] SOURCE... DEST`
 
 Copy files to or from a server.

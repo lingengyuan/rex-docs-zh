@@ -115,6 +115,11 @@ On RHEL and its rebuilds, `versionlock` is a plugin. Install it with
 On Alpine, `VERSION` is the full version, such as `0.1.0-r0`.
 `apk info -e -v rex` shows the one that's installed.
 
+On FreeBSD, the keys that sign the Rex repository come in the `rex`
+package, so `pkg lock rex` holds them back too. If Rex changes its key
+while Rex is locked, pkg stops trusting the repository, as
+[Signing Keys](#signing-keys) explains.
+
 ## Keeping Your Changes
 
 Upgrades keep your changes to:
@@ -147,6 +152,40 @@ keep yours, and the new one is saved beside it:
 Compare the two and copy over any changes you want. The SSH fallback,
 `/etc/ssh/ssh_config.d/50-rex.conf`, is the exception on dnf and zypper: an
 upgrade replaces it and saves yours as `.rpmsave`.
+
+## Signing Keys
+
+The Rex packages ship the public keys that sign the Rex repository so
+that ordinary package updates receive new keys. This allows Superlogical
+to ship new signing keys well before we start signing releases with them,
+so that standard rotation can occur with minimal disruption.
+
+**If you don't regularly upgrade Rex, you may miss new signing keys.**
+If this happens, your package manager will stop trusting our repository.
+apt reports `NO_PUBKEY`, pacman says the key is unknown, apk reports
+`UNTRUSTED signature`, and pkg reports `No trusted public keys found`. To
+resolve this, run the install script again, with the same `--channel`
+you installed with. It saves the current keys, then upgrades Rex.
+
+On RHEL and its rebuilds, and on openSUSE, updates that run unattended
+can't accept a new key. dnf-automatic fails with `GPG check FAILED`, and
+`zypper -n` refuses the repository. Import the keys to resolve this:
+
+```sh
+sudo rpm --import https://pkgs.superlogical.com/rex/keys/rex.asc
+```
+
+On Fedora, the first dnf command after Rex switches keys fails once with
+`Public key import failed`. Run it again. `dnf automatic` skips the Rex
+repository there without an error, so Rex stops upgrading, and
+`rpm --import` doesn't help. Run this twice instead:
+
+```sh
+sudo dnf upgrade -y --refresh
+```
+
+Download the install script each time you run it, rather than keeping a
+copy.
 
 ## Client and Server Versions
 
@@ -221,6 +260,18 @@ Removing the package keeps `/var/lib/rex` and the `rex` account, so
 installing the package again picks up the shared server's data. On
 FreeBSD, it keeps `/var/db/rex`, and your settings in `/etc/rc.conf`.
 
+Removing `rex` leaves its key package, `rex-archive-keyring`, `rex-keyring`,
+or `rex-keys`, if the install script installed it, so your package manager
+can still check the Rex repository. If it came in only as a dependency of
+`rex`, `apk del rex` removes it too, and so does `apt autoremove` later. To
+keep it, run `sudo apt-mark manual rex-archive-keyring` or
+`apk add rex-keys` before you remove `rex`.
+
+On FreeBSD, the keys come in the `rex` package itself, so removing it turns
+the Rex repository off, with `enabled: no` in
+`/usr/local/etc/pkg/repos/rex.conf`. Run the install script again to turn
+it back on.
+
 The install script and the commands on the other install tabs set up the
 same repository, so you can switch between them. On Alpine, the script
 puts the repository in `/etc/apk/repositories.d/rex.list`, and the
@@ -262,13 +313,10 @@ Upgrades keep your changes to the accounts file, but replace the PAM policy
 in `/usr/local/etc/pam.d`. To change the policy, edit a copy in
 `/etc/pam.d` instead, as [Login Server](https://www.superlogical.com/rex/docs/linux/login-server.md#freebsd) shows.
 
-pkg doesn't downgrade with `pkg install`, so delete the newer version
-first. Deleting stops both services, which ends every session on the
-shared server:
+pkg doesn't downgrade with a plain `pkg install`, so force it with `-f`:
 
 ```sh
-pkg delete rex
-pkg install -r rex rex
+pkg install -f -r rex rex
 ```
 
 The repository lists one version of Rex at a time, the newest on its
@@ -284,6 +332,10 @@ pkg lock rex
 `VERSION` is the full version, such as `1.0.0`. On ARM64, use
 `aarch64` in place of `amd64`. `pkg info rex` shows the one that's
 installed.
+
+Deleting `rex` turns the Rex repository off. When you're ready to upgrade
+again, run `pkg unlock rex`, then the install script, which turns it back
+on.
 
 ## Windows
 
