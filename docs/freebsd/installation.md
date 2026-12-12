@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/freebsd/installation
-> 原文版本：fc3b2f5c825c（抓取于 2026-12-04）
+> 原文版本：50c5e84f6b27（抓取于 2026-12-12）
 
 # 在 FreeBSD 上安装
 
@@ -51,7 +51,7 @@ FreeBSD 默认同样没有 curl，因此命令使用 FreeBSD 自带的 `fetch` �
 
 如果某个通道暂无 FreeBSD 软件包，脚本仅会将 `rex` 二进制文件安装至 `/usr/local/bin`（行为同 `--tarball`），且不包含系统服务。一旦该通道发布了软件包，再次运行该脚本即可自动切换至软件包安装。
 
-pkg 通过 `/usr/local/etc/pkg/fingerprints/rex` 中的签名密钥指纹信任 Rex 软件源。如果密钥发生变更，请重新运行安装脚本以信任新密钥。
+pkg 通过 `/usr/local/etc/pkg/fingerprints/rex` 中的签名密钥指纹信任 Rex 软件源。`rex` 软件包会在该目录下为每个 Rex 密钥安装指纹文件，以便我们通过常规升级下发新密钥来完成密钥轮换。
 
 FreeBSD 官方软件源中存在一个同名但无关的 `rex` 软件包，且版本号更高，因此 `pkg version` 会提示 Rex 已过期。请忽略该提示，并按[升级](../linux/upgrading.md#升级软件包)中的说明使用 `pkg upgrade -r rex rex` 进行升级。
 
@@ -78,8 +78,11 @@ pkg update -r rex
 | `/usr/local/etc/rex/accounts.jsonc` | 登录服务端的账户配置文件。初始为空，不接纳任何访问。 |
 | `/usr/local/etc/pam.d/rex-login-server` | 登录服务端的 PAM 策略 |
 | `xterm-rex` terminfo | Rex 的终端类型定义，位于 `/usr/local/share/terminfo` |
+| `/usr/local/etc/pkg/fingerprints/rex` | 在 `trusted` 中为每个签名密钥放置以该密钥命名的指纹文件 |
 
 与 Linux 软件包不同，FreeBSD 软件包不包含 SSH 回退配置，因为 FreeBSD 的 `/etc/ssh/ssh_config` 不会读取其他附属文件。详见 [Terminfo 与 SSH](#terminfo-与-ssh)。
+
+移除软件包也会移除指纹文件，从而停用 Rex 软件源。重新运行安装脚本即可再次启用。
 
 升级会保留你对账户文件的修改，但会替换 PAM 策略，详见[在 FreeBSD 上升级](../linux/upgrading.md#freebsd)。若要再次查看软件包的安装说明，请运行 `pkg info -D rex`。
 

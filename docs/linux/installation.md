@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/installation
-> 原文版本：9e6edd6ccfa0（抓取于 2026-12-11）
+> 原文版本：57e8a326a3b1（抓取于 2026-12-12）
 
 # 在 Linux 上安装
 
@@ -111,6 +111,20 @@ Rex 面向三个通道发布：
 在 Arch 上，软件包通过 `/usr/lib/sysusers.d/rex.conf` 创建 `rex` 账户，并通过 `/usr/lib/tmpfiles.d/rex.conf` 创建其主目录。
 
 升级会保留对账户文件和 PAM 策略所做的修改。详见[保留自定义修改](upgrading.md#保留自定义修改)。
+
+### 签名密钥
+
+`rex` 软件包还会依赖一个保存 Rex 软件源公钥的软件包，以便通过常规升级下发新密钥，完成标准的密钥轮换：
+
+| 包管理器 | 密钥软件包 | 密钥保存位置 |
+| --- | --- | --- |
+| apt | `rex-archive-keyring` | `/usr/share/keyrings/rex-archive-keyring.gpg` |
+| pacman | `rex-keyring` | pacman 的密钥环 |
+| apk | `rex-keys` | `/etc/apk/keys` |
+
+dnf 和 zypper 没有密钥软件包。软件源配置文件的 `gpgkey` 行指定了 `https://pkgs.superlogical.com/rex/keys/rex.asc`，它们会在首次需要新密钥时从该地址下载。
+
+在 Debian 和 Ubuntu 上，旧版安装会保留 `/etc/apt/keyrings/rex-archive-keyring.gpg`，作为指向打包密钥环的符号链接。
 
 ### SSH 回退配置
 

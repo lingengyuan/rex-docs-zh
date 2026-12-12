@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：5cb76a93bce7（抓取于 2026-12-11）
+> 原文版本：2e7f398cb823（抓取于 2026-12-12）
 
 # CLI 命令
 
@@ -266,6 +266,31 @@ rex kill build logs
 用于打开它们的应用按以下顺序选择：`--client` 或 `REX_CLIENT` 指定的客户端、拥有 `rex open` 所在块的客户端、拥有默认窗口焦点块的客户端，或唯一连接到服务端的应用。若同时连接了多个应用且上述条件均无法确定，请使用 `--client` 指定一个。传入 `-v` 可查看最终使用了哪个应用及其原因。
 
 除非已经设置了 BROWSER，否则 Rex 终端会为其启动的程序将 BROWSER 设为 rex-open。若要让终端保持 BROWSER 原样，请在服务端环境中设置 `REX_BROWSER=off`。
+
+### `rex app [FOLDER]`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+在本机上打开 Rex 应用。
+
+如果存在图形界面的 Rex 客户端，则打开它。
+
+此命令会打开本机上已安装的图形界面 Rex 客户端（如果存在）。应用启动后命令即刻退出，不会等待应用退出或完成启动。
+
+如果指定了 FOLDER，客户端会在该文件夹中打开新标签页。如果客户端已在运行，该标签页会在运行中的客户端里打开。
+
+此命令始终作用于本地机器。在远程服务端的终端中运行时，它作用于该服务端所在的机器，而非你当前可能正在操作的那台电脑。
+
+`rex app` 按以下顺序打开它找到的第一个客户端：
+
+  1. `REX_APP` 中的路径（如果存在）。所有官方 Rex 客户端都会设置此环境变量，以便该客户端内的终端作用于同一个客户端。自定义客户端也可以使用此环境变量。
+  2. 已安装的 Rex 应用，因平台而异：
+
+     在 macOS 上，它是与此 `rex` 打包在一起的 Rex 应用。如果 Rex 是独立安装的，则会向 macOS 查询具有 Rex Bundle ID 的应用，并优先选择“应用程序”文件夹中的副本。
+
+     在 Windows 上，`rex app` 会依次在为你安装 Rex for Windows 的文件夹、为所有用户安装的文件夹、`%LOCALAPPDATA%\Superlogical\Rex` 以及最后在 `PATH` 中查找 `rexapp.exe`。
+
+传入 `-v` 可查看使用了哪个应用及其原因。
 
 ### `rex cp [-r] SOURCE... DEST`
 

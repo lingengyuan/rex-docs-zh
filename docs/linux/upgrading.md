@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/upgrading
-> 原文版本：5c29378e2fab（抓取于 2026-12-11）
+> 原文版本：c7a63a31eba5（抓取于 2026-12-12）
 
 # 升级
 
@@ -81,6 +81,8 @@ rex server status
 
 在 Alpine 上，`VERSION` 为完整版本号，例如 `0.1.0-r0`。`apk info -e -v rex` 可显示已安装的版本。
 
+在 FreeBSD 上，用于签署 Rex 软件源的密钥包含在 `rex` 软件包中，因此 `pkg lock rex` 也会锁定这些密钥。如果 Rex 在锁定期间更换了密钥，pkg 将不再信任该软件源，详见[签名密钥](#签名密钥)。
+
 ## 保留自定义修改
 
 升级会保留你对以下内容的修改：
@@ -103,6 +105,26 @@ rex server status
 | pkg | `.sample` | 仅限账户文件。pkg 每次升级都会更新 sample 文件。 |
 
 对比这两个文件并将需要的修改合并过来即可。在 dnf 和 zypper 上，SSH 回退配置 `/etc/ssh/ssh_config.d/50-rex.conf` 是个例外：升级会直接替换它并将你的原配置另存为 `.rpmsave`。
+
+## 签名密钥
+
+Rex 软件包会随附用于签署 Rex 软件源的公钥，以便常规软件包更新接收新密钥。这让 Superlogical 能够在正式使用新密钥签署发布版本之前提前下发公钥，从而以最小的中断完成标准密钥轮换。
+
+**如果不定期升级 Rex，可能会错过新的签名密钥。** 一旦发生这种情况，你的包管理器将不再信任我们的软件源：apt 会报 `NO_PUBKEY`，pacman 会提示密钥未知，apk 会报 `UNTRUSTED signature`，pkg 会报 `No trusted public keys found`。要解决此问题，请携带初次安装时相同的 `--channel` 参数再次运行安装脚本。脚本会保存当前密钥，然后升级 Rex。
+
+在 RHEL 及其衍生版本以及 openSUSE 上，无人值守的自动更新无法自动接受新密钥。`dnf-automatic` 会因 `GPG check FAILED` 而失败，`zypper -n` 会拒绝该软件源。请导入密钥以解决此问题：
+
+```sh
+sudo rpm --import https://pkgs.superlogical.com/rex/keys/rex.asc
+```
+
+在 Fedora 上，Rex 切换密钥后的首次 dnf 命令会失败一次并提示 `Public key import failed`，再次运行即可。在 Fedora 上 `dnf automatic` 会静默跳过 Rex 软件源而不报错，导致 Rex 停止升级，且 `rpm --import` 对此无效。请改为运行两次以下命令：
+
+```sh
+sudo dnf upgrade -y --refresh
+```
+
+每次运行安装脚本时请重新下载，不要保留本地副本。
 
 ## 客户端与服务端版本兼容
 
@@ -158,6 +180,10 @@ sudo rm /usr/local/bin/rex
 
 卸载软件包会保留 `/var/lib/rex` 与 `rex` 账户，因此再次安装软件包时能够直接继承共享服务端的数据。在 FreeBSD 上，会保留 `/var/db/rex` 以及你在 `/etc/rc.conf` 中的配置。
 
+如果密钥软件包（`rex-archive-keyring`、`rex-keyring` 或 `rex-keys`）是由安装脚本安装的，卸载 `rex` 会将其保留，以便你的包管理器仍能校验 Rex 软件源。如果它仅作为 `rex` 的依赖被安装，那么 `apk del rex` 会一并将其移除，之后的 `apt autoremove` 也会将其清理。若要保留它，请在卸载 `rex` 前运行 `sudo apt-mark manual rex-archive-keyring` 或 `apk add rex-keys`。
+
+在 FreeBSD 上，密钥直接包含在 `rex` 软件包中，因此卸载它会停用 Rex 软件源（将 `/usr/local/etc/pkg/repos/rex.conf` 中的 `enabled` 设为 `no`）。再次运行安装脚本即可重新启用。
+
 安装脚本与其他安装标签页中的命令配置的是同一个软件源，因此你可以在它们之间相互切换。在 Alpine 上，脚本将软件源写入 `/etc/apk/repositories.d/rex.list`，而 **Alpine** 标签页将其添加至 `/etc/apk/repositories`。请仅保留其中一份配置。
 
 ## NixOS 系统
@@ -186,11 +212,10 @@ service rex-login-server restart
 
 升级会保留你对账户文件的修改，但会替换 `/usr/local/etc/pam.d` 中的 PAM 策略。若要修改策略，请编辑在 `/etc/pam.d` 中的副本，如[登录服务端](login-server.md#freebsd)所述。
 
-pkg 无法通过 `pkg install` 直接执行降级，因此请先删除较新版本。删除操作会停止这两个服务，从而终止共享服务端上的所有会话：
+pkg 无法通过普通的 `pkg install` 降级，请使用 `-f` 强制执行：
 
 ```sh
-pkg delete rex
-pkg install -r rex rex
+pkg install -f -r rex rex
 ```
 
 软件源中同一时间只保留一个版本的 Rex，即该通道上的最新版本。较旧的软件包仍留在通道目录中，因此若要回退到旧版本，请将其 URL 传给 `pkg add`，然后[锁定版本](#锁定版本)：
@@ -202,6 +227,8 @@ pkg lock rex
 ```
 
 `VERSION` 为完整版本号，例如 `1.0.0`。在 ARM64 上请将 `amd64` 替换为 `aarch64`。`pkg info rex` 可显示已安装的版本。
+
+删除 `rex` 会停用 Rex 软件源。当你准备好再次升级时，请先运行 `pkg unlock rex`，再运行安装脚本以重新启用软件源。
 
 ## Windows
 

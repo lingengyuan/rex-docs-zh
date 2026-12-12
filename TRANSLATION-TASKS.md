@@ -41,10 +41,10 @@
 
 ## References（9）
 
-- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `5cb76a93bce7`
-- [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `35c85c10203c`
+- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `2e7f398cb823`
+- [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `ceaa1d047bdf`
 - [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `d7c4c4fc176a`
-- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `6682c61437d8`
+- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `cec51b1177f9`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`
 - [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `355ef4755a04`
 - [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `114436414dbc`
@@ -53,13 +53,13 @@
 
 ## Server（10）
 
-- [x] `linux/installation` — [原文](https://www.superlogical.com/rex/docs/linux/installation) — 版本 `9e6edd6ccfa0`
+- [x] `linux/installation` — [原文](https://www.superlogical.com/rex/docs/linux/installation) — 版本 `57e8a326a3b1`
 - [x] `linux/server-modes` — [原文](https://www.superlogical.com/rex/docs/linux/server-modes) — 版本 `6347050ac0f5`
 - [x] `linux/shared-server` — [原文](https://www.superlogical.com/rex/docs/linux/shared-server) — 版本 `b8c64c903f70`
 - [x] `linux/login-server` — [原文](https://www.superlogical.com/rex/docs/linux/login-server) — 版本 `c9c745b0fc3e`
 - [x] `linux/remote-access` — [原文](https://www.superlogical.com/rex/docs/linux/remote-access) — 版本 `b9ee38948ef8`
-- [x] `linux/upgrading` — [原文](https://www.superlogical.com/rex/docs/linux/upgrading) — 版本 `5c29378e2fab`
-- [x] `freebsd/installation` — [原文](https://www.superlogical.com/rex/docs/freebsd/installation) — 版本 `283ca2fca487`
+- [x] `linux/upgrading` — [原文](https://www.superlogical.com/rex/docs/linux/upgrading) — 版本 `c7a63a31eba5`
+- [x] `freebsd/installation` — [原文](https://www.superlogical.com/rex/docs/freebsd/installation) — 版本 `50c5e84f6b27`
 - [x] `windows/installation` — [原文](https://www.superlogical.com/rex/docs/windows/installation) — 版本 `d8ddbca6aab1`
 - [x] `windows/running` — [原文](https://www.superlogical.com/rex/docs/windows/running) — 版本 `ba764eaca503`
 - [x] `server/device-policy` — [原文](https://www.superlogical.com/rex/docs/server/device-policy) — 版本 `e7b7190b3733`
@@ -67,7 +67,7 @@
 ## Security（3）
 
 - [x] `security/adopt-rex-at-work` — [原文](https://www.superlogical.com/rex/docs/security/adopt-rex-at-work) — 版本 `60dbdff76935`
-- [x] `security/post-quantum` — [原文](https://www.superlogical.com/rex/docs/security/post-quantum) — 版本 `6eabe4ac3431`
+- [x] `security/post-quantum` — [原文](https://www.superlogical.com/rex/docs/security/post-quantum) — 版本 `30933eebb820`
 - [x] `security/privacy` — [原文](https://www.superlogical.com/rex/docs/security/privacy) — 版本 `c349424da958`
 
 ## Beta（1）
