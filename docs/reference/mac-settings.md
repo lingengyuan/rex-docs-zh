@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：cec51b1177f9（抓取于 2026-12-12）
+> 原文版本：ce7cea024bbe（抓取于 2026-12-13）
 
 # Mac 设置
 
@@ -418,13 +418,14 @@
 | <span id="setting-selection-selection-background" data-entry="Selection background"></span>Selection background（选区背景色） | 选择选中文本背后的填充颜色。<span hidden>In Settings &gt; Terminal &gt; Selection.</span> <span hidden>background, highlight color, colour, fill</span> |
 | <span id="setting-selection-rounded-corners" data-entry="Rounded corners"></span>Rounded corners（圆角） | 为终端文本选区应用圆角效果。<span hidden>In Settings &gt; Terminal &gt; Selection.</span> <span hidden>radius, rounding, square</span> |
 
-### 链接（Links）
-选择启动其他应用的终端链接在打开前是否需要确认。位于“设置”>“终端”>“Links”。 <span hidden>hyperlink, url, osc 8, command click, cmd click, open link, security, safety, custom scheme, url scheme</span>
+### 权限（Permissions）
+控制终端程序是否可以读取剪贴板或在其他应用中打开链接。位于“设置”>“终端”>“Permissions”。 <span hidden>privacy, links, clipboard, hyperlink, url, osc 8, command click, cmd click, open link, security, safety, custom scheme, url scheme</span>
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-links-links-that-open-apps" data-entry="Links that open apps"></span>Links that open apps（打开应用的链接） | 打开如 `ssh://` 等会启动其他应用的链接时：打开前询问、始终打开或从不打开。<span hidden>In Settings &gt; Terminal &gt; Links.</span> <span hidden>ask first, ask before opening, always open, never open, confirm, confirmation, prompt, allow, block, vscode, ssh, custom scheme, launch app, open app</span> |
-| <span id="setting-links-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） | 当通过“始终打开”添加条目后，检查并移除你此前选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Links.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
+| <span id="setting-permissions-clipboard-read-access" data-entry="Clipboard read access"></span>Clipboard read access（剪贴板读取权限） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择是否允许焦点窗格中的程序读取剪贴板文本。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>OSC 52, osc52, paste, Neovim, nvim, remote, permission, ask, allow, deny</span> |
+| <span id="setting-permissions-links-that-open-apps" data-entry="Links that open apps"></span>Links that open apps（打开应用的链接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 打开如 `ssh://` 等会启动其他应用的链接时：打开前询问、始终打开或从不打开。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>ask, ask first, ask before opening, always open, never open, confirm, confirmation, prompt, allow, block, vscode, ssh, custom scheme, launch app, open app</span> |
+| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 当通过“始终打开”添加条目后，检查并移除你此前选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
 
 ### 集成路径浏览器（Integrated Path Browser）
 选择“插入路径”在光标处输入路径时列出的内容。从“版式”下的“高级字体设置”打开。位于“设置”>“终端”>“Integrated Path Browser”。 <span hidden>insert path, path browser, file picker, path picker, paths, files, folders, autocomplete, completion</span>

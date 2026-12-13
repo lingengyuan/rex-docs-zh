@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：2e7f398cb823（抓取于 2026-12-12）
+> 原文版本：9f56d5269418（抓取于 2026-12-13）
 
 # CLI 命令
 
@@ -1223,8 +1223,6 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | `--tailscale-allow-tailnet-members` | 允许 ACL 许可的任何 tailnet 成员访问 Rex。 |
 | `--exit-empty` | 当无剩余会话或控制连接时停止。 |
 | `--websocket-origin-pattern PATTERN` | 允许来自跨域 PATTERN 的浏览器 WebSocket 连接（可重复指定）。 |
-| `--block-dir DIR` | 在 DIR 中发现可执行块插件（可重复指定）。 |
-| `--block-plugin-reload` | 在源码更改后重新加载块插件。 |
 | `--state-dir DIR` | 在 DIR 目录下存储持久化服务端状态。 |
 | `--restore` | 恢复保存的会话（false 则不恢复且不保存任何内容）。默认为 `true`。 |
 | `--no-fs` | 不启用 fs 块，使客户端无法通过 `rex cp` 与本机互相复制文件。 |
@@ -1260,8 +1258,6 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | `--tailnet-allow-identified` | 允许通过宿主机的 tailscaled 识别的所有调用者访问（默认：节点所有者）。 |
 | `--tailscaled-socket PATH` | 使用位于 PATH 的 tailscaled LocalAPI 套接字（默认：平台套接字）。 |
 | `--websocket-origin-pattern PATTERN` | 允许来自跨域 PATTERN 的浏览器 WebSocket 连接（可重复指定）。 |
-| `--block-dir DIR` | 在 DIR 中发现可执行块插件（可重复指定）。 |
-| `--block-plugin-reload` | 在源码更改后重新加载块插件。 |
 | `--state-dir DIR` | 在 DIR 目录下存储持久化服务端状态。 |
 | `--restore` | 恢复保存的会话（false 则不恢复且不保存任何内容）。默认为 `true`。 |
 | `--no-fs` | 不启用 fs 块，使客户端无法通过 `rex cp` 与本机互相复制文件。 |
