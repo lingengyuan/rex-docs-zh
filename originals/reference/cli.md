@@ -1221,8 +1221,6 @@ If nothing reads the server's output any more, for example because tee exited wh
 | `--tailscale-allow-tailnet-members` | Allow any tailnet member permitted by ACLs to reach Rex. |
 | `--exit-empty` | Stop when no sessions or control connections remain. |
 | `--websocket-origin-pattern PATTERN` | Allow browser WebSockets from cross-origin PATTERN (repeatable). |
-| `--block-dir DIR` | Discover executable block plugins in DIR (repeatable). |
-| `--block-plugin-reload` | Reload block plugins after source changes. |
 | `--state-dir DIR` | Store persistent server state below DIR. |
 | `--restore` | Restore the saved sessions (false starts without them and saves nothing). Defaults to `true`. |
 | `--no-fs` | Leave out the fs block, so that clients cannot copy files to or from this machine with `rex cp`. |
@@ -1258,8 +1256,6 @@ The log size limit applies only to the file created for a detached server. Rex c
 | `--tailnet-allow-identified` | Admit every identified caller through the host's tailscaled (default: node owner). |
 | `--tailscaled-socket PATH` | Use the tailscaled LocalAPI socket at PATH (default: platform socket). |
 | `--websocket-origin-pattern PATTERN` | Allow browser WebSockets from cross-origin PATTERN (repeatable). |
-| `--block-dir DIR` | Discover executable block plugins in DIR (repeatable). |
-| `--block-plugin-reload` | Reload block plugins after source changes. |
 | `--state-dir DIR` | Store persistent server state below DIR. |
 | `--restore` | Restore the saved sessions (false starts without them and saves nothing). Defaults to `true`. |
 | `--config PATH` | Read the config file at PATH (default: REX_CONFIG, else rex/init.lua in the config directory). |
