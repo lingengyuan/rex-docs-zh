@@ -85,6 +85,14 @@ Check serving progress, copy the address, or pair another device. In Settings > 
 | --- | --- |
 | <span id="setting-pair-from-another-device-remote-address" data-entry="Remote Address"></span>Remote Address | Check serving progress and certificate readiness, retry, copy the address, or pair a device using its QR code. <span hidden>In Settings &gt; Server &gt; Pair from Another Device.</span> <span hidden>copy remote address, tailscale connection progress, https, dns, hostname, endpoint, copy, qr, scan, pair, device, iphone, ipad, certificate, waiting for certificate, tls, ssl, secure, starting, stopping, connection progress, retry, connected, disconnected, approval, error, dns recovery, set up tailscale, sign in, no address</span> |
 
+### Paired Devices
+
+See the devices paired with this Mac. In Settings > Server > Paired Devices. <span hidden>pairing, paired, devices, unpair, access</span>
+
+| Setting | Description |
+| --- | --- |
+| <span id="setting-paired-devices-paired-devices" data-entry="Paired Devices"></span>Paired Devices <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | See which paired devices are in use. <span hidden>In Settings &gt; Server &gt; Paired Devices.</span> <span hidden>paired device, remove device, unpair, revoke, pair without tailscale, pairing code</span> |
+
 ### Server Version
 
 See the server's version and whether it works with this app, and install another. In Settings > Server > Server Version. <span hidden>version, release, what's new, download</span>
@@ -530,7 +538,7 @@ Reveal settings for development and debugging. In Settings > Developer. <span hi
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-developer-developer-mode" data-entry="Developer Mode"></span>Developer Mode | Show experiment, local API, and web-client origin settings. <span hidden>In Settings &gt; Developer.</span> <span hidden>enable, advanced, development, debugging</span> |
+| <span id="setting-developer-developer-mode" data-entry="Developer Mode"></span>Developer Mode | Show experiment, typing sound, local API, and web-client origin settings. <span hidden>In Settings &gt; Developer.</span> <span hidden>enable, advanced, development, debugging</span> |
 
 ### Experimental Features
 
@@ -542,6 +550,17 @@ Try features that aren't finished when Developer Mode is enabled. In Settings > 
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher | Open one list of every session, block, and reporting process from Go to Anything. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
 | <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance | Customize window transparency, blur, and inactive appearance. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
 | <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale | Reach your saved tailnet hosts through this server, without the Tailscale app. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
+| <span id="setting-experimental-features-rex-microphone" data-entry="Rex Microphone"></span>Rex Microphone <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | Use your phone or other Rex devices as this Mac's microphone and speaker. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>microphone, mic, speaker, phone, voice, dictation, audio, driver, experiment</span> |
+| <span id="setting-experimental-features-use-superlogical-networking" data-entry="Use Superlogical Networking"></span>Use Superlogical Networking <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | Use Superlogical’s experimental tailcat network instead of Tailscale. <span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>superlogical networking, networking, tailcat, relay, experiment</span> |
+
+### Sounds
+
+Play a sound for each key pressed, and choose how it sounds, when Developer Mode is enabled. In Settings > Developer > Sounds. <span hidden>sound, sounds, audio, typing, keyboard</span>
+
+| Setting | Description |
+| --- | --- |
+| <span id="setting-sounds-play-typing-sounds" data-entry="Play typing sounds"></span>Play typing sounds <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | Play a sound for each key pressed, in every window. <span hidden>In Settings &gt; Developer &gt; Sounds. Needs Developer Mode.</span> <span hidden>typing sounds, key sounds, keyboard sounds, click, clack, keystroke, play, mute typing</span> |
+| <span id="setting-sounds-typing-sound" data-entry="Typing sound"></span>Typing sound <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](https://www.superlogical.com/rex/docs/reference/mac-settings.md#setting-app-version-update-channel)</span></span> | How each key sounds when typing sounds are on. Soft is a quiet tap. The others sound like mechanical keyboard switches. <span hidden>In Settings &gt; Developer &gt; Sounds. Needs Developer Mode.</span> <span hidden>play, keyboard, mechanical, switch, click, clack, thock, typing, cherry, cherry mx, gateron, topre, holy panda, buckling spring, alps, box navy, cream, alpaca, oreo, type joy, tealios</span> |
 
 ### Local API
 

@@ -763,9 +763,33 @@ Close windows.
 
 Manage blocks.
 
-### `rex block new FLAVOR`
+### `rex block new [flags] FLAVOR [OPTIONS]`
 
-Create a block.
+Create a block of FLAVOR.
+
+FLAVOR is a full flavor name from `rex block types`, such as com.superlogical.terminal.shell. OPTIONS are the settings that the flavor takes, as a JSON object. Pass the object directly, use @path to read it from a file, or use - to read it from stdin. When OPTIONS is omitted, the creator uses its defaults. `rex block types` `--json` shows the options each flavor accepts.
+
+By default, Rex splits the focused block and places the new block on its right. Use `-b` BLOCK to select another anchor or `--split` to choose another direction. Use `--focus=false` to preserve the current focus. Rex prints the new block's ID, or the server's full reply with `--json`.
+
+For a terminal, use `rex split` instead. It starts the shell in your current directory and takes the terminal's own flags, such as `--cwd` and `--env`. `rex block` new sends only the OPTIONS you give so it is more advanced.
+
+| Flag | Description |
+| --- | --- |
+| `--split DIRECTION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Place the new block in DIRECTION relative to the anchor (right, left, above, or below). Defaults to `right`. |
+| `--ratio PCT` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Give the new block PCT percent of the split. Defaults to `50`. |
+| `-b, --block BLOCK` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use BLOCK as the split anchor (defaults to focused). |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
+| `-w, --window WINDOW` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use window WINDOW. |
+| `--label TEXT` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set the new block label to TEXT. |
+| `--focus` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Focus the new block. Defaults to `true`. |
+| `--json` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Output the creation result as JSON. |
+
+```sh
+rex block new com.example.notes.page
+rex block new com.example.notes.page '{"file":"todo.md"}'
+rex block new --split=below --ratio 30 com.example.notes.page @notes.json
+rex block new -b editor --split=left --label notes com.example.notes.page
+```
 
 ### `rex block ls`
 
@@ -1476,13 +1500,15 @@ Load the config file and report what it found. Without PATH, the account's own i
 
 The report covers:
 
-  - where the file is, and whether it exists   - how many keys it binds and unbinds   - how many modes it uses and actions it defines   - the settings in force, and where each came from   - the Program Resume trust rules in force   - the errors and warnings from loading it
+  - where the file is, and whether it exists   - how many keys it binds and unbinds   - how many modes it uses and actions it defines   - the settings in force, and where each came from   - the Program Resume trust rules in force   - the block plugins it declares   - the errors and warnings from loading it
 
 This command only loads the file. It cannot find some mistakes, such as binding an action that neither this file nor the client has, or unbinding a key that nothing was bound to. Those depend on which client is asking, and "rex keymap" reports them.
 
 The file is loaded by this rex binary, so it is checked against the functions and fields this version of Rex knows. A server running a different version may read it differently. "rex keymap" asks the running server instead.
 
 A trust rule names a command that Rex may start again by itself after a restart. Each rule shows its command, the directories it is limited to if it has any, how many flags of the original command it keeps and drops, and whether it resumes a program that sends no report. When the file changed part of a rule, the line that changed it is shown next to that part. Rules that are not in force are listed last, each with the line that left it out.
+
+Each block plugin shows its name, its program, whether it is disabled, and the line that declares it. Its arguments, environment, and settings are left out, because they may hold secrets. This command starts no plugin. An entry with a mistake is left out with a warning, and a server keeps that plugin as it was.
 
 The exit status is 1 if the report includes an error.
 
@@ -1496,7 +1522,7 @@ Make the server read the config file again and tell every client connected to it
 
 The output includes a generation, which counts the times this server has read the file, including reads that failed. A client compares it with the last one it saw to tell whether its keymap is out of date.
 
-If a read fails, the server keeps the keys from the last one that worked. This command reports only problems in the file itself. To find problems that depend on a client's own bindings, use "rex keymap".
+If a read fails, the server keeps the keys from the last one that worked. The server also starts, restarts, or stops the block plugins the file declares with rex.plugin, in the background, and its log says what changed. A plugin whose entry has a mistake keeps running as it was. This command reports only problems in the file itself. To find problems that depend on a client's own bindings, use "rex keymap".
 
 Run this on the server's own machine. It uses the server's local socket, and a remote caller is refused.
 
