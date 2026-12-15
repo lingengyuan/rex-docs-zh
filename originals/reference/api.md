@@ -96,6 +96,10 @@ To create a block, pass a flavor's `flavor` to `session.new_block` or in the `bl
 
 A method's `actions` are things a person can do with a block, such as choosing an item in Rex.app's command palette or pressing a key. Performing one calls the method with the action's `args`, which are fixed values, not a schema like the `args` that `client.keymap` lists for an action.
 
+A creator that a block plugin offers names it in `plugin`. While the plugin is down, the creator stays listed with an `availability` that says why, such as `plugin_crashed`, and creating a block from it fails with `block_unavailable`. A creator built into Rex has neither.
+
+The list can change while the server runs. Every connected client then receives a `block_creators_changed` event with the new `generation`. Call this method again when that number is higher than the one you have, and after every reconnect.
+
 ## client
 
 ### `client.action`
@@ -417,6 +421,7 @@ Get a one-time ticket for opening a data connection to a block. A data connectio
 | `block_id` | Yes | The block that provides the data. |
 | `data_ref_id` | Yes | Which of the block's data sources to open, such as terminal. |
 | `subprotocol` |  | The subprotocol the data connection will use, such as rex.data.terminal.v1. If set, the ticket works only on a connection that uses it. |
+| `channel_nonce` |  | The channel nonce the data connection will have, as a decimal number from 1 to 18446744073709551615. Leave it out and the server picks one. A server that passes the stream on to a client of its own sends that client's nonce. |
 
 The connection must be attached to `session_id` with `session.attach` or `session.bootstrap`. `session.attach_all` isn't enough. If the connection isn't attached, the call fails with `conflict`.
 
@@ -679,6 +684,28 @@ If the server can't read or save its list of paired devices, the call fails with
 If `device_id` is missing or isn't a device ID, the call fails with `bad_request`.
 
 If the server can't pair devices, the call fails with `not_supported`.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
+### `server.plugin_restart`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Restart one of the server's block plugins.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `name` | Yes | The plugin's name, as server.status lists it in plugins. |
+
+`name` is the plugin's name, as `server.status` lists it in `plugins`.
+
+The call returns once the restart has begun. The plugin's blocks are saved first, stay in their panes during the restart, and come back when the plugin is running again. Every client receives `plugins_changed` as the plugin's state changes.
+
+It works in any state. A plugin that crashed, gave up, or exited starts at once with its crash count cleared. If a new version of its program is waiting, the new version starts.
+
+Only a caller on the server's machine can call it. Other callers get status 403.
+
+Errors: `plugin_not_found` if no plugin has the name, `plugin_disabled` if the configuration file disables it, and `plugins_not_running` while the server is starting or stopping.
 
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
 
@@ -1329,6 +1356,7 @@ Create a block without placing it in a window. Place it later with session.move_
 | `flavor` | Yes | The flavor of block to create, such as com.superlogical.terminal.shell. block_creator.list lists them. |
 | `options` |  | Settings for the block's creator, in the shape of the flavor's options_schema from block_creator.list. |
 | `label` |  | The block's label, up to 128 characters. Defaults to the flavor's short name, such as shell. |
+| `host` |  | The host to run the block on, as the ID of a record from hosts.list, such as host:&lt;uuid&gt;. Leave it out to run the block on this server. The block appears in this session, and the host's server runs it. |
 | `idempotency_key` |  | A key of up to 128 bytes, chosen by the caller, that makes the call safe to retry. A call that repeats the key of an earlier successful call to the same method by the same principal, a short time later, creates nothing and returns the earlier response. |
 
 The server passes `options` to the flavor's creator unchanged.

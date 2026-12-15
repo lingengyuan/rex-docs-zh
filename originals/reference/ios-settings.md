@@ -114,6 +114,8 @@ Developer · Enable access to advanced settings. In Settings > Developer Mode. <
 | Setting | Description |
 | --- | --- |
 | <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics | With Developer Mode on, float the network path and host connections over the screen, and log what the built-in Tailscale does. <span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay, tailscale log, sign in failed</span> |
+| <span id="setting-developer-mode-microphone" data-entry="Microphone"></span>Microphone | Microphone and Speaker · Automatically use the phone as the host's microphone when a program requests it. <span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>microphone, mic, voice, dictation, claude, push to talk, audio, automatic</span> |
+| <span id="setting-developer-mode-speaker" data-entry="Speaker"></span>Speaker | Microphone and Speaker · Enable for voice programs that also have output. <span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>speaker, sound, audio, playback, voice, output, `rex speaker`</span> |
 
 ## About
 
