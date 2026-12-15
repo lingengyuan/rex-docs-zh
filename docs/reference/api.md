@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：ceaa1d047bdf（抓取于 2026-12-12）
+> 原文版本：7056ac981484（抓取于 2026-12-15）
 
 # 服务端 API
 
@@ -93,6 +93,10 @@
 `api.methods` 列出了该创建者的每个块所提供的方法。可使用 `<creator>.<method>`（如 `com.superlogical.terminal.title`）进行调用，在 `session_id`、`block_id` 及 `args` 下传入参数。
 
 方法的 `actions` 指用户可以对块执行的操作，例如在 Rex.app 的命令面板中选择条目或按下快捷键。执行操作会使用该操作的 `args` 调用方法，这些参数是固定值，而非类似 `client.keymap` 为操作所列出 `args` 那样的模式定义。
+
+由块插件提供的创建者会在 `plugin` 中指明插件。插件停止运行期间，该创建者仍会出现在列表中，并通过 `availability` 说明原因（如 `plugin_crashed`）；从它创建块会失败并返回 `block_unavailable`。Rex 内置的创建者没有这两个字段。
+
+服务端运行期间，该列表可能发生变化。届时每个已连接的客户端都会收到带有新 `generation` 的 `block_creators_changed` 事件。当该数值高于你持有的值时，以及每次重新连接后，请再次调用此方法。
 
 
 ## `client`
@@ -417,6 +421,7 @@
 | `block_id` | 是 | 提供数据源的块。 |
 | `data_ref_id` | 是 | 要打开该块的哪个数据源，例如 terminal。 |
 | `subprotocol` |  | 数据连接将使用的子协议，例如 rex.data.terminal.v1。若设置此项，凭证仅在使用该子协议的连接上生效。 |
+| `channel_nonce` |  | 数据连接将使用的通道 nonce，为 1 到 18446744073709551615 之间的十进制数。省略此项则由服务端选择。若服务端将流转交给自己的客户端，则会发送该客户端的 nonce。 |
 
 连接必须已通过 `session.attach` 或 `session.bootstrap` 附加到 `session_id`。仅通过 `session.attach_all` 附加是不够的。若连接未附加，调用失败并返回 `conflict`。
 
@@ -679,6 +684,28 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 若缺少 `device_id` 或其不是设备 ID，调用失败并返回 `bad_request`。
 
 若服务端无法配对设备，调用失败并返回 `not_supported`。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
+### `server.plugin_restart`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+重启服务端的某个块插件。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `name` | 是 | 插件名称，即 server.status 在 plugins 中列出的名称。 |
+
+`name` 是插件名称，即 `server.status` 在 `plugins` 中列出的名称。
+
+重启开始后调用即返回。该插件的块会先保存下来，重启期间留在各自的窗格中，并在插件恢复运行后重新出现。插件状态变化时，每个客户端都会收到 `plugins_changed` 事件。
+
+该调用在任何状态下都可使用。崩溃、放弃运行或已退出的插件会立即启动，且崩溃计数清零。若其程序有新版本在等待，则启动新版本。
+
+只有服务端所在机器上的调用方可以调用此方法。其他调用方会收到状态码 403。
+
+错误码：没有该名称的插件时返回 `plugin_not_found`；配置文件禁用了该插件时返回 `plugin_disabled`；服务端正在启动或停止期间返回 `plugins_not_running`。
 
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 
@@ -1331,6 +1358,7 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 | `flavor` | 是 | 要创建的块特点类型，如 com.superlogical.terminal.shell。block_creator.list 列出了这些类型。 |
 | `options` |  | 该块创建者的配置，格式符合 block_creator.list 中该特点类型的 options_schema。 |
 | `label` |  | 块的标签，最多 128 字符。默认为特点类型的简短名称，如 shell。 |
+| `host` |  | 运行该块的主机，取值为 hosts.list 中记录的 ID，如 host:&lt;uuid&gt;。省略此项则在当前服务端上运行该块。该块会出现在此会话中，但由该主机上的服务端运行。 |
 | `idempotency_key` |  | 由调用方选择、最长 128 字节的幂等键，用于使调用可安全重试。若同一主体在较短时间内对同一方法重复使用之前已成功调用的幂等键，服务端不会重复创建任何内容，而是直接返回此前的响应。 |
 
 服务端将 `options` 原样传递给特点类型的创建者。

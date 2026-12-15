@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-settings
-> 原文版本：355ef4755a04（抓取于 2026-12-10）
+> 原文版本：ce26d5e9baa3（抓取于 2026-12-15）
 
 # iOS 设置
 
@@ -112,6 +112,8 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-developer-mode-network-diagnostics" data-entry="Network Diagnostics"></span>Network Diagnostics（网络诊断） | 在开启“开发者模式”时，在屏幕上悬浮显示网络路径与主机连接状态，并记录内置 Tailscale 的行为。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>debug, network, path, wi-fi, cellular, reconnect, overlay, tailscale log, sign in failed</span> |
+| <span id="setting-developer-mode-microphone" data-entry="Microphone"></span>Microphone（麦克风） | 麦克风与扬声器 · 当程序请求时，自动将手机用作主机的麦克风。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>microphone, mic, voice, dictation, claude, push to talk, audio, automatic</span> |
+| <span id="setting-developer-mode-speaker" data-entry="Speaker"></span>Speaker（扬声器） | 麦克风与扬声器 · 为同时有音频输出的语音程序启用。<span hidden>In Settings &gt; Developer Mode. Needs Developer Mode.</span> <span hidden>speaker, sound, audio, playback, voice, output, `rex speaker`</span> |
 
 ## 关于
 

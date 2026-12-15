@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：ce7cea024bbe（抓取于 2026-12-13）
+> 原文版本：c08cc29ba54b（抓取于 2026-12-15）
 
 # Mac 设置
 
@@ -75,6 +75,14 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-pair-from-another-device-remote-address" data-entry="Remote Address"></span>Remote Address（远程地址） | 查看服务进度与证书就绪状态，重试连接、复制地址，或使用其二维码配对设备。<span hidden>In Settings &gt; Server &gt; Pair from Another Device.</span> <span hidden>copy remote address, tailscale connection progress, https, dns, hostname, endpoint, copy, qr, scan, pair, device, iphone, ipad, certificate, waiting for certificate, tls, ssl, secure, starting, stopping, connection progress, retry, connected, disconnected, approval, error, dns recovery, set up tailscale, sign in, no address</span> |
+
+### 已配对设备（Paired Devices）
+
+查看已与此 Mac 配对的设备。位于“设置”>“服务端”>“Paired Devices”。 <span hidden>pairing, paired, devices, unpair, access</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-paired-devices-paired-devices" data-entry="Paired Devices"></span>Paired Devices（已配对设备） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 查看哪些已配对的设备正在使用中。<span hidden>In Settings &gt; Server &gt; Paired Devices.</span> <span hidden>paired device, remove device, unpair, revoke, pair without tailscale, pairing code</span> |
 
 ### 服务端版本（Server Version）
 查看服务端版本、其是否与当前应用兼容，以及安装其他版本。位于“设置”>“服务端”>“Server Version”。 <span hidden>version, release, what's new, download</span>
@@ -242,7 +250,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-keyboard-and-trackpad-vim-motions-in-list-search-fields" data-entry="Vim motions in list search fields"></span>Vim motions in list search fields（列表搜索框中的 Vim 移动） | ⌃J 与 ⌃K 可在命令面板和选择器中移动高亮项。关闭时，⌃K 会删除至行尾。<span hidden>In Settings &gt; Interface &gt; Keyboard and Trackpad.</span> <span hidden>vim, vim motions, control j, control k, ctrl-j, ctrl-k, ctrl+j, ctrl+k, ⌃j, ⌃k, kill line, delete to end of line, emacs, list navigation, move highlight, command palette, session picker, activity popup, font picker, search field</span> |
-| <span id="setting-keyboard-and-trackpad-use-trackpad-gestures" data-entry="Use trackpad gestures"></span>Use trackpad gestures（使用触控板手势） | 在窗格上双指张开可放大/最大化，捏合可复原；轻扫可显示或隐藏边栏。<span hidden>In Settings &gt; Interface &gt; Keyboard and Trackpad.</span> <span hidden>use gestures, pinch, pinch to zoom, pinch zoom, magnify, magnification, spread, pinch zoom pane, unzoom, trackpad zoom, trackpad pinch, two finger pinch, swipe, sidebar swipe, disable gestures, turn off gestures, no gestures, trackpad gestures</span> |
+| <span id="setting-keyboard-and-trackpad-use-trackpad-gestures" data-entry="Use trackpad gestures"></span>Use trackpad gestures（使用触控板手势） | 在窗格上双指张开可放大窗格，捏合可恢复；轻扫可显示或隐藏边栏。<span hidden>In Settings &gt; Interface &gt; Keyboard and Trackpad.</span> <span hidden>use gestures, pinch, pinch to zoom, pinch zoom, magnify, magnification, spread, pinch zoom pane, unzoom, trackpad zoom, trackpad pinch, two finger pinch, swipe, sidebar swipe, disable gestures, turn off gestures, no gestures, trackpad gestures</span> |
 
 ### 动画（Animation）
 选择窗格移动、打开和关闭的方式。位于“设置”>“界面”>“Animation”。 <span hidden>motion, animations, transitions, movement</span>
@@ -368,7 +376,7 @@
 | <span id="setting-colors-use-display-p3-color-space" data-entry="Use Display P3 color space"></span>Use Display P3 color space（使用 Display P3 色彩空间） | 将主题与程序颜色解析为 Display P3 色彩空间，类似于 Ghostty 的 window-colorspace。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>p3, display p3, wide gamut, wide colour, color space, colour space, colorspace, window-colorspace, ghostty, srgb, saturated, vivid, on, off</span> |
 | <span id="setting-colors-improve-text-contrast" data-entry="Improve text contrast"></span>Improve text contrast（提升文本对比度） | 调整低对比度文本与其背景的对比度；在使用主题调色板时生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>minimum contrast, automatic, legibility, accessibility, unreadable, faint, pale, yellow, ansi, truecolor, theme, on, off</span> |
 | <span id="setting-colors-force-theme-palette-for-text" data-entry="Force theme palette for text"></span>Force theme palette for text（对文本强制使用主题调色板） | 将 RGB 与扩展文本颜色映射到最接近的主题颜色，随后修正对比度。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>force theme colors, force theme colours, remap, match colors, palette, ansi, rgb, truecolor, 256 colors, extended colors, replace, consistent, on, off</span> |
-| <span id="setting-colors-bold-text-uses-bright-colors" data-entry="Bold text uses bright colors"></span>Bold text uses bright colors（粗体文本使用亮色） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 始终使用主题的亮色 ANSI 颜色绘制粗体文本，或仅对浅色/深色主题生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>use bright colors for bold text, bold, bright, bold is bright, bold-is-bright, bold color, bold color, bold colour, bright colors, bright colours, ansi, emphasis, highlight, ghostty, iterm, light, dark, light themes, dark themes, appearance, always, off</span> |
+| <span id="setting-colors-bold-text-uses-bright-colors" data-entry="Bold text uses bright colors"></span>Bold text uses bright colors（粗体文本使用亮色） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 始终使用主题的亮色 ANSI 颜色绘制粗体文本，或仅对浅色/深色主题生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>use bright colors for bold text, bold, bright, bold is bright, bold-is-bright, bold-color, bold color, bold colour, bright colors, bright colours, ansi, emphasis, highlight, ghostty, iterm, light, dark, light themes, dark themes, appearance, always, off</span> |
 
 ### 光标（Cursor）
 预览并调整终端光标形状、闪烁、粗细、移动和着色器效果。位于“设置”>“终端”>“Cursor”。 <span hidden>caret, insertion, indicator, cursor preview</span>
@@ -428,7 +436,7 @@
 | <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 当通过“始终打开”添加条目后，检查并移除你此前选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
 
 ### 集成路径浏览器（Integrated Path Browser）
-选择“插入路径”在光标处输入路径时列出的内容。从“版式”下的“高级字体设置”打开。位于“设置”>“终端”>“Integrated Path Browser”。 <span hidden>insert path, path browser, file picker, path picker, paths, files, folders, autocomplete, completion</span>
+选择“插入路径”在光标处输入路径时列出的内容。位于“设置”>“终端”>“Integrated Path Browser”。 <span hidden>insert path, path browser, file picker, path picker, paths, files, folders, autocomplete, completion</span>
 
 | 设置项 | 说明 |
 | --- | --- |
@@ -488,7 +496,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-developer-developer-mode" data-entry="Developer Mode"></span>Developer Mode（开发者模式） | 显示实验性功能、本地 API 与 Web 客户端源设置。<span hidden>In Settings &gt; Developer.</span> <span hidden>enable, advanced, development, debugging</span> |
+| <span id="setting-developer-developer-mode" data-entry="Developer Mode"></span>Developer Mode（开发者模式） | 显示实验性功能、打字音效、本地 API 与 Web 客户端源设置。<span hidden>In Settings &gt; Developer.</span> <span hidden>enable, advanced, development, debugging</span> |
 
 ### 实验性功能（Experimental Features）
 在启用“开发者模式”时体验未正式发布的特性。位于“设置”>“开发者”>“Experimental Features”。 <span hidden>experiment, beta, unfinished, labs</span>
@@ -499,6 +507,17 @@
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher（新版快速切换器） | 在“前往任意位置”中打开一个汇总所有会话、块和报告中进程的统一列表。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
 | <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance（高级外观） | 自定义窗口透明度、模糊和非活动外观。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
 | <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale（通过此服务端的 Tailscale 连接） | 无需 Tailscale 应用，即可通过此服务端访问你已保存的 tailnet 主机。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
+| <span id="setting-experimental-features-rex-microphone" data-entry="Rex Microphone"></span>Rex Microphone（Rex 麦克风） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 将你的手机或其他 Rex 设备用作此 Mac 的麦克风和扬声器。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>microphone, mic, speaker, phone, voice, dictation, audio, driver, experiment</span> |
+| <span id="setting-experimental-features-use-superlogical-networking" data-entry="Use Superlogical Networking"></span>Use Superlogical Networking（使用 Superlogical 网络） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 使用 Superlogical 的实验性 tailcat 网络代替 Tailscale。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>superlogical networking, networking, tailcat, relay, experiment</span> |
+
+### 音效（Sounds）
+
+在启用“开发者模式”时，为每次按键播放音效，并选择音效的听感。位于“设置”>“开发者”>“Sounds”。 <span hidden>sound, sounds, audio, typing, keyboard</span>
+
+| 设置项 | 说明 |
+| --- | --- |
+| <span id="setting-sounds-play-typing-sounds" data-entry="Play typing sounds"></span>Play typing sounds（播放打字音效） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 在每个窗口中为每次按键播放音效。<span hidden>In Settings &gt; Developer &gt; Sounds. Needs Developer Mode.</span> <span hidden>typing sounds, key sounds, keyboard sounds, click, clack, keystroke, play, mute typing</span> |
+| <span id="setting-sounds-typing-sound" data-entry="Typing sound"></span>Typing sound（打字音效） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 开启打字音效时每个按键的声音。Soft 是一种轻敲声，其他选项听起来像机械键盘轴体。<span hidden>In Settings &gt; Developer &gt; Sounds. Needs Developer Mode.</span> <span hidden>play, keyboard, mechanical, switch, click, clack, thock, typing, cherry, cherry mx, gateron, topre, holy panda, buckling spring, alps, box navy, cream, alpaca, oreo, type joy, tealios</span> |
 
 ### 本地 API（Local API）
 在启用“开发者模式”时检查本地服务端的 API 端点。位于“设置”>“开发者”>“Local API”。 <span hidden>local server, control api, development, connection</span>

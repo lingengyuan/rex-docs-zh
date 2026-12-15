@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：9f56d5269418（抓取于 2026-12-13）
+> 原文版本：749f9b058622（抓取于 2026-12-15）
 
 # CLI 命令
 
@@ -764,9 +764,33 @@ rex window move -s work build --to ops --before deploy --focus
 
 管理块。
 
-### `rex block new FLAVOR`
+### `rex block new [flags] FLAVOR [OPTIONS]`
 
-创建一个块。
+创建 FLAVOR 类型的块。
+
+FLAVOR 是 `rex block types` 列出的完整类型名，例如 com.superlogical.terminal.shell。OPTIONS 是该类型接受的设置，为一个 JSON 对象。可以直接传入该对象，使用 @path 从文件读取，或使用 - 从标准输入读取。省略 OPTIONS 时，创建者使用其默认设置。`rex block types` 加 `--json` 会显示每种类型接受的选项。
+
+默认情况下，Rex 会拆分获得焦点的块并将新块置于其右侧。使用 `-b` BLOCK 选择其他锚点，或使用 `--split` 选择其他方向。使用 `--focus=false` 保持当前焦点不变。Rex 会打印新块的 ID；指定 `--json` 时打印服务端的完整回复。
+
+创建终端时，请改用 `rex split`。它会在当前目录中启动 Shell，并接受终端自身的标志，例如 `--cwd` 和 `--env`。`rex block` new 仅发送你提供的 OPTIONS，因此属于更高级的用法。
+
+| 选项 | 说明 |
+| --- | --- |
+| `--split DIRECTION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将新块置于锚点相对的 DIRECTION 方向（right、left、above 或 below）。默认为 `right`。 |
+| `--ratio PCT` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 为新块分配拆分区域的 PCT 百分比。默认为 `50`。 |
+| `-b, --block BLOCK` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
+| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
+| `-w, --window WINDOW` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用窗口 WINDOW。 |
+| `--label TEXT` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将新块的标签设置为 TEXT。 |
+| `--focus` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 聚焦新块。默认为 `true`。 |
+| `--json` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将创建结果以 JSON 格式输出。 |
+
+```sh
+rex block new com.example.notes.page
+rex block new com.example.notes.page '{"file":"todo.md"}'
+rex block new --split=below --ratio 30 com.example.notes.page @notes.json
+rex block new -b editor --split=left --label notes com.example.notes.page
+```
 
 ### `rex block ls`
 
@@ -1485,6 +1509,7 @@ Rex 为每个账户读取一个配置文件 init.lua。它通过 rex.bind 绑定
   - 使用了多少模式、定义了多少操作
   - 当前生效的设置及其各自来源
   - 当前生效的程序恢复（Program Resume）信任规则
+  - 声明的块插件
   - 加载文件时的错误和警告
 
 此命令仅执行加载操作。它无法发现某些错误，例如绑定了一个此文件和客户端均未提供的操作，或解除绑定了一个原本未绑定的按键。这些取决于发出请求的客户端，“rex keymap” 会报告它们。
@@ -1492,6 +1517,8 @@ Rex 为每个账户读取一个配置文件 init.lua。它通过 rex.bind 绑定
 该文件由当前 rex 二进制文件加载，因此会根据此版本 Rex 所知的函数和字段进行检查。运行不同版本的服务端可能会有不同的解析结果。“rex keymap” 则直接向正在运行的服务端发起查询。
 
 信任规则用于指定 Rex 在重启后可以自行重新启动的命令。每条规则会显示其命令、受限的目录（如有）、保留和丢弃的原命令标志数量，以及是否恢复未发送上报的程序。当配置文件修改了规则的某一部分时，该部分旁会显示修改它的行号。未生效的规则列在最后，每条均附带将其排除的行号。
+
+每个块插件会显示其名称、程序、是否已禁用，以及声明它的行号。其参数、环境和设置不会显示，因为它们可能包含机密信息。此命令不启动任何插件。有错误的条目会被省略并给出警告，服务端会保持该插件原状。
 
 如果报告中包含错误，退出状态码为 1。
 
@@ -1505,7 +1532,7 @@ Rex 为每个账户读取一个配置文件 init.lua。它通过 rex.bind 绑定
 
 输出中包含 generation（代数），它记录此服务端读取该文件的次数，包括读取失败的情况。客户端将其与自己上次看到的值进行比较，以判断其快捷键映射是否已过期。
 
-读取失败时，服务端保留上一次成功读取的按键配置。此命令仅报告文件自身的问题。对于需要结合客户端自身绑定才能发现的问题，请使用 “rex keymap”。
+读取失败时，服务端保留上一次成功读取的按键配置。服务端还会在后台启动、重启或停止配置文件通过 rex.plugin 声明的块插件，并在日志中说明变更。条目有错误的插件会保持原样继续运行。此命令仅报告文件自身的问题。对于需要结合客户端自身绑定才能发现的问题，请使用 “rex keymap”。
 
 请在服务端所在的本机上运行此命令。它使用服务端的本地套接字，远程调用者会被拒绝。
 
