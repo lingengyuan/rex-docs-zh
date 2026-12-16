@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：c08cc29ba54b（抓取于 2026-12-15）
+> 原文版本：cdf1ef3e2825（抓取于 2026-12-16）
 
 # Mac 设置
 
@@ -82,7 +82,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-paired-devices-paired-devices" data-entry="Paired Devices"></span>Paired Devices（已配对设备） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 查看哪些已配对的设备正在使用中。<span hidden>In Settings &gt; Server &gt; Paired Devices.</span> <span hidden>paired device, remove device, unpair, revoke, pair without tailscale, pairing code</span> |
+| <span id="setting-paired-devices-paired-devices" data-entry="Paired Devices"></span>Paired Devices（已配对设备） | 查看哪些已配对的设备正在使用中。<span hidden>In Settings &gt; Server &gt; Paired Devices.</span> <span hidden>paired device, remove device, unpair, revoke, pair without tailscale, pairing code</span> |
 
 ### 服务端版本（Server Version）
 查看服务端版本、其是否与当前应用兼容，以及安装其他版本。位于“设置”>“服务端”>“Server Version”。 <span hidden>version, release, what's new, download</span>
@@ -376,7 +376,7 @@
 | <span id="setting-colors-use-display-p3-color-space" data-entry="Use Display P3 color space"></span>Use Display P3 color space（使用 Display P3 色彩空间） | 将主题与程序颜色解析为 Display P3 色彩空间，类似于 Ghostty 的 window-colorspace。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>p3, display p3, wide gamut, wide colour, color space, colour space, colorspace, window-colorspace, ghostty, srgb, saturated, vivid, on, off</span> |
 | <span id="setting-colors-improve-text-contrast" data-entry="Improve text contrast"></span>Improve text contrast（提升文本对比度） | 调整低对比度文本与其背景的对比度；在使用主题调色板时生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>minimum contrast, automatic, legibility, accessibility, unreadable, faint, pale, yellow, ansi, truecolor, theme, on, off</span> |
 | <span id="setting-colors-force-theme-palette-for-text" data-entry="Force theme palette for text"></span>Force theme palette for text（对文本强制使用主题调色板） | 将 RGB 与扩展文本颜色映射到最接近的主题颜色，随后修正对比度。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>force theme colors, force theme colours, remap, match colors, palette, ansi, rgb, truecolor, 256 colors, extended colors, replace, consistent, on, off</span> |
-| <span id="setting-colors-bold-text-uses-bright-colors" data-entry="Bold text uses bright colors"></span>Bold text uses bright colors（粗体文本使用亮色） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 始终使用主题的亮色 ANSI 颜色绘制粗体文本，或仅对浅色/深色主题生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>use bright colors for bold text, bold, bright, bold is bright, bold-is-bright, bold-color, bold color, bold colour, bright colors, bright colours, ansi, emphasis, highlight, ghostty, iterm, light, dark, light themes, dark themes, appearance, always, off</span> |
+| <span id="setting-colors-bold-text-uses-bright-colors" data-entry="Bold text uses bright colors"></span>Bold text uses bright colors（粗体文本使用亮色） | 始终使用主题的亮色 ANSI 颜色绘制粗体文本，或仅对浅色/深色主题生效。<span hidden>In Settings &gt; Terminal &gt; Colors.</span> <span hidden>use bright colors for bold text, bold, bright, bold is bright, bold-is-bright, bold-color, bold color, bold colour, bright colors, bright colours, ansi, emphasis, highlight, ghostty, iterm, light, dark, light themes, dark themes, appearance, always, off</span> |
 
 ### 光标（Cursor）
 预览并调整终端光标形状、闪烁、粗细、移动和着色器效果。位于“设置”>“终端”>“Cursor”。 <span hidden>caret, insertion, indicator, cursor preview</span>
@@ -386,12 +386,12 @@
 | <span id="setting-cursor-blink-speed" data-entry="Blink speed"></span>Blink speed（闪烁速度） | 选择关闭、较慢、正常、较快或自定以编辑闪烁间隔。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>flashing, steady, slow, fast, normal, off, custom</span> |
 | <span id="setting-cursor-blink-interval" data-entry="Blink interval"></span>Blink interval（闪烁间隔） | 当闪烁速度设为自定时，以毫秒为单位设置光标闪烁的时间间隔。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>speed, duration, frequency, ms, custom</span> |
 | <span id="setting-cursor-cursor-style" data-entry="Cursor style"></span>Cursor style（光标样式） | 选择方块（Block）、竖线（Bar）或下划线（Underline）光标。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>shape, beam, caret, block, bar, underline</span> |
-| <span id="setting-cursor-adjust-thickness" data-entry="Adjust thickness"></span>Adjust thickness（调整粗细） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 设置光标的线条粗细，范围从 0.5 到 3 像素：即 Bar 和 Underline 的宽度，以及 Block 的边框。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor thickness, width, weight, stroke, thick, thin, bold, pixels, px, slider, adjust-cursor-thickness, outline, border, hollow, inactive, unfocused</span> |
-| <span id="setting-cursor-rounded-corners" data-entry="Rounded corners"></span>Rounded corners（圆角） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 将光标的边角圆滑处理，类似 macOS 文本光标。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>round, rounded cursor, corner radius, capsule, pill, soft, insertion point, square</span> |
-| <span id="setting-cursor-smooth-movement" data-entry="Smooth movement"></span>Smooth movement（平滑移动） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 让光标在单元格之间平滑滑动，而不是直接跳转。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>animate, animation, glide, slide, smooth caret, motion, ease, cursor movement, jump</span> |
+| <span id="setting-cursor-adjust-thickness" data-entry="Adjust thickness"></span>Adjust thickness（调整粗细） | 设置光标的线条粗细，范围从 0.5 到 3 像素：即 Bar 和 Underline 的宽度，以及 Block 的边框。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor thickness, width, weight, stroke, thick, thin, bold, pixels, px, slider, adjust-cursor-thickness, outline, border, hollow, inactive, unfocused</span> |
+| <span id="setting-cursor-rounded-corners" data-entry="Rounded corners"></span>Rounded corners（圆角） | 将光标的边角圆滑处理，类似 macOS 文本光标。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>round, rounded cursor, corner radius, capsule, pill, soft, insertion point, square</span> |
+| <span id="setting-cursor-smooth-movement" data-entry="Smooth movement"></span>Smooth movement（平滑移动） | 让光标在单元格之间平滑滑动，而不是直接跳转。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>animate, animation, glide, slide, smooth caret, motion, ease, cursor movement, jump</span> |
 | <span id="setting-cursor-force-style" data-entry="Force style"></span>Force style（强制光标样式） | 忽略程序更改光标形状的请求。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>override, application, ignore, shape</span> |
 | <span id="setting-cursor-cursor-shaders" data-entry="Cursor shaders"></span>Cursor shaders（光标着色器） | 在 Cursor shader 菜单中选择着色器以开启光标着色器，或选择 Off 以关闭。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor trail, cursor effect, cursor animation, smear, glow, ghostty shader, custom-shader, shadertoy, on, off</span> |
-| <span id="setting-cursor-cursor-shader" data-entry="Cursor shader"></span>Cursor shader（光标着色器） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择在终端光标后方绘制的拖尾效果（如 Warp、Comet 或 Blaze），或选择 Off。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>shader, trail style, effect, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, off, none</span> |
+| <span id="setting-cursor-cursor-shader" data-entry="Cursor shader"></span>Cursor shader（光标着色器） | 选择在终端光标后方绘制的拖尾效果（如 Warp、Comet 或 Blaze），或选择 Off。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>shader, trail style, effect, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, off, none</span> |
 
 ### 键盘（Keyboard）
 显示按键序列提示，并选择修饰键在终端输入中的行为。位于“设置”>“终端”>“Keyboard”。 <span hidden>input, keys, shortcuts, modifier</span>
@@ -431,9 +431,9 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-permissions-clipboard-read-access" data-entry="Clipboard read access"></span>Clipboard read access（剪贴板读取权限） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择是否允许焦点窗格中的程序读取剪贴板文本。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>OSC 52, osc52, paste, Neovim, nvim, remote, permission, ask, allow, deny</span> |
-| <span id="setting-permissions-links-that-open-apps" data-entry="Links that open apps"></span>Links that open apps（打开应用的链接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 打开如 `ssh://` 等会启动其他应用的链接时：打开前询问、始终打开或从不打开。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>ask, ask first, ask before opening, always open, never open, confirm, confirmation, prompt, allow, block, vscode, ssh, custom scheme, launch app, open app</span> |
-| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 当通过“始终打开”添加条目后，检查并移除你此前选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
+| <span id="setting-permissions-clipboard-read-access" data-entry="Clipboard read access"></span>Clipboard read access（剪贴板读取权限） | 选择是否允许焦点窗格中的程序读取剪贴板文本。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>OSC 52, osc52, paste, Neovim, nvim, remote, permission, ask, allow, deny</span> |
+| <span id="setting-permissions-links-that-open-apps" data-entry="Links that open apps"></span>Links that open apps（打开应用的链接） | 打开如 `ssh://` 等会启动其他应用的链接时：打开前询问、始终打开或从不打开。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>ask, ask first, ask before opening, always open, never open, confirm, confirmation, prompt, allow, block, vscode, ssh, custom scheme, launch app, open app</span> |
+| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） | 当通过“始终打开”添加条目后，检查并移除你此前选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
 
 ### 集成路径浏览器（Integrated Path Browser）
 选择“插入路径”在光标处输入路径时列出的内容。位于“设置”>“终端”>“Integrated Path Browser”。 <span hidden>insert path, path browser, file picker, path picker, paths, files, folders, autocomplete, completion</span>
@@ -455,7 +455,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-new-sessions-default-folder" data-entry="Default folder"></span>Default folder（默认文件夹） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 选择新会话启动时所在的文件夹。<span hidden>In Settings &gt; Terminal &gt; New Sessions.</span> <span hidden>path, directory, folder, default folder, default directory, projects, git, code, home, tilde, choose directory, working directory, cwd</span> |
+| <span id="setting-new-sessions-default-folder" data-entry="Default folder"></span>Default folder（默认文件夹） | 选择新会话启动时所在的文件夹。<span hidden>In Settings &gt; Terminal &gt; New Sessions.</span> <span hidden>path, directory, folder, default folder, default directory, projects, git, code, home, tilde, choose directory, working directory, cwd</span> |
 
 ### Shell 设置（Shell）
 选择打开新的本地终端时运行的命令。位于“设置”>“终端”>“Shell”。 <span hidden>startup, session, command line, login</span>
@@ -496,7 +496,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-developer-developer-mode" data-entry="Developer Mode"></span>Developer Mode（开发者模式） | 显示实验性功能、打字音效、本地 API 与 Web 客户端源设置。<span hidden>In Settings &gt; Developer.</span> <span hidden>enable, advanced, development, debugging</span> |
+| <span id="setting-developer-developer-mode" data-entry="Developer Mode"></span>Developer Mode（开发者模式） | 显示实验性功能、本地 API 与 Web 客户端源设置。<span hidden>In Settings &gt; Developer.</span> <span hidden>enable, advanced, development, debugging</span> |
 
 ### 实验性功能（Experimental Features）
 在启用“开发者模式”时体验未正式发布的特性。位于“设置”>“开发者”>“Experimental Features”。 <span hidden>experiment, beta, unfinished, labs</span>
@@ -507,17 +507,8 @@
 | <span id="setting-experimental-features-new-quick-switcher" data-entry="New quick switcher"></span>New quick switcher（新版快速切换器） | 在“前往任意位置”中打开一个汇总所有会话、块和报告中进程的统一列表。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>go to anything, go to session, view activity, switcher, command palette, cmd p, jump, navigate, panes, blocks, sessions, experiment</span> |
 | <span id="setting-experimental-features-advanced-appearance" data-entry="Advanced appearance"></span>Advanced appearance（高级外观） | 自定义窗口透明度、模糊和非活动外观。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>advanced appearance, advanced customization, window transparency, background blur, inactive appearance, experiment</span> |
 | <span id="setting-experimental-features-connect-through-this-server-s-tailscale" data-entry="Connect through this server’s Tailscale"></span>Connect through this server’s Tailscale（通过此服务端的 Tailscale 连接） | 无需 Tailscale 应用，即可通过此服务端访问你已保存的 tailnet 主机。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>tailscale, tailnet, outbound, connect out, remote host, magicdns, ts.net, experiment</span> |
-| <span id="setting-experimental-features-rex-microphone" data-entry="Rex Microphone"></span>Rex Microphone（Rex 麦克风） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 将你的手机或其他 Rex 设备用作此 Mac 的麦克风和扬声器。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>microphone, mic, speaker, phone, voice, dictation, audio, driver, experiment</span> |
-| <span id="setting-experimental-features-use-superlogical-networking" data-entry="Use Superlogical Networking"></span>Use Superlogical Networking（使用 Superlogical 网络） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 使用 Superlogical 的实验性 tailcat 网络代替 Tailscale。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>superlogical networking, networking, tailcat, relay, experiment</span> |
-
-### 音效（Sounds）
-
-在启用“开发者模式”时，为每次按键播放音效，并选择音效的听感。位于“设置”>“开发者”>“Sounds”。 <span hidden>sound, sounds, audio, typing, keyboard</span>
-
-| 设置项 | 说明 |
-| --- | --- |
-| <span id="setting-sounds-play-typing-sounds" data-entry="Play typing sounds"></span>Play typing sounds（播放打字音效） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 在每个窗口中为每次按键播放音效。<span hidden>In Settings &gt; Developer &gt; Sounds. Needs Developer Mode.</span> <span hidden>typing sounds, key sounds, keyboard sounds, click, clack, keystroke, play, mute typing</span> |
-| <span id="setting-sounds-typing-sound" data-entry="Typing sound"></span>Typing sound（打字音效） <span class="row-tags"><span class="api-tag channel">[Bleeding Edge](mac-settings.md#setting-app-version-update-channel)</span></span> | 开启打字音效时每个按键的声音。Soft 是一种轻敲声，其他选项听起来像机械键盘轴体。<span hidden>In Settings &gt; Developer &gt; Sounds. Needs Developer Mode.</span> <span hidden>play, keyboard, mechanical, switch, click, clack, thock, typing, cherry, cherry mx, gateron, topre, holy panda, buckling spring, alps, box navy, cream, alpaca, oreo, type joy, tealios</span> |
+| <span id="setting-experimental-features-rex-microphone" data-entry="Rex Microphone"></span>Rex Microphone（Rex 麦克风） | 将你的手机或其他 Rex 设备用作此 Mac 的麦克风和扬声器。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>microphone, mic, speaker, phone, voice, dictation, audio, driver, experiment</span> |
+| <span id="setting-experimental-features-use-superlogical-networking" data-entry="Use Superlogical Networking"></span>Use Superlogical Networking（使用 Superlogical 网络） | 使用 Superlogical 的实验性 tailcat 网络代替 Tailscale。<span hidden>In Settings &gt; Developer &gt; Experimental Features. Needs Developer Mode.</span> <span hidden>superlogical networking, networking, tailcat, relay, experiment</span> |
 
 ### 本地 API（Local API）
 在启用“开发者模式”时检查本地服务端的 API 端点。位于“设置”>“开发者”>“Local API”。 <span hidden>local server, control api, development, connection</span>

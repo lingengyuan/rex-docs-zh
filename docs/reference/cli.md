@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：749f9b058622（抓取于 2026-12-15）
+> 原文版本：35fda5cb7813（抓取于 2026-12-16）
 
 # CLI 命令
 
@@ -210,7 +210,7 @@ rex send-key --action release ctrl+[KeyQ]
 
 打印终端的屏幕内容和回滚缓冲区。
 
-打印终端块的屏幕内容和回滚缓冲区。
+打印任何带终端的块的屏幕内容和回滚缓冲区。
 
 当省略 `--block` 时，如果 REX_BLOCK 指定了一个活跃块，Rex 将使用该块；否则使用默认窗口中获得焦点的块。text 是默认格式。html 保留渲染样式。vt 保留终端控制序列。输出始终以换行符结尾。
 
@@ -891,7 +891,7 @@ rex send-key --action release ctrl+[KeyQ]
 
 打印终端的屏幕内容和回滚缓冲区。
 
-打印终端块的屏幕内容和回滚缓冲区。
+打印任何带终端的块的屏幕内容和回滚缓冲区。
 
 当省略 `--block` 时，如果 REX_BLOCK 指定了一个活跃块，Rex 将使用该块；否则使用默认窗口中获得焦点的块。text 是默认格式。html 保留渲染样式。vt 保留终端控制序列。输出始终以换行符结尾。
 
@@ -1899,7 +1899,7 @@ Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一�
 
 | 选项 | 说明 |
 | --- | --- |
-| `--agent AGENT` | 仅配置 AGENT，可选值为 claude、codex、opencode 或 pi（可重复指定）。 |
+| `--agent AGENT` | 仅配置 AGENT，可选值为 claude、codex、opencode、pi 或 agy（可重复指定）。 |
 | `--project` | 配置当前代码仓库而非你的账户。 |
 | `--dry-run` | 报告将要进行的更改而不进行任何更改。 |
 | `--force` | 替换非 Rex 安装的名为 rex 的 Skill。 |
@@ -1916,7 +1916,7 @@ Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一�
 
 | 选项 | 说明 |
 | --- | --- |
-| `--agent AGENT` | 仅处理 AGENT，可选值为 claude、codex、opencode 或 pi（可重复指定）。 |
+| `--agent AGENT` | 仅处理 AGENT，可选值为 claude、codex、opencode、pi 或 agy（可重复指定）。 |
 | `--project` | 从当前代码仓库中移除而非你的账户。 |
 | `--dry-run` | 报告将要进行的更改而不进行任何更改。 |
 | `--json` | 将结果以 JSON 格式打印。 |

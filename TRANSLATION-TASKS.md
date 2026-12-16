@@ -28,7 +28,7 @@
 ## Automate（6）
 
 - [x] `automate/cli` — [原文](https://www.superlogical.com/rex/docs/automate/cli) — 版本 `d8c8bfe9d855`
-- [x] `automate/agent-skill` — [原文](https://www.superlogical.com/rex/docs/automate/agent-skill) — 版本 `f6e761f139d5`
+- [x] `automate/agent-skill` — [原文](https://www.superlogical.com/rex/docs/automate/agent-skill) — 版本 `0920c0d416ef`
 - [x] `automate/lua-scripts` — [原文](https://www.superlogical.com/rex/docs/automate/lua-scripts) — 版本 `a175bfca0244`
 - [x] `automate/lua-events` — [原文](https://www.superlogical.com/rex/docs/automate/lua-events) — 版本 `c82771bcb4ee`
 - [x] `automate/shell-scripting` — [原文](https://www.superlogical.com/rex/docs/automate/shell-scripting) — 版本 `649b0f72fab6`
@@ -41,12 +41,12 @@
 
 ## References（9）
 
-- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `749f9b058622`
+- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `35fda5cb7813`
 - [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `7056ac981484`
-- [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `d7c4c4fc176a`
-- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `c08cc29ba54b`
+- [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `009a6e9e018d`
+- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `cdf1ef3e2825`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`
-- [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `ce26d5e9baa3`
+- [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `8feb904ad312`
 - [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `114436414dbc`
 - [x] `reference/events` — [原文](https://www.superlogical.com/rex/docs/reference/events) — 版本 `24a791de2393`
 - [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `c349424da958`

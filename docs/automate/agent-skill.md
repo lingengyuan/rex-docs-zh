@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/agent-skill
-> 原文版本：3f5d4a870dec（抓取于 2026-11-24）
+> 原文版本：0920c0d416ef（抓取于 2026-12-16）
 
 # 智能体
 
@@ -33,7 +33,7 @@ $ rex skill setup
 Claude Code
   skill  created      ~/.claude/skills/rex
 
-Codex, OpenCode, Pi
+Codex, OpenCode, Pi, Antigravity CLI
   skill  created      ~/.agents/skills/rex
 
 ...
@@ -45,6 +45,8 @@ Start a new agent session inside Rex to use it.
 
 - **Skill** 向智能体传授 `rex` 命令及适用场景。它直接从已安装的 `rex` 中读取指南，因此升级 Rex 会自动更新智能体掌握的知识，无需重新运行设置。
 - **钩子（Hook）** 在每次会话启动时告知智能体它正在 Rex 中运行，以及它所处的会话和终端，避免智能体花费额外时间和 Token 去探查。
+
+Antigravity CLI 的钩子不会指明终端，因为恢复对话时（可能在另一个窗格中）Antigravity CLI 不会重新运行该钩子。它会改为让智能体从 Shell 读取 `REX_BLOCK`。
 
 Rex 会将钩子添加到智能体的设置文件中，并保持该文件的其余部分不变。再次运行设置会将已是最新的项报告为 `unchanged`，并更新任何由旧版 Rex 安装的内容。
 
@@ -76,6 +78,7 @@ Rex 通过智能体的配置目录（例如 `~/.claude`）或其位于 `PATH` �
 | Codex | `codex` | `~/.agents/skills/rex` | `~/.codex/hooks.json` |
 | OpenCode | `opencode` | `~/.agents/skills/rex` | 不支持 |
 | Pi | `pi` | `~/.agents/skills/rex` | 不支持 |
+| Antigravity CLI | `agy` | `~/.agents/skills/rex` | `~/.gemini/config/hooks.json` |
 
 Rex 遵循用于重定向智能体目录的环境变量，例如 `CLAUDE_CONFIG_DIR` 和 `CODEX_HOME`。
 
@@ -134,4 +137,4 @@ Run "rex skill setup" to install or update the skill.
 | `unreadable` | 文件无法读取。 |
 | `unsupported` | 智能体不支持此项，例如不支持钩子的智能体中的钩子。 |
 
-如果智能体似乎不知道自己处于 Rex 中，请确认其会话是在运行 `rex skill setup` 之后启动的，因为钩子仅在会话启动时执行。在 Codex 中，确认钩子已通过 `/hooks` 批准。在 Claude Code 中，确认已信任该目录。
+如果智能体似乎不知道自己处于 Rex 中，请确认其会话是在运行 `rex skill setup` 之后启动的，因为钩子仅在会话启动时执行。在 Codex 中，确认钩子已通过 `/hooks` 批准。在 Claude Code 中，确认已信任该目录。在 Antigravity CLI 中，确认 `hooks.json` 不含注释或尾随逗号。文件中有这些内容时，Antigravity CLI 会忽略文件中的所有钩子，而且在移除它们之前，`rex skill setup` 无法更新其中 Rex 的钩子。
