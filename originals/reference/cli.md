@@ -212,7 +212,7 @@ rex send-key --action release ctrl+[KeyQ]
 
 Print a terminal's screen and scrollback.
 
-Print the screen and scrollback of a terminal block.
+Print the screen and scrollback of any block that has a terminal.
 
 When `--block` is omitted, Rex uses REX_BLOCK if it names a live block. Otherwise, it uses the focused block of the default window. Text is the default format. HTML preserves rendered styling. VT preserves terminal control sequences. Output always ends with a newline.
 
@@ -890,7 +890,7 @@ rex send-key --action release ctrl+[KeyQ]
 
 Print a terminal's screen and scrollback.
 
-Print the screen and scrollback of a terminal block.
+Print the screen and scrollback of any block that has a terminal.
 
 When `--block` is omitted, Rex uses REX_BLOCK if it names a live block. Otherwise, it uses the focused block of the default window. Text is the default format. HTML preserves rendered styling. VT preserves terminal control sequences. Output always ends with a newline.
 
@@ -1881,7 +1881,7 @@ If a skill named rex is already installed and Rex did not install it, it is left
 
 | Flag | Description |
 | --- | --- |
-| `--agent AGENT` | Use only AGENT, which is claude, codex, opencode or pi (repeatable). |
+| `--agent AGENT` | Use only AGENT, which is claude, codex, opencode, pi or agy (repeatable). |
 | `--project` | Set up the current repository instead of your account. |
 | `--dry-run` | Report what would change without changing anything. |
 | `--force` | Replace a skill named rex that Rex did not install. |
@@ -1898,7 +1898,7 @@ Only files and hooks that Rex installed are removed, including older copies of t
 
 | Flag | Description |
 | --- | --- |
-| `--agent AGENT` | Use only AGENT, which is claude, codex, opencode or pi (repeatable). |
+| `--agent AGENT` | Use only AGENT, which is claude, codex, opencode, pi or agy (repeatable). |
 | `--project` | Remove from the current repository instead of your account. |
 | `--dry-run` | Report what would change without changing anything. |
 | `--json` | Print the result as JSON. |
