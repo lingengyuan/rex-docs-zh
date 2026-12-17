@@ -87,7 +87,7 @@ Every key is at the top level of the object:
 | `version`             | Must be `1`. |
 | `managed_by`          | The name of your organization. Rex shows it in every refusal. |
 | `allow_remote_access` | `false` turns off Tailscale, plain TCP listeners and pairing, and any remote feature a later Rex adds. |
-| `allow_tailscale`     | `false` turns off [built-in Tailscale](https://www.superlogical.com/rex/docs/linux/remote-access.md#built-in-tailscale), and the `tailnet://` and `tailnet-serve://` listeners. |
+| `allow_tailscale`     | `false` turns off [built-in Tailscale](https://www.superlogical.com/rex/docs/linux/remote-access.md#built-in-tailscale), and the `tailnet://` and `tailnet-serve://` listeners. It doesn't stop [pairing](https://www.superlogical.com/rex/docs/security/privacy.md#pairing), even though pairing's relays are Tailscale's too. |
 | `allow_anonymous`     | `false` turns off every [plain TCP listener](https://www.superlogical.com/rex/docs/linux/remote-access.md#plain-http), and `--allow-anonymous` itself. |
 | `allow_pairing`       | `false` turns off pairing another device with Rex. |
 | `websocket_origins`   | The only origin patterns that a server may allow with `--websocket-origin-pattern`. An empty list allows none. |
