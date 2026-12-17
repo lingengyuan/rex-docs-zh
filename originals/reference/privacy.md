@@ -175,11 +175,23 @@ HOST then downloads Rex the same way the install script always does.
 
 ### Pairing
 
-Pairing lets a device reach a Rex server from any network, without a VPN
-or an open port. Both sides connect out to Rex's relays, which pass
-traffic between them, and the two switch to a direct connection when the
-network allows. Pairing doesn't use Tailscale's servers or a Tailscale
-account.
+Pairing is a system within Rex that allows a client or server to connect
+to another Rex server from any network, without a VPN, open port, or
+any account.
+
+Pairing is built on top of Tailscale's [Tailcat](https://tailscale.com/tailcat)
+system. This doesn't require any account signup. The system works by
+utilizing a global relay to establish an initial connection. If a direct
+connection after that is possible, the connection is moved to direct.
+
+Traffic between the two sides is encrypted end to end. The relay host can
+see each side's IP address and public key, and how much data they send in bytes,
+but not what they send.
+
+Superlogical currently has an agreement with Tailscale to utilize their
+global relay fleet. The relays are owned and managed by Tailscale, but
+pairing doesn't require or use a Tailscale account, doesn't join any tailnet,
+and Tailscale can't read any of the traffic passing through.
 
 A server starts pairing only when its owner asks to pair a device. While
 a pairing link is open or any device is paired, the server:
@@ -195,10 +207,6 @@ a pairing link is open or any device is paired, the server:
 A device that pairs with a server, or connects to a paired server, does
 the same from its side, through its own Rex server. With no device paired
 and no pairing link open, the server makes none of these connections.
-
-Traffic between the two sides is encrypted end to end. The relays see each
-side's IP address and public key, and how much they send, but not what
-they send.
 
 ### Built-in Tailscale
 
@@ -261,8 +269,13 @@ Each entry's `host` is a relay, on TCP 443 and UDP 3478 unless the entry
 gives a `port` or a `stun_port`. The list can move a relay to another host
 without a new release of Rex, so check it when you update your rules.
 
-For Tailscale and Apple, use their own lists, linked in the table. They
-change them without telling us.
+The relays in the list are Tailscale's, such as `derp1f.tailscale.com`.
+Tailscale renames and replaces them without notice, so allow
+`*.tailscale.com` on TCP 443 and UDP 3478 instead of each name. A network
+that blocks `tailscale.com` blocks pairing.
+
+For built-in Tailscale and Apple, use their own lists, linked in the table.
+They change them without telling us.
 
 ### Device Policy
 
@@ -271,8 +284,8 @@ server on a machine, including the one in Rex for Mac or Rex for Windows:
 
 | Policy key | Stops |
 | ---------- | ----- |
-| `allow_tailscale: false` | Tailscale's servers, Let's Encrypt, and the router, for built-in Tailscale |
-| `allow_pairing: false` | `relays.superlogical.com`, the relay hosts, the other paired device, and the router, for the server's pairing |
+| `allow_tailscale: false` | Tailscale's servers, Let's Encrypt, and the router, for built-in Tailscale. Not pairing, though its relays are Tailscale's too |
+| `allow_pairing: false` | `relays.superlogical.com`, the relays in its list, the other paired device, and the router, for the server's pairing |
 | `allow_remote_access: false` | All of the above |
 
 A running server stops these within about a minute of the policy turning

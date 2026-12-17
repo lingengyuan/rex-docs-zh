@@ -17,8 +17,11 @@ Create a session with one window that holds one terminal, and print the session'
 
 The terminal runs your shell, or COMMAND if one is given after --. COMMAND runs through your login shell's environment but not its interactive configuration. Use `--interactive` to read that configuration too, `--shell` to pick another shell, or `--shell=none` to start COMMAND directly.
 
+With `--host`, the terminal runs on another of the server's hosts. The session and its window are still the server's. HOST is a label from the server's own host list, or a host's full ID. If the server has no such host, the error lists the ones it has. This differs from `--server`, which creates the session on another server.
+
 | Flag | Description |
 | --- | --- |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -31,6 +34,7 @@ The terminal runs your shell, or COMMAND if one is given after --. COMMAND runs 
 rex new
 rex new work
 rex new build --cwd ~/src/app -- make
+rex new render --host studio
 ```
 
 ### `rex ls`
@@ -53,6 +57,8 @@ A COMMAND runs through your login shell's environment but not its interactive co
 
 By default, Rex places the block in a new window. Use `--split` to place it beside an existing block. Use `--focus=false` to preserve the active window. With `--wait`, Rex writes the creation result, then waits and returns the terminal child's exit status, even when it matches one Rex uses for its own errors, such as 2 for a bad command line. A bad command line stops Rex before it writes the creation result.
 
+With `--host`, the block runs on another of the server's hosts and still appears here, in this session. HOST is a label from the server's own host list, or a host's full ID. If the server has no such host, the error lists the ones it has. Without `--host`, the block runs on the server itself. This differs from `--server`, which connects to another server and uses a session there.
+
 | Flag | Description |
 | --- | --- |
 | `--split DIRECTION` | Place the new block in DIRECTION relative to the anchor (right, left, above, or below). |
@@ -60,6 +66,7 @@ By default, Rex places the block in a new window. Use `--split` to place it besi
 | `-b, --block BLOCK` | Use BLOCK as the split anchor (defaults to focused). |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -76,6 +83,7 @@ rex run --wait -- go test ./...
 rex run --split=below --ratio 30 -- tail -f app.log
 rex run -b editor --split=left -- lazygit
 rex run -s build -- make
+rex run --host studio --wait -- make test
 rex run --interactive -- opencode
 rex run --shell=none -- /opt/tool/bin/x
 ```
@@ -90,6 +98,8 @@ A COMMAND runs through your login shell's environment but not its interactive co
 
 By default, Rex splits the focused block and places the new block on its right. Use `-b` BLOCK to select another anchor or `--split` to choose another direction. Use `--focus=false` to preserve the current focus. With `--wait`, Rex writes the creation result, then waits and returns the terminal child's exit status, even when it matches one Rex uses for its own errors, such as 2 for a bad command line. A bad command line stops Rex before it writes the creation result. Use rex run to place the block in a new window.
 
+With `--host`, the block runs on another of the server's hosts and still appears here, in this session. HOST is a label from the server's own host list, or a host's full ID. If the server has no such host, the error lists the ones it has. Without `--host`, the block runs on the server itself. This differs from `--server`, which connects to another server and uses a session there.
+
 | Flag | Description |
 | --- | --- |
 | `--split DIRECTION` | Place the new block in DIRECTION relative to the anchor (right, left, above, or below). Defaults to `right`. |
@@ -97,6 +107,7 @@ By default, Rex splits the focused block and places the new block on its right. 
 | `-b, --block BLOCK` | Use BLOCK as the split anchor (defaults to focused). |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -112,6 +123,7 @@ rex split
 rex split --split=below
 rex split -b editor --split=left -- lazygit
 rex split --wait -- make
+rex split --host studio
 rex split -- htop
 ```
 
@@ -567,8 +579,11 @@ Create a session with one window that holds one terminal, and print the session'
 
 The terminal runs your shell, or COMMAND if one is given after --. COMMAND runs through your login shell's environment but not its interactive configuration. Use `--interactive` to read that configuration too, `--shell` to pick another shell, or `--shell=none` to start COMMAND directly.
 
+With `--host`, the terminal runs on another of the server's hosts. The session and its window are still the server's. HOST is a label from the server's own host list, or a host's full ID. If the server has no such host, the error lists the ones it has. This differs from `--server`, which creates the session on another server.
+
 | Flag | Description |
 | --- | --- |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -581,6 +596,7 @@ The terminal runs your shell, or COMMAND if one is given after --. COMMAND runs 
 rex new
 rex new work
 rex new build --cwd ~/src/app -- make
+rex new render --host studio
 ```
 
 ### `rex session ls`
@@ -657,9 +673,12 @@ Manage windows.
 
 Create a window in the selected session. The new window becomes active by default. Use `--focus=false` to keep the active window and focused block unchanged. If the session has no active window, the new window becomes active even with `--focus=false.`
 
+With `--host`, the window's terminal runs on another of the server's hosts. The window is still in the selected session. HOST is a label from the server's own host list, or a host's full ID. If the server has no such host, the error lists the ones it has.
+
 | Flag | Description |
 | --- | --- |
 | `-s, --session SESSION` | Use session SESSION. |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -673,6 +692,7 @@ rex window new
 rex window new logs -- tail -f app.log
 rex window new logs --focus=false -- tail -f app.log
 rex window new -s build tests
+rex window new render --host studio
 ```
 
 ### `rex window ls`
@@ -771,6 +791,8 @@ FLAVOR is a full flavor name from `rex block types`, such as com.superlogical.te
 
 By default, Rex splits the focused block and places the new block on its right. Use `-b` BLOCK to select another anchor or `--split` to choose another direction. Use `--focus=false` to preserve the current focus. Rex prints the new block's ID, or the server's full reply with `--json`.
 
+With `--host`, the block runs on another of the server's hosts and still appears here, in this session. HOST is a label from the server's own host list, or a host's full ID. The host must offer FLAVOR itself. rex `-S` HOST block types lists what it offers.
+
 For a terminal, use `rex split` instead. It starts the shell in your current directory and takes the terminal's own flags, such as `--cwd` and `--env`. `rex block` new sends only the OPTIONS you give so it is more advanced.
 
 | Flag | Description |
@@ -780,6 +802,7 @@ For a terminal, use `rex split` instead. It starts the shell in your current dir
 | `-b, --block BLOCK` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use BLOCK as the split anchor (defaults to focused). |
 | `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
 | `-w, --window WINDOW` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use window WINDOW. |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `--label TEXT` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set the new block label to TEXT. |
 | `--focus` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Focus the new block. Defaults to `true`. |
 | `--json` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Output the creation result as JSON. |
@@ -789,17 +812,22 @@ rex block new com.example.notes.page
 rex block new com.example.notes.page '{"file":"todo.md"}'
 rex block new --split=below --ratio 30 com.example.notes.page @notes.json
 rex block new -b editor --split=left --label notes com.example.notes.page
+rex block new --host studio com.example.notes.page
 ```
 
 ### `rex block ls`
 
 List blocks.
 
+List the blocks of a session, including blocks that are in no window.
+
 | Flag | Description |
 | --- | --- |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
 | `-A, --all` | List blocks in every session. |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | List only the blocks that run on HOST, one of the server's hosts, given as a label or ID. |
+| `--local` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | List only the blocks that run on the server itself. |
 | `--json` | Output blocks as JSON. |
 | `-q, --quiet` | Print IDs only, one per line. |
 | `--short` | Show short IDs (`--short=false` shows full IDs). Defaults to `true`. |

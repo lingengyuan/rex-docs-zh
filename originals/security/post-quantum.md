@@ -37,7 +37,8 @@ check Rex's signing keys yourself, and our roadmap for the rest.
 | Connection | Key exchange | Post-quantum |
 | ---------- | ------------ | ------------ |
 | Rex's TLS connections | X25519MLKEM768 | Yes |
-| Superlogical's download and relay hosts | X25519MLKEM768 | Yes |
+| Superlogical's domains | X25519MLKEM768 | Yes |
+| Pairing's DERP relays | X25519MLKEM768 | Yes |
 | Built-in Tailscale, between devices | WireGuard with ML-KEM-768 | Yes, with peers that support it |
 | Built-in Tailscale, to Tailscale's servers | X25519 | No |
 | Pairing tunnels | WireGuard with a pre-shared key | Yes |
@@ -66,7 +67,7 @@ which offers the hybrid X25519MLKEM768 key exchange by default.
 
 `pkgs.superlogical.com`, `blob.superlogical.com`, `dl.superlogical.com` and
 `relays.superlogical.com` negotiate X25519MLKEM768 too, with any client
-that offers it.
+that offers it. So do pairing's relays, which are Tailscale's relay servers.
 
 ### Built-in Tailscale
 
