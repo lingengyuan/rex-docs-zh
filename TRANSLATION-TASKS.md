@@ -41,7 +41,7 @@
 
 ## References（9）
 
-- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `35fda5cb7813`
+- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `7b3f51866909`
 - [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `7056ac981484`
 - [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `009a6e9e018d`
 - [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `cdf1ef3e2825`
@@ -49,7 +49,7 @@
 - [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `8feb904ad312`
 - [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `114436414dbc`
 - [x] `reference/events` — [原文](https://www.superlogical.com/rex/docs/reference/events) — 版本 `24a791de2393`
-- [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `c349424da958`
+- [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `97470f02c571`
 
 ## Server（10）
 
@@ -62,13 +62,13 @@
 - [x] `freebsd/installation` — [原文](https://www.superlogical.com/rex/docs/freebsd/installation) — 版本 `50c5e84f6b27`
 - [x] `windows/installation` — [原文](https://www.superlogical.com/rex/docs/windows/installation) — 版本 `d8ddbca6aab1`
 - [x] `windows/running` — [原文](https://www.superlogical.com/rex/docs/windows/running) — 版本 `ba764eaca503`
-- [x] `server/device-policy` — [原文](https://www.superlogical.com/rex/docs/server/device-policy) — 版本 `e7b7190b3733`
+- [x] `server/device-policy` — [原文](https://www.superlogical.com/rex/docs/server/device-policy) — 版本 `00587ee6ef0b`
 
 ## Security（3）
 
 - [x] `security/adopt-rex-at-work` — [原文](https://www.superlogical.com/rex/docs/security/adopt-rex-at-work) — 版本 `60dbdff76935`
-- [x] `security/post-quantum` — [原文](https://www.superlogical.com/rex/docs/security/post-quantum) — 版本 `30933eebb820`
-- [x] `security/privacy` — [原文](https://www.superlogical.com/rex/docs/security/privacy) — 版本 `c349424da958`
+- [x] `security/post-quantum` — [原文](https://www.superlogical.com/rex/docs/security/post-quantum) — 版本 `19495074e278`
+- [x] `security/privacy` — [原文](https://www.superlogical.com/rex/docs/security/privacy) — 版本 `97470f02c571`
 
 ## Beta（1）
 

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/server/device-policy
-> 原文版本：e7b7190b3733（抓取于 2026-12-09）
+> 原文版本：00587ee6ef0b（抓取于 2026-12-17）
 
 # 设备策略
 
@@ -70,7 +70,7 @@
 | `version` | 必须为 `1`。 |
 | `managed_by` | 你的组织名称。Rex 会在每次拒绝操作时显示该名称。 |
 | `allow_remote_access` | 设为 `false` 时，禁用 Tailscale、明文 TCP 监听器和配对，以及后续 Rex 版本新增的任何远程功能。 |
-| `allow_tailscale` | 设为 `false` 时，禁用[内置 Tailscale](../linux/remote-access.md#内置-tailscale)，以及 `tailnet://` 和 `tailnet-serve://` 监听器。 |
+| `allow_tailscale` | 设为 `false` 时，禁用[内置 Tailscale](../linux/remote-access.md#内置-tailscale)，以及 `tailnet://` 和 `tailnet-serve://` 监听器。它不会停止[配对](../security/privacy.md#配对)，即使配对的中继也使用 Tailscale。 |
 | `allow_anonymous` | 设为 `false` 时，禁用所有[明文 TCP 监听器](../linux/remote-access.md#明文-http)以及 `--allow-anonymous` 本身。 |
 | `allow_pairing` | 设为 `false` 时，禁止将其他设备与 Rex 配对。 |
 | `websocket_origins` | 服务端通过 `--websocket-origin-pattern` 所能允许的来源模式列表。空列表表示全部禁止。 |

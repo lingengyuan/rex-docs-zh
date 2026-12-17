@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/security/post-quantum
-> 原文版本：30933eebb820（抓取于 2026-12-12）
+> 原文版本：19495074e278（抓取于 2026-12-17）
 
 # 后量子密码（PQC）
 
@@ -16,7 +16,8 @@
 | 连接 | 密钥交换 | 是否支持后量子 |
 | --- | --- | --- |
 | Rex 的 TLS 连接 | X25519MLKEM768 | 是 |
-| Superlogical 的下载与中继主机 | X25519MLKEM768 | 是 |
+| Superlogical 的域名 | X25519MLKEM768 | 是 |
+| 配对的 DERP 中继 | X25519MLKEM768 | 是 |
 | 内置 Tailscale（设备之间） | 带 ML-KEM-768 的 WireGuard | 是（当对端支持时） |
 | 内置 Tailscale（至 Tailscale 服务器） | X25519 | 否 |
 | 配对隧道 | 带预共享密钥的 WireGuard | 是 |
@@ -34,7 +35,7 @@
 
 Rex 服务端的 HTTPS 监听器、客户端与服务端的 WebSocket 连接、通过 tailnet 的连接以及[登录服务端](../linux/login-server.md)均使用 TLS。Rex 使用 Go 构建，默认提供混合密钥交换 X25519MLKEM768。
 
-`pkgs.superlogical.com`、`blob.superlogical.com`、`dl.superlogical.com` 和 `relays.superlogical.com` 同样会与支持该算法的客户端协商 X25519MLKEM768。
+`pkgs.superlogical.com`、`blob.superlogical.com`、`dl.superlogical.com` 和 `relays.superlogical.com` 同样会与支持该算法的客户端协商 X25519MLKEM768。配对的中继同样如此，它们就是 Tailscale 的中继服务器。
 
 ### 内置 Tailscale
 

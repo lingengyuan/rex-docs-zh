@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/privacy
-> 原文版本：c349424da958（抓取于 2026-12-11）
+> 原文版本：97470f02c571（抓取于 2026-12-17）
 
 # 隐私与遥测
 
@@ -112,7 +112,13 @@ CLI 仅在你通过 `--server`、`REX_SERVER`、`rex home` 或 `rex hosts` 明�
 
 ### 配对
 
-配对允许设备从任何网络访问 Rex 服务端，无需 VPN 或开放端口。双方都会向外连接到 Rex 的中继服务器以转发流量，并在网络条件允许时切换为直连。配对不使用 Tailscale 的服务器或 Tailscale 账户。
+配对是 Rex 内部的一套机制，让客户端或服务端能从任意网络连接到另一台 Rex 服务端，无需 VPN、开放端口或任何账户。
+
+配对基于 Tailscale 的 [Tailcat](https://tailscale.com/tailcat) 系统构建。使用配对无需注册任何账户。该系统通过一个全球中继建立初始连接。如果之后能够直连，连接会切换为直连。
+
+双方之间的流量采用端到端加密。中继主机能看到双方的 IP 地址和公钥，以及发送的数据量（以字节计），但看不到发送的具体内容。
+
+Superlogical 目前与 Tailscale 有协议，可使用其全球中继资源。这些中继由 Tailscale 拥有和管理，但使用配对不需要也不使用 Tailscale 账户，不会加入任何 tailnet，Tailscale 也无法读取经过中继的任何流量。
 
 仅当服务端所有者请求配对设备时，服务端才会启动配对。当配对链接处于打开状态或存在任何已配对设备时，服务端会：
 
@@ -121,8 +127,6 @@ CLI 仅在你通过 `--server`、`REX_SERVER`、`rex home` 或 `rex hosts` 明�
 - 在条件允许时通过 UDP 与已配对设备建立直连，并请求你的路由器通过 UPnP、NAT-PMP 或 PCP 打开端口。
 
 与服务端配对或连接已配对服务端的设备也会从其自身一侧通过本地 Rex 服务端执行相同操作。当没有已配对设备且没有打开的配对链接时，服务端不会建立任何此类连接。
-
-双方之间的流量采用端到端加密。中继服务器只能看到双方的 IP 地址、公钥以及发送的数据量，但看不到发送的具体内容。
 
 ### 内置 Tailscale
 
@@ -166,7 +170,9 @@ CLI 仅在你通过 `--server`、`REX_SERVER`、`rex home` 或 `rex hosts` 明�
 
 **中继主机列在中继列表中。** Rex 从 [`https://relays.superlogical.com/v1/relays.json`](https://relays.superlogical.com/v1/relays.json) 读取该列表。除非条目中另行指定了 `port` 或 `stun_port`，否则每个条目的 `host` 均为中继服务器，使用 TCP 443 和 UDP 3478 端口。该列表无需发布新版 Rex 即可将中继迁移到其他主机，因此更新防火墙规则时请核对列表。
 
-对于 Tailscale 和 Apple，请使用表格中链接的各自官方列表。他们可能会在未通知我们的情况下更改这些列表。
+列表中的中继属于 Tailscale，例如 `derp1f.tailscale.com`。Tailscale 会不通知就重命名或更换这些中继，因此请放行 `*.tailscale.com` 的 TCP 443 和 UDP 3478 端口，而不是逐个放行主机名。阻止 `tailscale.com` 的网络会同时阻止配对。
+
+对于内置 Tailscale 和 Apple，请使用表格中链接的各自官方列表。他们可能会在未通知我们的情况下更改这些列表。
 
 ### 设备策略
 
@@ -174,8 +180,8 @@ CLI 仅在你通过 `--server`、`REX_SERVER`、`rex home` 或 `rex hosts` 明�
 
 | 策略键 | 停止连接的端点 |
 | --- | --- |
-| `allow_tailscale: false` | Tailscale 的服务器、Let's Encrypt，以及用于内置 Tailscale 的路由器 |
-| `allow_pairing: false` | `relays.superlogical.com`、中继主机、已配对的另一台设备，以及用于服务端配对的路由器 |
+| `allow_tailscale: false` | 内置 Tailscale 使用的 Tailscale 服务器、Let's Encrypt 和路由器。不会停止配对，尽管配对的中继也由 Tailscale 提供 |
+| `allow_pairing: false` | 服务端配对使用的 `relays.superlogical.com`、其列表中的中继、已配对的另一台设备以及路由器 |
 | `allow_remote_access: false` | 以上全部 |
 
 策略禁用后，运行中的服务端会在约一分钟内停止这些连接。详见[更改策略](../server/device-policy.md#更改策略)。

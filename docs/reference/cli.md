@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：35fda5cb7813（抓取于 2026-12-16）
+> 原文版本：7b3f51866909（抓取于 2026-12-17）
 
 # CLI 命令
 
@@ -15,8 +15,11 @@
 
 终端运行你的 Shell；如果在 -- 之后提供了 COMMAND，则改而运行 COMMAND。COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。使用 `--interactive` 可同时读取该配置，使用 `--shell` 可选择其他 Shell，或使用 `--shell=none` 直接启动 COMMAND。
 
+使用 `--host` 时，终端运行在服务端的另一台主机上。会话及其窗口仍属于该服务端。HOST 是服务端自身主机列表中的标签，或主机的完整 ID。如果服务端没有该主机，错误信息会列出它拥有的主机。这与 `--server` 不同，后者在其他服务端上创建会话。
+
 | 选项 | 说明 |
 | --- | --- |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -29,6 +32,7 @@
 rex new
 rex new work
 rex new build --cwd ~/src/app -- make
+rex new render --host studio
 ```
 
 ### `rex ls`
@@ -51,6 +55,8 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 
 默认情况下，Rex 将该块置于新窗口中。使用 `--split` 将其置于现有块旁。使用 `--focus=false` 保持活动窗口不变。指定 `--wait` 时，Rex 会输出创建结果，然后等待并返回终端子进程的退出状态码，即使该状态码与 Rex 自身用于报错的状态码相同（例如命令行错误返回 2）。命令行错误会在 Rex 输出创建结果之前中止执行。
 
+使用 `--host` 时，块运行在服务端的另一台主机上，并且仍显示在这里的当前会话中。HOST 是服务端自身主机列表中的标签，或主机的完整 ID。如果服务端没有该主机，错误信息会列出它拥有的主机。未指定 `--host` 时，块运行在服务端本机上。这与 `--server` 不同，后者连接到另一个服务端并使用那里的会话。
+
 | 选项 | 说明 |
 | --- | --- |
 | `--split DIRECTION` | 将新块置于锚点相对的 DIRECTION 方向（right、left、above 或 below）。 |
@@ -58,6 +64,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 | `-b, --block BLOCK` | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -74,6 +81,7 @@ rex run --wait -- go test ./...
 rex run --split=below --ratio 30 -- tail -f app.log
 rex run -b editor --split=left -- lazygit
 rex run -s build -- make
+rex run --host studio --wait -- make test
 rex run --interactive -- opencode
 rex run --shell=none -- /opt/tool/bin/x
 ```
@@ -88,6 +96,8 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 
 默认情况下，Rex 会拆分当前焦点的块并将新块置于其右侧。使用 `-b` BLOCK 选择其他锚点，或使用 `--split` 选择其他方向。使用 `--focus=false` 保持当前焦点不变。指定 `--wait` 时，Rex 会输出创建结果，然后等待并返回终端子进程的退出状态码，即使该状态码与 Rex 自身用于报错的状态码相同（例如命令行错误返回 2）。命令行错误会在 Rex 输出创建结果之前中止执行。使用 rex run 则将块置于新窗口中。
 
+使用 `--host` 时，块运行在服务端的另一台主机上，并且仍显示在这里的当前会话中。HOST 是服务端自身主机列表中的标签，或主机的完整 ID。如果服务端没有该主机，错误信息会列出它拥有的主机。未指定 `--host` 时，块运行在服务端本机上。这与 `--server` 不同，后者连接到另一个服务端并使用那里的会话。
+
 | 选项 | 说明 |
 | --- | --- |
 | `--split DIRECTION` | 将新块置于锚点相对的 DIRECTION 方向（right、left、above 或 below）。默认为 `right`。 |
@@ -95,6 +105,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 | `-b, --block BLOCK` | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -110,6 +121,7 @@ rex split
 rex split --split=below
 rex split -b editor --split=left -- lazygit
 rex split --wait -- make
+rex split --host studio
 rex split -- htop
 ```
 
@@ -567,8 +579,11 @@ rex swap c2a9f3 1bc2a9
 
 终端运行你的 Shell；如果在 -- 之后提供了 COMMAND，则改而运行 COMMAND。COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。使用 `--interactive` 可同时读取该配置，使用 `--shell` 可选择其他 Shell，或使用 `--shell=none` 直接启动 COMMAND。
 
+使用 `--host` 时，终端运行在服务端的另一台主机上。会话及其窗口仍属于该服务端。HOST 是服务端自身主机列表中的标签，或主机的完整 ID。如果服务端没有该主机，错误信息会列出它拥有的主机。这与 `--server` 不同，后者在其他服务端上创建会话。
+
 | 选项 | 说明 |
 | --- | --- |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -581,6 +596,7 @@ rex swap c2a9f3 1bc2a9
 rex new
 rex new work
 rex new build --cwd ~/src/app -- make
+rex new render --host studio
 ```
 
 ### `rex session ls`
@@ -657,9 +673,12 @@ rex kill build logs
 
 在选定会话中创建窗口。新窗口默认成为活动窗口。使用 `--focus=false` 可保持活动窗口和获得焦点的块不变。如果会话中没有活动窗口，即使指定 `--focus=false`，新窗口也会成为活动窗口。
 
+使用 `--host` 时，窗口的终端运行在服务端的另一台主机上。窗口仍位于选定的会话中。HOST 是服务端自身主机列表中的标签，或主机的完整 ID。如果服务端没有该主机，错误信息会列出它拥有的主机。
+
 | 选项 | 说明 |
 | --- | --- |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -673,6 +692,7 @@ rex window new
 rex window new logs -- tail -f app.log
 rex window new logs --focus=false -- tail -f app.log
 rex window new -s build tests
+rex window new render --host studio
 ```
 
 ### `rex window ls`
@@ -772,6 +792,8 @@ FLAVOR 是 `rex block types` 列出的完整类型名，例如 com.superlogical.
 
 默认情况下，Rex 会拆分获得焦点的块并将新块置于其右侧。使用 `-b` BLOCK 选择其他锚点，或使用 `--split` 选择其他方向。使用 `--focus=false` 保持当前焦点不变。Rex 会打印新块的 ID；指定 `--json` 时打印服务端的完整回复。
 
+使用 `--host` 时，块运行在服务端的另一台主机上，并且仍显示在这里的当前会话中。HOST 是服务端自身主机列表中的标签，或主机的完整 ID。该主机必须自身提供 FLAVOR。rex `-S` HOST block types 会列出它提供的类型。
+
 创建终端时，请改用 `rex split`。它会在当前目录中启动 Shell，并接受终端自身的标志，例如 `--cwd` 和 `--env`。`rex block` new 仅发送你提供的 OPTIONS，因此属于更高级的用法。
 
 | 选项 | 说明 |
@@ -781,6 +803,7 @@ FLAVOR 是 `rex block types` 列出的完整类型名，例如 com.superlogical.
 | `-b, --block BLOCK` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
 | `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
 | `-w, --window WINDOW` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用窗口 WINDOW。 |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `--label TEXT` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将新块的标签设置为 TEXT。 |
 | `--focus` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 聚焦新块。默认为 `true`。 |
 | `--json` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将创建结果以 JSON 格式输出。 |
@@ -790,17 +813,22 @@ rex block new com.example.notes.page
 rex block new com.example.notes.page '{"file":"todo.md"}'
 rex block new --split=below --ratio 30 com.example.notes.page @notes.json
 rex block new -b editor --split=left --label notes com.example.notes.page
+rex block new --host studio com.example.notes.page
 ```
 
 ### `rex block ls`
 
 列出块。
 
+列出会话中的块，包括不在任何窗口中的块。
+
 | 选项 | 说明 |
 | --- | --- |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
 | `-A, --all` | 列出所有会话中的块。 |
+| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 仅列出在 HOST 上运行的块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `--local` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 仅列出在服务端本机上运行的块。 |
 | `--json` | 将块列表以 JSON 格式输出。 |
 | `-q, --quiet` | 仅打印 ID，每行一个。 |
 | `--short` | 显示简短 ID（`--short=false` 显示完整 ID）。默认为 `true`。 |
@@ -1284,7 +1312,6 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | `--websocket-origin-pattern PATTERN` | 允许来自跨域 PATTERN 的浏览器 WebSocket 连接（可重复指定）。 |
 | `--state-dir DIR` | 在 DIR 目录下存储持久化服务端状态。 |
 | `--restore` | 恢复保存的会话（false 则不恢复且不保存任何内容）。默认为 `true`。 |
-| `--no-fs` | 不启用 fs 块，使客户端无法通过 `rex cp` 与本机互相复制文件。 |
 | `--config PATH` | 读取位于 PATH 的配置文件（默认：REX_CONFIG，否则为配置目录中的 rex/init.lua）。 |
 | `--max-sessions N` | 当服务端容纳 N 个会话时拒绝新会话（0 表示无限制）。默认为 `64`。 |
 | `--max-blocks N` | 当服务端跨所有会话总共容纳 N 个块时拒绝新块（0 表示无限制）。默认为 `1024`。 |
