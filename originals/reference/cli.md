@@ -21,7 +21,7 @@ With `--host`, the terminal runs on another of the server's hosts. The session a
 
 | Flag | Description |
 | --- | --- |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
+| `-H, --host HOST` | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -66,7 +66,7 @@ With `--host`, the block runs on another of the server's hosts and still appears
 | `-b, --block BLOCK` | Use BLOCK as the split anchor (defaults to focused). |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
+| `-H, --host HOST` | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -107,7 +107,7 @@ With `--host`, the block runs on another of the server's hosts and still appears
 | `-b, --block BLOCK` | Use BLOCK as the split anchor (defaults to focused). |
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
+| `-H, --host HOST` | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -282,8 +282,6 @@ The app that opens them is, in order: the client `--client` or REX_CLIENT names,
 A Rex terminal sets BROWSER to rex-open for the programs it starts, unless BROWSER is already set. To have terminals leave BROWSER alone, set REX_BROWSER=off in the server's environment.
 
 ### `rex app [FOLDER]`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 Open the Rex app on this machine.
 
@@ -583,7 +581,7 @@ With `--host`, the terminal runs on another of the server's hosts. The session a
 
 | Flag | Description |
 | --- | --- |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
+| `-H, --host HOST` | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -678,7 +676,7 @@ With `--host`, the window's terminal runs on another of the server's hosts. The 
 | Flag | Description |
 | --- | --- |
 | `-s, --session SESSION` | Use session SESSION. |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
+| `-H, --host HOST` | Run the block on HOST, one of the server's hosts, given as a label or ID. |
 | `-c, --cwd DIR` | Start the terminal in directory DIR. |
 | `--keep-open` | Keep the terminal open after its command exits. |
 | `--shell SHELL` | Run COMMAND through SHELL's login environment (none starts it directly). |
@@ -797,15 +795,15 @@ For a terminal, use `rex split` instead. It starts the shell in your current dir
 
 | Flag | Description |
 | --- | --- |
-| `--split DIRECTION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Place the new block in DIRECTION relative to the anchor (right, left, above, or below). Defaults to `right`. |
-| `--ratio PCT` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Give the new block PCT percent of the split. Defaults to `50`. |
-| `-b, --block BLOCK` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use BLOCK as the split anchor (defaults to focused). |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use session SESSION. |
-| `-w, --window WINDOW` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Use window WINDOW. |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Run the block on HOST, one of the server's hosts, given as a label or ID. |
-| `--label TEXT` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Set the new block label to TEXT. |
-| `--focus` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Focus the new block. Defaults to `true`. |
-| `--json` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | Output the creation result as JSON. |
+| `--split DIRECTION` | Place the new block in DIRECTION relative to the anchor (right, left, above, or below). Defaults to `right`. |
+| `--ratio PCT` | Give the new block PCT percent of the split. Defaults to `50`. |
+| `-b, --block BLOCK` | Use BLOCK as the split anchor (defaults to focused). |
+| `-s, --session SESSION` | Use session SESSION. |
+| `-w, --window WINDOW` | Use window WINDOW. |
+| `-H, --host HOST` | Run the block on HOST, one of the server's hosts, given as a label or ID. |
+| `--label TEXT` | Set the new block label to TEXT. |
+| `--focus` | Focus the new block. Defaults to `true`. |
+| `--json` | Output the creation result as JSON. |
 
 ```sh
 rex block new com.example.notes.page
@@ -826,8 +824,8 @@ List the blocks of a session, including blocks that are in no window.
 | `-s, --session SESSION` | Use session SESSION. |
 | `-w, --window WINDOW` | Use window WINDOW. |
 | `-A, --all` | List blocks in every session. |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | List only the blocks that run on HOST, one of the server's hosts, given as a label or ID. |
-| `--local` <span class="row-tags"><span class="api-tag channel">[Snapshot](https://www.superlogical.com/rex/docs/linux/installation.md#channels)</span></span> | List only the blocks that run on the server itself. |
+| `-H, --host HOST` | List only the blocks that run on HOST, one of the server's hosts, given as a label or ID. |
+| `--local` | List only the blocks that run on the server itself. |
 | `--json` | Output blocks as JSON. |
 | `-q, --quiet` | Print IDs only, one per line. |
 | `--short` | Show short IDs (`--short=false` shows full IDs). Defaults to `true`. |
@@ -1265,7 +1263,7 @@ If nothing reads the server's output any more, for example because tee exited wh
 | Flag | Description |
 | --- | --- |
 | `--listen ENDPOINT` | Listen on ENDPOINT (default: the local Rex Unix socket, or the Rex named pipe on Windows). |
-| `--extra-listen ENDPOINT` | Also listen on unix, http, tailnet, tailnet-serve, or login-server ENDPOINT (repeatable, but not tailnet-serve or login-server on Windows). |
+| `--extra-listen ENDPOINT` | Also listen on unix, http, tailnet, tailnet-serve, or login-server ENDPOINT (repeatable, but not tailnet-serve or login-server on Windows). The network plugin rex-net-foo serves an ENDPOINT with another scheme, such as foo://... |
 | `--socket-mode MODE` | Set Unix socket permissions to MODE, owner and group bits only (default 0600, not available on Windows). |
 | `--allow-anonymous` | Admit anonymous callers on plain TCP listeners (every connection gets full access). |
 | `--tailnet-allow-identified` | Admit every identified caller through the host's tailscaled (default: node owner). |
@@ -1302,7 +1300,7 @@ The log size limit applies only to the file created for a detached server. Rex c
 
 | Flag | Description |
 | --- | --- |
-| `--extra-listen ENDPOINT` | Also listen on unix, http, tailnet, tailnet-serve, or login-server ENDPOINT (repeatable, but not tailnet-serve or login-server on Windows). |
+| `--extra-listen ENDPOINT` | Also listen on unix, http, tailnet, tailnet-serve, or login-server ENDPOINT (repeatable, but not tailnet-serve or login-server on Windows). The network plugin rex-net-foo serves an ENDPOINT with another scheme, such as foo://... |
 | `--socket-mode MODE` | Set Unix socket permissions to MODE, owner and group bits only (default 0600, not available on Windows). |
 | `--allow-anonymous` | Admit anonymous callers on plain TCP listeners (every connection gets full access). |
 | `--tailnet-allow-identified` | Admit every identified caller through the host's tailscaled (default: node owner). |
@@ -1340,14 +1338,19 @@ Show server status.
 
 Show the device policy on this machine.
 
-An administrator can lock or force various features of Rex with a policy file that only an administrator can write. On macOS, a configuration profile can also set the policy. On Windows, so can Group Policy or Intune, through the registry value RexDevicePolicy in the key HKLM\SOFTWARE\Policies\Superlogical\Rex. This command reads the policy directly and reports what it says. This doesn't show the policy of the running server.
+An administrator can lock or force various features of Rex with a policy file that only an administrator can write. On macOS, a configuration profile can also set the policy. On Windows, so can Group Policy or Intune, through the registry value RexDevicePolicy in the key HKLM\SOFTWARE\Policies\Superlogical\Rex. This command reads the policy directly and reports what it says, so it works with no server running. It shows the policy itself, not what the running server applies. Use `--check` to compare the two.
 
 A configuration profile can apply to the whole Mac or to one user. When Rex can tell which, it shows "(whole Mac)" or "(this user only)" after the profile. A profile for one user doesn't apply to a server that runs as another user, such as root.
 
-The command exits with status 1 if a policy exists but cannot be trusted, for example because others can write the file. Rex then locks every feature. An administrator's install script can use the status to check its work.
+With `--check`, the command also checks that your running server applies the policy. It adds a "server:" line that says whether it does, and a "server problem:" line for each reason it doesn't. A server falls short when it is too old to read a policy, when it hasn't read the current policy yet, or when it still serves something the policy turns off. A server reads the policy about once a minute, so after you change the policy, give the server a minute before you check. The check never starts a server.
+
+The check looks at the server of the user who runs the command. An install script that runs as root checks root's server. To check a user's server, run the command as that user. Only `--check` uses `--server`, which can name another server on this machine, such as a shared server, by its socket or named pipe. It can't name a server on another machine, because the policy on this machine doesn't apply there.
+
+The command exits with status 1 if a policy exists but cannot be trusted, for example because others can write the file. Rex then locks every feature. With `--check`, it also exits with status 1 if the server doesn't apply the policy, or if the command can't reach the server it should check. If no server is running and you didn't name one, there is nothing to check, and the status is 0. An administrator's install script can use the status to check its work.
 
 | Flag | Description |
 | --- | --- |
+| `--check` | Also check that the running server applies the policy. |
 | `--json` | Output the policy as JSON. |
 
 ### `rex server logs`

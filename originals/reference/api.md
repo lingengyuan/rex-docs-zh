@@ -689,8 +689,6 @@ The server accepts this method only over its local Unix socket, or its named pip
 
 ### `server.plugin_restart`
 
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
-
 Restart one of the server's block plugins.
 
 | Field | Required | Description |
