@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：7056ac981484（抓取于 2026-12-15）
+> 原文版本：e3de8aba9e0a（抓取于 2026-12-19）
 
 # 服务端 API
 
@@ -688,8 +688,6 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 
 ### `server.plugin_restart`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 重启服务端的某个块插件。
 

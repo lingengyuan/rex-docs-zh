@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：7b3f51866909（抓取于 2026-12-17）
+> 原文版本：0dc1d93d4cc5（抓取于 2026-12-19）
 
 # CLI 命令
 
@@ -19,7 +19,7 @@
 
 | 选项 | 说明 |
 | --- | --- |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `-H, --host HOST` | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -64,7 +64,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 | `-b, --block BLOCK` | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `-H, --host HOST` | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -105,7 +105,7 @@ COMMAND 通过登录 Shell 的环境运行，但不加载其交互式配置。�
 | `-b, --block BLOCK` | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `-H, --host HOST` | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -280,8 +280,6 @@ rex kill build logs
 除非已经设置了 BROWSER，否则 Rex 终端会为其启动的程序将 BROWSER 设为 rex-open。若要让终端保持 BROWSER 原样，请在服务端环境中设置 `REX_BROWSER=off`。
 
 ### `rex app [FOLDER]`
-
-<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
 
 在本机上打开 Rex 应用。
 
@@ -583,7 +581,7 @@ rex swap c2a9f3 1bc2a9
 
 | 选项 | 说明 |
 | --- | --- |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `-H, --host HOST` | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -678,7 +676,7 @@ rex kill build logs
 | 选项 | 说明 |
 | --- | --- |
 | `-s, --session SESSION` | 使用会话 SESSION。 |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `-H, --host HOST` | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
 | `-c, --cwd DIR` | 在目录 DIR 中启动终端。 |
 | `--keep-open` | 命令退出后保持终端打开。 |
 | `--shell SHELL` | 通过 SHELL 的登录环境运行 COMMAND（none 则直接启动）。 |
@@ -798,15 +796,15 @@ FLAVOR 是 `rex block types` 列出的完整类型名，例如 com.superlogical.
 
 | 选项 | 说明 |
 | --- | --- |
-| `--split DIRECTION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将新块置于锚点相对的 DIRECTION 方向（right、left、above 或 below）。默认为 `right`。 |
-| `--ratio PCT` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 为新块分配拆分区域的 PCT 百分比。默认为 `50`。 |
-| `-b, --block BLOCK` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
-| `-s, --session SESSION` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用会话 SESSION。 |
-| `-w, --window WINDOW` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 使用窗口 WINDOW。 |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
-| `--label TEXT` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将新块的标签设置为 TEXT。 |
-| `--focus` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 聚焦新块。默认为 `true`。 |
-| `--json` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 将创建结果以 JSON 格式输出。 |
+| `--split DIRECTION` | 将新块置于锚点相对的 DIRECTION 方向（right、left、above 或 below）。默认为 `right`。 |
+| `--ratio PCT` | 为新块分配拆分区域的 PCT 百分比。默认为 `50`。 |
+| `-b, --block BLOCK` | 将 BLOCK 用作拆分锚点（默认为获得焦点的块）。 |
+| `-s, --session SESSION` | 使用会话 SESSION。 |
+| `-w, --window WINDOW` | 使用窗口 WINDOW。 |
+| `-H, --host HOST` | 在 HOST 上运行块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `--label TEXT` | 将新块的标签设置为 TEXT。 |
+| `--focus` | 聚焦新块。默认为 `true`。 |
+| `--json` | 将创建结果以 JSON 格式输出。 |
 
 ```sh
 rex block new com.example.notes.page
@@ -827,8 +825,8 @@ rex block new --host studio com.example.notes.page
 | `-s, --session SESSION` | 使用会话 SESSION。 |
 | `-w, --window WINDOW` | 使用窗口 WINDOW。 |
 | `-A, --all` | 列出所有会话中的块。 |
-| `-H, --host HOST` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 仅列出在 HOST 上运行的块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
-| `--local` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 仅列出在服务端本机上运行的块。 |
+| `-H, --host HOST` | 仅列出在 HOST 上运行的块，HOST 为服务端的一台主机，以标签或 ID 指定。 |
+| `--local` | 仅列出在服务端本机上运行的块。 |
 | `--json` | 将块列表以 JSON 格式输出。 |
 | `-q, --quiet` | 仅打印 ID，每行一个。 |
 | `--short` | 显示简短 ID（`--short=false` 显示完整 ID）。默认为 `true`。 |
@@ -1267,7 +1265,7 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | 选项 | 说明 |
 | --- | --- |
 | `--listen ENDPOINT` | 监听 ENDPOINT（默认：本地 Rex Unix 套接字，或 Windows 上的 Rex 命名管道）。 |
-| `--extra-listen ENDPOINT` | 同时监听 unix、http、tailnet、tailnet-serve 或 login-server ENDPOINT（可重复指定；Windows 上不支持 tailnet-serve 或 login-server）。 |
+| `--extra-listen ENDPOINT` | 同时监听 unix、http、tailnet、tailnet-serve 或 login-server ENDPOINT（可重复指定；Windows 上不支持 tailnet-serve 或 login-server）。网络插件 rex-net-foo 可为其他协议（如 foo://...）提供 ENDPOINT 服务。 |
 | `--socket-mode MODE` | 将 Unix 套接字权限设置为 MODE，仅限所有者和组权限位（默认 0600，Windows 上不可用）。 |
 | `--allow-anonymous` | 允许纯 TCP 监听器上的匿名调用者（每个连接均获得完全访问权限）。 |
 | `--tailnet-allow-identified` | 允许通过宿主机的 tailscaled 识别的所有调用者访问（默认：节点所有者）。 |
@@ -1304,7 +1302,7 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 
 | 选项 | 说明 |
 | --- | --- |
-| `--extra-listen ENDPOINT` | 同时监听 unix、http、tailnet、tailnet-serve 或 login-server ENDPOINT（可重复指定；Windows 上不支持 tailnet-serve 或 login-server）。 |
+| `--extra-listen ENDPOINT` | 同时监听 unix、http、tailnet、tailnet-serve 或 login-server ENDPOINT（可重复指定；Windows 上不支持 tailnet-serve 或 login-server）。网络插件 rex-net-foo 可为其他协议（如 foo://...）提供 ENDPOINT 服务。 |
 | `--socket-mode MODE` | 将 Unix 套接字权限设置为 MODE，仅限所有者和组权限位（默认 0600，Windows 上不可用）。 |
 | `--allow-anonymous` | 允许纯 TCP 监听器上的匿名调用者（每个连接均获得完全访问权限）。 |
 | `--tailnet-allow-identified` | 允许通过宿主机的 tailscaled 识别的所有调用者访问（默认：节点所有者）。 |
@@ -1342,14 +1340,19 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 
 显示本机的设备策略。
 
-管理员可以通过只有管理员可写的策略文件，锁定或强制启用 Rex 的多项功能。在 macOS 上，也可通过配置描述文件设置策略。在 Windows 上，也可通过组策略或 Intune 设置策略，它们使用 HKLM\SOFTWARE\Policies\Superlogical\Rex 项下的 RexDevicePolicy 注册表值。此命令直接读取策略并报告其内容，不显示正在运行的服务端所使用的策略。
+管理员可以通过只有管理员可写的策略文件，锁定或强制启用 Rex 的多项功能。在 macOS 上，也可通过配置描述文件设置策略。在 Windows 上，也可通过组策略或 Intune 设置策略，它们使用 HKLM\SOFTWARE\Policies\Superlogical\Rex 项下的 RexDevicePolicy 注册表值。此命令直接读取策略并报告其内容，因此在没有服务端运行时也能使用。它显示策略本身，而不是正在运行的服务端所应用的策略。使用 `--check` 可对比这两者。
 
 配置描述文件可应用于整台 Mac 或单个用户。Rex 能够判断应用范围时，会在描述文件后显示“(whole Mac)”或“(this user only)”。单个用户的描述文件不适用于以其他用户（如 root）身份运行的服务端。
 
-如果存在策略但无法确认其可信性（例如其他用户可写入文件），命令以状态码 1 退出。此时 Rex 会锁定所有功能。管理员的安装脚本可以使用此状态码检查安装结果。
+使用 `--check` 时，该命令还会检查正在运行的服务端是否应用了该策略。它会添加一行“server:”说明是否已应用，并为每个未应用的原因添加一行“server problem:”。服务端版本过旧无法读取策略、尚未读取当前策略，或仍在提供策略已禁用的功能时，均判定为未达到要求。服务端大约每分钟读取一次策略，因此修改策略后请等待一分钟再检查。该检查不会启动服务端。
+
+检查对象为运行该命令的用户所对应的服务端。以 root 身份运行的安装脚本会检查 root 的服务端。要检查某个用户的服务端，请以该用户身份运行此命令。只有 `--check` 会使用 `--server`；可通过它指定本机上的其他服务端（例如共享服务端），填写其套接字或命名管道路径。不能指定其他机器上的服务端，因为本机策略不适用于其他机器。
+
+如果存在策略但无法确认其可信性（例如其他用户可写入文件），命令以状态码 1 退出。此时 Rex 会锁定所有功能。使用 `--check` 时，如果服务端未应用策略，或命令无法连接到待检查的服务端，也会以状态码 1 退出。如果当前没有服务端在运行且未指定服务端，则无需检查，状态码为 0。管理员的安装脚本可以使用此状态码检查安装结果。
 
 | 选项 | 说明 |
 | --- | --- |
+| `--check` | 同时检查正在运行的服务端是否应用了该策略。 |
 | `--json` | 将策略以 JSON 格式输出。 |
 
 ### `rex server logs`
