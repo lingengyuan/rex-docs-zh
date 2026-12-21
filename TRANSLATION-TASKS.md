@@ -18,12 +18,12 @@
 
 ## Customize（6）
 
-- [x] `customize/config` — [原文](https://www.superlogical.com/rex/docs/customize/config) — 版本 `e348e37dc78b`
+- [x] `customize/config` — [原文](https://www.superlogical.com/rex/docs/customize/config) — 版本 `75f4dcbd8c07`
 - [x] `customize/keyboard-shortcuts` — [原文](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts) — 版本 `ec8d431d9e8d`
 - [x] `customize/key-sequences` — [原文](https://www.superlogical.com/rex/docs/customize/key-sequences) — 版本 `948e67da2d21`
 - [x] `customize/key-modes` — [原文](https://www.superlogical.com/rex/docs/customize/key-modes) — 版本 `34a6bcda7099`
 - [x] `customize/resume-rules` — [原文](https://www.superlogical.com/rex/docs/customize/resume-rules) — 版本 `18895fd50d92`
-- [x] `customize/actions` — [原文](https://www.superlogical.com/rex/docs/customize/actions) — 版本 `aa89a8c32d2e`
+- [x] `customize/actions` — [原文](https://www.superlogical.com/rex/docs/customize/actions) — 版本 `6ec9f5f9d60d`
 
 ## Automate（6）
 
@@ -47,7 +47,7 @@
 - [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `cdf1ef3e2825`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`
 - [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `8feb904ad312`
-- [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `114436414dbc`
+- [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `33fac611b2ec`
 - [x] `reference/events` — [原文](https://www.superlogical.com/rex/docs/reference/events) — 版本 `24a791de2393`
 - [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `97470f02c571`
 
@@ -66,7 +66,7 @@
 
 ## Security（3）
 
-- [x] `security/adopt-rex-at-work` — [原文](https://www.superlogical.com/rex/docs/security/adopt-rex-at-work) — 版本 `60dbdff76935`
+- [x] `security/adopt-rex-at-work` — [原文](https://www.superlogical.com/rex/docs/security/adopt-rex-at-work) — 版本 `a4e972a6138e`
 - [x] `security/post-quantum` — [原文](https://www.superlogical.com/rex/docs/security/post-quantum) — 版本 `19495074e278`
 - [x] `security/privacy` — [原文](https://www.superlogical.com/rex/docs/security/privacy) — 版本 `97470f02c571`
 

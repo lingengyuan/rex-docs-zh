@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/customize/actions
-> 原文版本：aa89a8c32d2e（抓取于 2026-12-08）
+> 原文版本：6ec9f5f9d60d（抓取于 2026-12-21）
 
 # 自定义操作
 
@@ -110,6 +110,14 @@ if err ~= nil then error(err, 0) end
 ```
 
 使用 `error` 抛出错误会使操作失败，并将错误信息报告给调用方。
+
+也可以抛出带 `message` 字段的表，这样用 `pcall` 捕获它的 Lua 代码也能拿到其他字段：
+
+```lua
+error({ code = "no_plan", message = "no plan named demo" })
+```
+
+操作会以 `no plan named demo` 失败。如果表里没有 `message`，则以 `(error object is a table value)` 失败。
 
 ### 返回值
 

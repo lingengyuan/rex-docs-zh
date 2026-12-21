@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/lua
-> 原文版本：114436414dbc（抓取于 2026-12-08）
+> 原文版本：33fac611b2ec（抓取于 2026-12-21）
 
 # Rex Lua API
 
@@ -35,7 +35,7 @@ Rex 在两个地方运行 Lua：配置文件和脚本。下文中的每个函数
 | `rex.exec`, `rex.exec.start` | 是 | 是 | 是 | 是 |
 | `rex.exec.session` | 失败 | 是 | 是 | 是 |
 | `rex.layout.*`, `rex.json.*` | 是 | 是 | 是 | 是 |
-| `rex.log` | 无效果 | 无效果 | 是 | 是 |
+| `rex.log` | 是 | 是 | 是 | 是 |
 | `rex.sleep`, `rex.wait`, `rex.stop` | 缺失 | 缺失 | 是 | 是 |
 | `rex.after`, `rex.every` | 缺失 | 缺失 | 是 | 是 |
 | `rex.args`, `rex.session_id`, `rex.block_id`, `rex.client_id` | 缺失 | 缺失 | 是 | 是 |
@@ -137,9 +137,11 @@ rex.bind("cmd+d", "pane.split", { direction = "right" })
 
 `ctx` 包含 `session_id`、`block_id`、`client_id`、`origin` 和 `server`。Rex 未知的字段则不存在。`run` 返回的值即为该操作的结果。
 
+在 `run` 中抛出的错误会使操作失败，错误消息即为抛出的内容。抛出的表会以其 `message` 字段作为错误消息，因此 `error({ code = "no_plan", message = "no plan named demo" })` 会以 `no plan named demo` 失败。没有 `message` 字符串的表会以 `(error object is a table value)` 失败。`pcall` 仍会返回该表本身。
+
 ### `rex.invoke(name[, args])`
 
-运行一个操作并返回其结果，或返回 `nil` 和错误消息。
+运行一个操作并返回其结果，或返回 `nil` 和错误消息。当操作抛出的是表时，错误消息取该表的 `message` 字段，与 [`rex.action`](#rexaction) 相同。
 
 在配置文件中，只能调用该文件自身定义的操作。在脚本中，脚本未定义的名称由服务端运行，因此脚本可以调用配置文件中定义的操作。
 
@@ -679,6 +681,20 @@ local text = rex.json.encode({ name = "work", panes = { 1, 2 } })
 ### `rex.log([level, ]message)`
 
 写入日志消息。`level` 为 `debug`、`info`、`warn` 或 `error`，默认为 `info`。在脚本中，该消息会直接输出到终端。
+
+在配置文件中，日志行会写入[服务端日志](../customize/config.md#日志)，调用它的代码行作为 `source`：
+
+```lua
+rex.log("hello from init")
+```
+
+```
+INFO  hello from init command="rex server run" component=config source=init.lua:1
+```
+
+传入两个或更多参数时，仅当第一个参数恰好是上述四个级别之一时才会被当作 `level`。其他任何值都属于消息内容，级别为 `info`，因此 `rex.log("deploy", id)` 会用制表符连接并记录 `deploy` 和 `id`。
+
+在配置文件中，服务端先允许突发写入 200 行，之后每秒 20 行，超出的部分会被丢弃并输出一条 `dropped N lines` 警告。每行最多 4 KiB，超长行以 `… (N more bytes)` 结尾。换行符会写成 `\n`，因此一次调用就是一行。`rex.log` 绝不会让按键等待。
 
 ## 脚本值
 

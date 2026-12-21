@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/customize/config
-> 原文版本：437274f01d77（抓取于 2026-11-28）
+> 原文版本：75f4dcbd8c07（抓取于 2026-12-21）
 
 # 配置文件
 
@@ -136,3 +136,31 @@ rex.action{
 这里定义了 `scratch` 操作，但在通过命令面板、按键绑定等方式实际调用该操作之前，并不会执行包含 `rex.session.new_window` 的回调函数。
 
 如果想对运行中的会话自顶向下执行一次 Lua 代码，可以编写独立的脚本并通过 `rex do` 运行。
+
+## 日志
+
+可以用 `rex.log` 向服务端日志写入文本行。在加载时或回调函数中都可以调用，任何 Lua 代码都行。
+
+```lua
+rex.log("hello from init")
+```
+
+```
+INFO  hello from init command="rex server run" component=config source=init.lua:1
+```
+
+日志的输出去向：
+
+| 启动方式 | 查看位置 |
+| --- | --- |
+| Mac 应用或 `rex server start` | `rex server logs --follow` |
+| 在终端中运行 `rex server run` | 该终端，输出到 stderr |
+| systemd 用户服务 | `journalctl --user -u rex` |
+| `rex.service` 或 `rex.socket` | `journalctl -u rex.service`。参见[日志](../linux/shared-server.md#日志)。 |
+| Alpine 上的 OpenRC | `/var/log/rex/server.log` |
+| FreeBSD 的 rc.d | syslog，位于 `/var/log/messages` |
+| Windows | `rex server logs --follow`。参见[日志](../windows/running.md#日志)。 |
+
+只有当服务端以 debug 级别记录日志时，`debug` 行才会显示，例如通过 `rex server start --log-level debug` 启动的服务端。
+
+写日志绝不会阻塞按键处理。如果因为任何原因日志写入耗时过长，该条日志会被静默丢弃。过长的日志行会自动截断。参见 [`rex.log`](../reference/lua.md#rexloglevel-message)。
