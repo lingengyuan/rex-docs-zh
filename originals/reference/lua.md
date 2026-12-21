@@ -43,7 +43,7 @@ Anything short of working is noted at the top of the function's docs.
 | `rex.exec`, `rex.exec.start` | Yes | Yes | Yes | Yes |
 | `rex.exec.session` | Fails | Yes | Yes | Yes |
 | `rex.layout.*`, `rex.json.*` | Yes | Yes | Yes | Yes |
-| `rex.log` | No effect | No effect | Yes | Yes |
+| `rex.log` | Yes | Yes | Yes | Yes |
 | `rex.sleep`, `rex.wait`, `rex.stop` | Missing | Missing | Yes | Yes |
 | `rex.after`, `rex.every` | Missing | Missing | Yes | Yes |
 | `rex.args`, `rex.session_id`, `rex.block_id`, `rex.client_id` | Missing | Missing | Yes | Yes |
@@ -168,9 +168,17 @@ and `any`. A trailing `?` marks an argument as optional.
 field Rex doesn't know is absent. The value `run` returns is the action's
 result.
 
+An error raised in `run` fails the action with its message. A raised table
+fails with its `message` field, so `error({ code = "no_plan", message = "no
+plan named demo" })` fails with `no plan named demo`. A table without a
+`message` string fails with `(error object is a table value)`. `pcall` still
+returns the table itself.
+
 ### `rex.invoke(name[, args])`
 
-Runs an action and returns its result, or `nil` and an error message.
+Runs an action and returns its result, or `nil` and an error message. When
+the action raised a table, the message is the table's `message` field, as for
+[`rex.action`](#rexaction123--125).
 
 In the configuration file, only that file's own actions can be invoked. In a
 script, a name the script doesn't define is run by the server, so a script
@@ -828,6 +836,27 @@ Turns JSON text into a Lua value, or returns `nil` and an error message.
 
 Writes a log message. `level` is `debug`, `info`, `warn`, or `error`, and
 defaults to `info`. In a script the message is printed to the terminal.
+
+In the configuration file, the line goes to the
+[server's log](https://www.superlogical.com/rex/docs/customize/config.md#logging), with the line that called it as
+`source`:
+
+```lua
+rex.log("hello from init")
+```
+
+```
+INFO  hello from init command="rex server run" component=config source=init.lua:1
+```
+
+With two or more arguments, the first is the level only if it is exactly one
+of the four. Anything else is part of the message, at `info`, so
+`rex.log("deploy", id)` logs `deploy` and `id` joined by a tab.
+
+From the configuration file, the server takes a burst of 200 lines, then 20
+a second, and drops the rest with one `dropped N lines` warning. A line is at
+most 4 KiB, and a longer one ends with `… (N more bytes)`. A newline is
+written as `\n`, so one call is one line. `rex.log` never makes a key wait.
 
 ## Script Values
 
