@@ -135,6 +135,16 @@ if err ~= nil then error(err, 0) end
 Raising an error with `error` fails the action and reports the message to
 whoever ran it.
 
+You can also raise a table with a `message` field, so that Lua code that
+catches it with `pcall` gets the other fields too:
+
+```lua
+error({ code = "no_plan", message = "no plan named demo" })
+```
+
+The action fails with `no plan named demo`. A table without a `message`
+fails with `(error object is a table value)`.
+
 ### Return Values
 
 Whatever `run` returns is the action's result, which the CLI prints as JSON:

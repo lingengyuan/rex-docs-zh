@@ -37,10 +37,11 @@ Below, our roadmap, which we will continually update as improvements are made.
 | [Documented network egress](https://www.superlogical.com/rex/docs/security/privacy.md#network-endpoints) | Every host and port Rex may connect to, and when, for firewalls and network policies. | Complete |
 | Authentication and authorization | A full authentication and authorization system built into Rex, so a server can check who someone is without relying on the network. **Note:** Today, Rex [trusts a caller based only on how they connect](https://www.superlogical.com/rex/docs/linux/remote-access.md), such as their SSH login or Tailscale identity. | Planned |
 | Binary signing and verification | Signed releases of Rex, and a way to verify them. | Complete, docs in progress |
-| EULA | The terms for using Rex. | In progress |
-| VDP Program | A vulnerability disclosure program, for reporting security issues in Rex to us. | In progress |
+| [EULA](https://www.superlogical.com/terms) | The terms for using Rex. | Complete |
+| VDP Program | A vulnerability disclosure program, for reporting security issues in Rex to us. | Private on HackerOne, public soon |
+| Independent review | An independent review of the Rex Server and of our internal controls, published when it concludes. | In progress |
 | SOC 2 and transparent organizational controls | We deeply value the security of Rex, and we've been working through the adoption of a formal control framework since the beginning of our organization, alongside building a culture of security and corporate controls. We will enter our first audit window and provide more transparency in our trust center as it concludes. | In progress |
-| Feature-limited builds | Versions of Rex without reverse proxy features or libraries, such as Tailscale. | In progress |
+| Feature-limited builds | Network features, such as Tailscale, run as separate plugin binaries outside the Rex Server, so they can be disabled or blocked. | Complete |
 
 
 
