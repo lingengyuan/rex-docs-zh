@@ -1462,6 +1462,42 @@ If the session doesn't exist, the call fails with `session_not_found`. If `layou
 
 If the call would go past a limit on windows per session, blocks per window, or blocks on the server, it fails with `conflict`.
 
+### `session.open_items`
+
+Open files or directories in a new block beside another. The server chooses the block by their type.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `session_id` | Yes | The session to act on. |
+| `items` | Yes | The items to show, in order, from 1 to 4096 of them. A block that shows one item at a time gets only the one at index. |
+| `index` |  | The position in items of the item to show first, counting from 0. Defaults to 0. Its type decides which block opens the items. |
+| `opener` |  | The block whose pane is split to make room for the new block. It must be in a window. Defaults to the focused block in the active window. A block that makes the call is always the opener, so it leaves this out. |
+| `with` |  | The flavor to open the items with, such as com.example.table.grid. Only this flavor is tried, even if it does not claim the type. It must list open in block_creator.list. Leave it out to let the server choose. |
+| `direction` |  | How to divide the opener's pane: 'horizontal' puts the new block on the right, and 'vertical' puts it below. Leave it out to divide the longer side of the pane, measured in pixels. |
+| `idempotency_key` |  | A key of up to 128 bytes, chosen by the caller, that makes the call safe to retry. A call that repeats the key of an earlier successful call to the same method by the same principal, a short time later, creates nothing and returns the earlier response. |
+
+The server finds the type of the item at `index` from its name and content. It then tries the flavors whose `open` in block_creator.list matches that type, with the closest match first, until a block accepts the items.
+
+The new block goes on the right of the opener if the opener's pane is wider than it is tall in pixels, and below it otherwise. Each block gets half of the pane, and the new block gets focus. Set `direction` to choose the side.
+
+The server closes a block that doesn't accept the items. Until then, the block appears in session.list_blocks, but never in a window. Clients receive block_created and block_closed events for it.
+
+The call can take several seconds, and later requests on the same connection don't wait for it. Wait for the response before you use the new block.
+
+If the client disconnects before the new block is in a window, the server closes the block.
+
+A block can call this method for its own session. It leaves out `session_id`, `opener`, and `host_id`. The block is always the opener, so naming another block fails with `bad_request`.
+
+If the calling client is attached to the session, it owns the new block. If a block makes the call, the new block starts with the calling block's owner.
+
+If the session doesn't exist, the call fails with `session_not_found`. If `items` is empty or too long, `index` is outside it, or the item at `index` isn't a file or directory with an absolute path, it fails with `bad_request`.
+
+If the item at `index` doesn't exist, the opener isn't in any window, or no creator offers the flavor in `with`, it fails with `not_found`. If the item can't be read, or the session has no windows, it fails with `conflict`.
+
+If nothing opens the item's type, the flavor in `with` opens nothing, or an item is on another machine, it fails with `not_supported`.
+
+If no block accepts the items and at least one refuses them, the call fails with `refused` and the first refusal's message. If none refuses them but one fails or takes too long, the call fails with `conflict`.
+
 ### `session.own_block`
 
 Claim blocks for the calling client. The result lists each block's owner.
