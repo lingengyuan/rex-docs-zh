@@ -42,7 +42,7 @@
 ## References（9）
 
 - [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `0dc1d93d4cc5`
-- [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `e3de8aba9e0a`
+- [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `4180467230df`
 - [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `34bfcfbd0d64`
 - [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `cdf1ef3e2825`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`
