@@ -72,6 +72,13 @@ again upgrades Rex, as [Upgrading](https://www.superlogical.com/rex/docs/linux/u
 would do first, add `-s -- --dry-run` after `sh`. On NixOS and other
 distributions without a Rex repository, it explains the options and exits.
 
+If you don't have `curl`, such as on a new Ubuntu Desktop, run the script
+with `wget`:
+
+```sh
+wget -qO- https://pkgs.superlogical.com/rex/install.sh | sh
+```
+
 ``
 
 | Option           | Effect                                                                   |
@@ -204,7 +211,8 @@ ssh -G example.com >/dev/null && echo ok
 Debian and Ubuntu ship an unrelated package also named `rex`: (R)?ex, a
 Perl automation framework. The install script and the **Debian** tab pin
 the Rex repository above it, so apt installs Rex, and replaces (R)?ex if
-it's already installed.
+it's already installed. The pin also keeps automatic updates from replacing
+Rex with (R)?ex.
 
 If `rex -v` prints `(R)?ex`, your machine's own apt preferences outranked
 the pin. Run `apt-cache policy rex` to see which rule won, fix it, then run

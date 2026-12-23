@@ -5,11 +5,12 @@ canonical_url: https://www.superlogical.com/rex/docs/reference/lua
 
 # Rex Lua API
 
-This page lists the full Lua API Rex exposes. Rex only adds API to the
+This page lists the full Lua API Rex exposes. Rex's own API is all in the
 global `rex` table.  Rex runs Lua 5.1 with the full standard library,
 including `io`, `os`, and `require`. The one exception is `io.popen` and
 `os.execute`, which raise an error. Use [`rex.exec`](#rexexecargv-opts) to run
-commands instead.
+commands instead. A few functions from later versions of Lua are there too. See
+[Extensions to Lua 5.1](#extensions-to-lua-51).
 
 ## Where Each Function Works
 
@@ -47,6 +48,9 @@ Anything short of working is noted at the top of the function's docs.
 | `rex.sleep`, `rex.wait`, `rex.stop` | Missing | Missing | Yes | Yes |
 | `rex.after`, `rex.every` | Missing | Missing | Yes | Yes |
 | `rex.args`, `rex.session_id`, `rex.block_id`, `rex.client_id` | Missing | Missing | Yes | Yes |
+| `rex.profile.*` | Yes | Yes | Yes | Yes |
+| `bit`, `utf8`, `buffer`, `__mode` | Yes | Yes | Yes | Yes |
+| `string.pack`, `string.unpack`, `string.packsize`, `table.move` | Yes | Yes | Yes | Yes |
 
 - **No effect** means the call is accepted and does nothing useful. A script's
   key bindings and hosts never reach a keymap or the server.
@@ -662,9 +666,10 @@ program's working directory, when the two together are inside `dir`.
 
 ## Other Functions
 
-Functions for running commands, timers, JSON, and logging. See
-[Running Commands](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#running-commands) and
-[Timers](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#timers).
+Functions for running commands, timers, JSON, logging, and profiling. See
+[Running Commands](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#running-commands),
+[Timers](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#timers), and
+[Profiling](https://www.superlogical.com/rex/docs/automate/lua-scripts.md#profiling).
 
 ### `rex.exec(argv[, opts])`
 
@@ -706,6 +711,10 @@ The result has:
 
 A non-zero exit is still a result, not an error. Check `ok`.
 
+When `timeout` stops a command, it also stops the programs the command
+started, such as the `ssh` that `git fetch` runs. A program that the command
+left running in the background when it exited on its own isn't stopped.
+
 The command runs on the same machine as the file that defines it. An action
 in Rex for Mac starts it on the Mac, even when its session is on a remote host.
 
@@ -731,13 +740,16 @@ The handle has:
 | `h:wait([seconds])` | Waits for the command to exit and returns the same result as `rex.exec`. Returns `nil` and `"timeout"` if `seconds` pass first. |
 | `h:write(data)` | Writes to standard input. Returns `true`, or `nil` and an error message. |
 | `h:close_stdin()` | Closes standard input. |
-| `h:kill([signal])` | Sends a signal, `SIGTERM` by default. `signal` is a name, such as `SIGINT`, or a number. |
+| `h:kill([signal])` | Sends a signal, `SIGTERM` by default. `signal` is a name, such as `SIGINT`, or a number. `SIGTERM`, `SIGINT`, `SIGQUIT`, and `SIGKILL` also go to the programs the command started. |
 | `h:running()` | Returns whether the command is still running. |
 | `h.pid` | The command's process ID. |
 
 A command lasts as long as the work that started it. When an action, handler,
-or timer returns, or a script's top level finishes, Rex stops the commands it
-started. A command started with `detach = true` is never stopped this way.
+or timer returns, or the configuration file finishes loading, Rex stops the
+commands it started, along with the programs those commands started. In a
+script run with `rex do`, a command started at the top level runs until the
+whole script ends. A command started with `detach = true` is never stopped this
+way.
 
 ### `rex.exec.session(argv[, opts])`
 
@@ -858,6 +870,74 @@ a second, and drops the rest with one `dropped N lines` warning. A line is at
 most 4 KiB, and a longer one ends with `… (N more bytes)`. A newline is
 written as `\n`, so one call is one line. `rex.log` never makes a key wait.
 
+### `rex.profile.start([opts])`
+
+Starts a profile, which measures where the running Lua spends its time.
+[`rex.profile.stop`](#rexprofilestop) ends it and returns the result.
+
+```lua
+rex.profile.start()
+for i = 1, 1000 do build_labels() end
+rex.log(rex.profile.stop())
+```
+
+A profile checks which line is running about once a millisecond. Each check is
+a sample. `opts.interval` sets the average time between samples, in seconds.
+It defaults to 0.001, and a value below 0.0001 counts as 0.0001.
+
+A profile covers everything the script or the configuration file runs until it
+is stopped, including handlers, timers, and other actions. It is lost if the
+script ends or the file reloads first. Only one can run at a time, and
+starting another raises an error.
+
+### `rex.profile.stop()`
+
+Ends the profile and returns it as a table, or returns `nil` when none is
+running. `print` and `rex.log` show the table as text, with up to 20 lines of
+code, slowest first:
+
+```
+412 samples in 0.42 s, each for 1 ms
+ 71.4%    294.0 ms  /Users/you/labels.lua:42
+ 20.1%     83.0 ms  /Users/you/labels.lua:47
+```
+
+The profile has:
+
+| Field | Description |
+| --- | --- |
+| `duration` | Seconds between the start and the stop. |
+| `interval` | Seconds each sample stands for. |
+| `samples` | How many samples were taken. |
+| `dropped` | How many samples have no line, because the profile was full. |
+| `lines` | A list of the lines that had samples, slowest first. Each has `source`, `line`, and `samples`. |
+| `functions` | A list of the functions that had samples, highest `self` first. |
+
+Each function is a table:
+
+| Field | Description |
+| --- | --- |
+| `name` | The function's name, as in an error's traceback. |
+| `source`, `line` | Where the function starts. `line` is 0 for code outside any function. |
+| `self` | Samples taken in the function itself. |
+| `total` | Samples taken in the function and in the functions it called. |
+
+Multiply a number of samples by `interval` for the time in seconds.
+
+A call to a function of Lua or Rex counts for the line that made it. Time
+spent waiting, such as in `rex.sleep`, `rex.exec`, or a call to the server,
+doesn't count. Small numbers aren't reliable, so profile at least a second of
+work before comparing lines with only a few samples.
+
+In the configuration file, `rex.log` writes the whole profile as one line. Log
+each line of it separately to keep it readable:
+
+```lua
+for line in tostring(rex.profile.stop()):gmatch("[^\n]+") do
+  rex.log(line)
+end
+```
+
 ## Script Values
 
 Set in scripts run with `rex do` only.
@@ -868,3 +948,163 @@ Set in scripts run with `rex do` only.
 | `rex.session_id` | The ID of the session the script runs against. |
 | `rex.block_id` | The ID of the block the script runs against, or `nil`. |
 | `rex.client_id` | The ID of the client named with [`-C`](https://www.superlogical.com/rex/docs/automate/cli.md#command-targets) or `REX_CLIENT`, or `nil`. |
+
+## Extensions to Lua 5.1
+
+Rex implements Lua 5.1, but we pulled in some functions from later versions
+of Lua, from LuaJIT, and from Luau. They are globals rather than part of the
+`rex` table, and work the way they do where they come from, except where an
+entry says so.
+
+### `bit`
+
+Functions that work on the bits of 32-bit integers, from LuaJIT.
+
+```lua
+local red = bit.band(bit.rshift(0x12abcd, 16), 0xff)   -- 0x12
+```
+
+| Function | Description |
+| --- | --- |
+| `bit.band(a, ...)`, `bit.bor(a, ...)`, `bit.bxor(a, ...)` | Combine numbers with and, or, and exclusive or. |
+| `bit.bnot(a)` | Inverts every bit. |
+| `bit.lshift(a, n)`, `bit.rshift(a, n)` | Shift the bits left or right by `n`, filling with zeros. |
+| `bit.arshift(a, n)` | Shifts right and keeps the sign. |
+| `bit.rol(a, n)`, `bit.ror(a, n)` | Rotate the bits left or right by `n`. |
+| `bit.bswap(a)` | Reverses the order of the four bytes. |
+| `bit.tobit(a)` | Converts a number to the range the other functions return. |
+| `bit.tohex(a[, n])` | Returns `a` as `n` hexadecimal digits, 8 by default. A negative `n` gives capitals. |
+
+Results are signed, so `bit.bnot(0)` is `-1`.
+
+### `utf8`
+
+Functions that work on the characters of UTF-8 text, from Lua 5.3.
+
+```lua
+local stop = utf8.offset(name, 6)   -- the sixth character
+if stop then name = name:sub(1, stop - 1) end
+```
+
+| Function | Description |
+| --- | --- |
+| `utf8.len(s[, i[, j]])` | Returns the number of characters, or `nil` and the position of the first byte that isn't valid. |
+| `utf8.char(...)` | Returns the characters with the given code points as a string. |
+| `utf8.codepoint(s[, i[, j]])` | Returns the code point of each character from `i` to `j`. |
+| `utf8.codes(s)` | Loops over the characters, as in `for pos, code in utf8.codes(s) do`. |
+| `utf8.offset(s, n[, i])` | Returns the position where character `n` starts. |
+| `utf8.charpattern` | A pattern that matches one character, for `string.gmatch`. |
+
+Positions count bytes. A character is one code point, so an emoji made of
+several counts as several.
+
+### `string.pack(format, ...)`
+
+Returns the values as a string of binary data, from Lua 5.3. `format` says how
+to store each one.
+
+```lua
+local data = string.pack(">I2 s1", 258, "ab")   -- "\1\2\2ab"
+```
+
+| Option | Description |
+| --- | --- |
+| `i1` to `i16` | A signed integer of that many bytes. |
+| `I1` to `I16` | An unsigned integer of that many bytes. |
+| `f`, `d` | A floating-point number of 4 or 8 bytes. |
+| `s1` to `s16` | A string that follows its length. The number is the size of the length in bytes. |
+| `z` | A string that ends with a zero byte. |
+| `c10` | A string of exactly 10 bytes, or any other number. |
+| `x` | One zero byte, as padding. |
+| `<`, `>` | Little-endian or big-endian, for the options after it. Little-endian is the default. |
+
+The [Lua 5.3 manual](https://www.lua.org/manual/5.3/manual.html#6.4.2) lists
+the rest. A format means the same on every machine. A number that doesn't fit
+its option raises an error.
+
+### `string.unpack(format, s[, pos])`
+
+Reads values out of binary data, starting at `pos` or at the first byte.
+Returns the values, and then the position after them.
+
+```lua
+local id, name = string.unpack(">I2 s1", data)   -- 258, "ab"
+```
+
+It raises an error when the data is too short. Lua numbers are only exact up
+to 2^53, so an 8-byte integer that a number can't hold is an error too. Read it
+as two halves with `I4 I4`, or as bytes with `c8`.
+
+### `string.packsize(format)`
+
+Returns how many bytes `format` takes. A format with `s` or `z` raises an
+error, because its size depends on the string.
+
+### `table.move(a, first, last, to[, target])`
+
+Copies the items `first` to `last` of the list `a` to position `to`, in
+`target` or in `a` itself, and returns the list it copied to. From Lua 5.3.
+
+```lua
+table.move(list, 1, #list, 2)   -- make room at the front
+```
+
+`table.pack(...)` returns its arguments as a list, with their number in `n`.
+`table.unpack` is the same function as `unpack`.
+
+### `buffer`
+
+A buffer is a block of bytes with a fixed size that a script changes in place,
+from Luau.
+
+```lua
+local b = buffer.create(8)       -- eight bytes, all 0
+buffer.writeu8(b, 0, 255)        -- the first byte
+local n = buffer.readu8(b, 0)    -- 255
+local s = buffer.tostring(b)
+```
+
+Offsets count from 0, not from 1, so the last byte is at `#b - 1`.
+
+| Function | Description |
+| --- | --- |
+| `buffer.create(size)` | Returns a buffer of `size` bytes, all 0. |
+| `buffer.fromstring(s)`, `buffer.tostring(b)` | Convert a string to a buffer, or a buffer to a string. |
+| `buffer.len(b)` | Returns the size in bytes, the same as `#b`. |
+| `buffer.readu8(b, offset)` | Reads a number. Also `readi8`, `readi16`, `readu16`, `readi32`, `readu32`, `readf32`, and `readf64`. |
+| `buffer.writeu8(b, offset, n)` | Writes a number. There is one for each read function. |
+| `buffer.readstring(b, offset, count)` | Returns `count` bytes as a string. |
+| `buffer.writestring(b, offset, s[, count])` | Writes a string, or its first `count` bytes. |
+| `buffer.fill(b, offset, value[, count])` | Sets `count` bytes to `value`, or every byte from `offset` on. |
+| `buffer.copy(target, offset, source[, from[, count]])` | Copies bytes from one buffer to another, or within one. |
+| `buffer.pack(b, offset, format, ...)` | Writes values as `string.pack` does. Returns the offset after them. |
+| `buffer.unpack(b, offset, format)` | Reads values as `string.unpack` does. Returns them, and then the offset after them. |
+
+A function that takes a buffer first is also a method, so `b:readu8(0)` works
+too. `buffer.pack` and `buffer.unpack` are Rex's own.
+
+The read and write functions are little-endian. Writing an integer keeps only
+its lowest bits, so `writeu8` stores 256 as 0. Use `buffer.pack` for big-endian
+numbers, or to get an error when a number doesn't fit.
+
+An offset outside the buffer raises an error. `type(b)` is `"userdata"`, and
+two buffers are never equal, even when their bytes are. Compare them with
+`buffer.tostring`.
+
+### `__mode`
+
+Makes a table weak when it is set in the table's metatable. A weak table
+doesn't keep its keys or values in memory, which suits a cache:
+
+```lua
+local cache = setmetatable({}, { __mode = "v" })
+```
+
+`"k"` makes the keys weak, `"v"` the values, and `"kv"` both. An entry goes
+away some time after nothing else uses its key or value, not at once.
+`collectgarbage()` removes such entries right away. Only tables, functions,
+coroutines, and userdata such as buffers ever go away. Strings, numbers, and
+booleans stay.
+
+Rex never calls `__gc`, so close a file or stop a command yourself when you're
+done with it.
