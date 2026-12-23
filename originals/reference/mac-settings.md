@@ -208,13 +208,14 @@ Available with sidebar toolbar layouts: choose whether the sidebar resizes the w
 | <span id="setting-window-preserve-width-when-resizing-sidebar" data-entry="Preserve width when resizing sidebar"></span>Preserve width when resizing sidebar | Available with vertical tabs: resize panes when showing or hiding the sidebar, keeping the window width unchanged. <span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>keep window width, preserve window width, fixed window width, resizing sidebar, window size, resize window, shrink window, grow window, keep window size, show sidebar, hide sidebar, toggle sidebar, collapse sidebar, fold sidebar, pane width, maximized, full screen</span> |
 | <span id="setting-window-use-a-gesture-to-toggle-the-sidebar" data-entry="Use a gesture to toggle the sidebar"></span>Use a gesture to toggle the sidebar | Available with vertical tabs: choose whether a swipe or an Option-swipe shows or hides the sidebar, or turn the gesture off. Hold the ⌥ key to scroll content sideways instead. <span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>show or hide sidebar, option-swipe, option swipe, ⌥, off, disable swipe, turn off swipe, no gesture, disable gesture, magic mouse, mouse, one finger, option scroll, alt scroll, option key, alt key, hold option, modifier, swipe, two finger swipe, two fingers, trackpad, gesture, trackpad gesture, sidebar swipe, swipe sidebar, fold sidebar, horizontal scroll, scroll sideways, sideways, side scroll, scroll left, scroll right, tui, diff, long lines</span> |
 
-### Undo Close
+### Closing
 
-Choose how long until a pane or tab cannot be brought back. In Settings > Interface > Undo Close. <span hidden>undo, closing</span>
+Choose whether closing a tab, pane, or session asks first, and how long until it cannot be brought back. In Settings > Interface > Closing. <span hidden>undo, undo close, closing, close</span>
 
 | Setting | Description |
 | --- | --- |
-| <span id="setting-undo-close-time-limit" data-entry="Time limit"></span>Time limit | Choose how long until a pane or tab cannot be brought back, or turn Undo Close off. <span hidden>In Settings &gt; Interface &gt; Undo Close.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
+| <span id="setting-closing-confirm-before-closing" data-entry="Confirm before closing"></span>Confirm before closing | Choose Never, Automatic to ask while a program is working, waiting, or just finished, or Always. Applies to tabs, panes, and sessions. <span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>ask before closing, close confirmation, confirm close, confirmation, warn before closing, warning, prompt, are you sure, running program, busy, close pane, close session, never, automatic, always</span> |
+| <span id="setting-closing-time-limit" data-entry="Time limit"></span>Time limit | Choose how long until a pane or tab cannot be brought back, or turn Undo Close off. <span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
 
 ### Padding
 

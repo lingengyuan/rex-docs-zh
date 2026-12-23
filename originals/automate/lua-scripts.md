@@ -53,7 +53,9 @@ rex do -s build ./layout.lua
 
 Scripts have Lua's full standard library, including `io` and `os`, and
 `require` loads other Lua files. The exception is `io.popen` and `os.execute`.
-Use [`rex.exec`](#running-commands) to run commands instead.
+Use [`rex.exec`](#running-commands) to run commands instead. A few functions
+from later versions of Lua are there too, such as `utf8`. See
+[Extensions to Lua 5.1](https://www.superlogical.com/rex/docs/reference/lua.md#extensions-to-lua-51).
 
 Scripts are executed locally where the `rex` CLI is, so security and program
 access is up to you.
@@ -329,10 +331,13 @@ local h = assert(rex.exec.start({ "make", "build" }, {
 local r = h:wait()
 ```
 
-A command lasts as long as the part of the script that started it. When the
-script's top level finishes, or a handler or timer returns, Rex stops the
-commands it started. Pass `detach = true` for a command that should keep
-running.
+A command lasts as long as the part of the script that started it. When a
+handler or timer returns, Rex stops the commands it started. A command started
+at the script's top level runs until the whole script ends. Pass
+`detach = true` for a command that should keep running after that.
+
+Stopping a command also stops the programs it started, such as the `ssh` that
+`git fetch` runs.
 
 To watch a command run, start it in a terminal block instead, as in
 [the example below](#example-run-tests-in-a-split).
@@ -363,6 +368,110 @@ terminal, such as `ls`, still does, so use `ls -1` for one name per line.
 
 The [Lua API reference](https://www.superlogical.com/rex/docs/reference/lua.md#rexexecsessionargv-opts) lists every
 option and field.
+
+## Binary Data
+
+`string.unpack` reads numbers and strings out of binary data. This script
+returns the size of a PNG image:
+
+```lua
+-- png.lua
+local f = assert(io.open(rex.args.path, "rb"))
+local header = f:read(24)
+f:close()
+
+local width, height = string.unpack(">I4 I4", header, 17)
+return { width = width, height = height }
+```
+
+```
+$ rex do png.lua path=icon.png
+{"height":64,"width":64}
+```
+
+The first argument is a format that says how each value is stored. Here, `>`
+means big-endian and each `I4` is an unsigned integer of 4 bytes. The last
+argument is the position to start at. `string.pack` does the reverse, and turns
+values into a string of binary data.
+
+Strings are immutable in Lua: every change creates a copy. To efficiently
+change bytes in  place, use a buffer:
+
+```lua
+-- red.lua: write a red square as an image, 3 bytes a pixel
+local size  = 64
+local image = buffer.create(size * size * 3)   -- all 0
+for i = 0, #image - 1, 3 do
+  buffer.writeu8(image, i, 255)
+end
+
+local f = assert(io.open("red.ppm", "wb"))
+f:write(string.format("P6 %d %d 255\n", size, size))
+f:write(buffer.tostring(image))
+f:close()
+```
+
+Offsets in a buffer count from 0. Positions in strings and tables count from 1,
+including the one `string.unpack` takes.
+
+The [Lua API reference](https://www.superlogical.com/rex/docs/reference/lua.md#extensions-to-lua-51) lists the formats and
+every buffer function.
+
+## Profiling
+
+The `rex.profile` library can be used to find where slow code exists in
+your Lua scripts. Start a profile, do the slow work, and print the result:
+
+```lua
+-- slow.lua
+local function strip(text)
+  local out = ""
+  for c in text:gmatch("%S") do
+    out = out .. c
+  end
+  return out
+end
+
+rex.profile.start()
+for i = 1, 20 do
+  strip(string.rep("make test ", 5000))
+end
+print(rex.profile.stop())
+```
+
+```
+$ rex do slow.lua
+3061 samples in 3.08 s, each for 1 ms
+ 92.6%   2836.0 ms  /Users/you/slow.lua:5
+  7.4%    225.0 ms  /Users/you/slow.lua:4
+```
+
+The slowest line comes first. Here it is line 5, because `..` makes a new
+string for every character. Adding each character to a table and joining them
+with `table.concat` at the end is much faster.
+
+A call to a function of Lua or Rex counts for the line that made it. Time spent
+waiting doesn't count, such as in `rex.sleep`, `rex.exec`, or a call to the
+server, so a script that mostly waits has little to show.
+
+The numbers come from checking which line is running about once a millisecond,
+so small ones aren't reliable. Profile at least a second of work before
+comparing lines that are close. Lines next to each other can also be measured
+together, so look at the lines around a slow one too.
+
+In a script with handlers or timers, stop the profile from a timer. This
+profiles whatever the script does in its first ten seconds:
+
+```lua
+rex.profile.start()
+rex.after(10, function()
+  print(rex.profile.stop())
+end)
+```
+
+The configuration file can use `rex.profile` too, such as in a slow action. The
+[Lua API reference](https://www.superlogical.com/rex/docs/reference/lua.md#rexprofilestop) shows how to log the result
+there, and lists every field.
 
 ## Example: Run Tests in a Split
 
