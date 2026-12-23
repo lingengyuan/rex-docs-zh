@@ -29,7 +29,7 @@
 
 - [x] `automate/cli` — [原文](https://www.superlogical.com/rex/docs/automate/cli) — 版本 `d8c8bfe9d855`
 - [x] `automate/agent-skill` — [原文](https://www.superlogical.com/rex/docs/automate/agent-skill) — 版本 `0920c0d416ef`
-- [x] `automate/lua-scripts` — [原文](https://www.superlogical.com/rex/docs/automate/lua-scripts) — 版本 `a175bfca0244`
+- [x] `automate/lua-scripts` — [原文](https://www.superlogical.com/rex/docs/automate/lua-scripts) — 版本 `52cbe9928400`
 - [x] `automate/lua-events` — [原文](https://www.superlogical.com/rex/docs/automate/lua-events) — 版本 `c82771bcb4ee`
 - [x] `automate/shell-scripting` — [原文](https://www.superlogical.com/rex/docs/automate/shell-scripting) — 版本 `649b0f72fab6`
 - [x] `automate/server-api` — [原文](https://www.superlogical.com/rex/docs/automate/server-api) — 版本 `6e3111864904`
@@ -43,17 +43,17 @@
 
 - [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `0dc1d93d4cc5`
 - [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `4180467230df`
-- [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `34bfcfbd0d64`
-- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `cdf1ef3e2825`
+- [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `8b6bfb4888ab`
+- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `c0baa423bc43`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`
 - [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `8feb904ad312`
-- [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `33fac611b2ec`
+- [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `d4a34fd0fe18`
 - [x] `reference/events` — [原文](https://www.superlogical.com/rex/docs/reference/events) — 版本 `24a791de2393`
 - [x] `reference/privacy` — [原文](https://www.superlogical.com/rex/docs/reference/privacy) — 版本 `97470f02c571`
 
 ## Server（10）
 
-- [x] `linux/installation` — [原文](https://www.superlogical.com/rex/docs/linux/installation) — 版本 `57e8a326a3b1`
+- [x] `linux/installation` — [原文](https://www.superlogical.com/rex/docs/linux/installation) — 版本 `5e3a36788842`
 - [x] `linux/server-modes` — [原文](https://www.superlogical.com/rex/docs/linux/server-modes) — 版本 `6347050ac0f5`
 - [x] `linux/shared-server` — [原文](https://www.superlogical.com/rex/docs/linux/shared-server) — 版本 `b8c64c903f70`
 - [x] `linux/login-server` — [原文](https://www.superlogical.com/rex/docs/linux/login-server) — 版本 `c9c745b0fc3e`

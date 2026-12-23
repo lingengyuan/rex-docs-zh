@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：cdf1ef3e2825（抓取于 2026-12-16）
+> 原文版本：c0baa423bc43（抓取于 2026-12-23）
 
 # Mac 设置
 
@@ -192,13 +192,14 @@
 | <span id="setting-window-preserve-width-when-resizing-sidebar" data-entry="Preserve width when resizing sidebar"></span>Preserve width when resizing sidebar（调整边栏大小时保持窗口宽度） | 在垂直标签页下可用：在显示或隐藏边栏时调整窗格大小，保持窗口总宽度不变。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>keep window width, preserve window width, fixed window width, resizing sidebar, window size, resize window, shrink window, grow window, keep window size, show sidebar, hide sidebar, toggle sidebar, collapse sidebar, fold sidebar, pane width, maximized, full screen</span> |
 | <span id="setting-window-use-a-gesture-to-toggle-the-sidebar" data-entry="Use a gesture to toggle the sidebar"></span>Use a gesture to toggle the sidebar（使用手势切换边栏） | 在垂直标签页下可用：选择使用单指/双指轻扫或 Option+轻扫显示/隐藏边栏，亦可关闭手势。按住 ⌥ 键可改为水平滚动内容。<span hidden>In Settings &gt; Interface &gt; Window.</span> <span hidden>show or hide sidebar, option-swipe, option swipe, ⌥, off, disable swipe, turn off swipe, no gesture, disable gesture, magic mouse, mouse, one finger, option scroll, alt scroll, option key, alt key, hold option, modifier, swipe, two finger swipe, two fingers, trackpad, gesture, trackpad gesture, sidebar swipe, swipe sidebar, fold sidebar, horizontal scroll, scroll sideways, sideways, side scroll, scroll left, scroll right, tui, diff, long lines</span> |
 
-### 撤销关闭（Undo Close）
+### 关闭（Closing）
 
-选择窗格或标签页在多长时间后无法恢复。位于“设置”>“界面”>“Undo Close”。 <span hidden>undo, closing</span>
+选择关闭标签页、窗格或会话前是否先询问，以及在多长时间后无法恢复。位于“设置”>“界面”>“Closing”。 <span hidden>undo, undo close, closing, close</span>
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-undo-close-time-limit" data-entry="Time limit"></span>Time limit（时间限制） | 选择窗格或标签页在多长时间后无法恢复，或关闭撤销关闭功能。<span hidden>In Settings &gt; Interface &gt; Undo Close.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
+| <span id="setting-closing-confirm-before-closing" data-entry="Confirm before closing"></span>Confirm before closing（关闭前确认） | 选择从不（Never）、在程序正在运行、等待或刚结束时询问的自动（Automatic），或始终（Always）。适用于标签页、窗格和会话。<span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>ask before closing, close confirmation, confirm close, confirmation, warn before closing, warning, prompt, are you sure, running program, busy, close pane, close session, never, automatic, always</span> |
+| <span id="setting-closing-time-limit" data-entry="Time limit"></span>Time limit（时间限制） | 选择窗格或标签页在多长时间后无法恢复，或关闭撤销关闭（Undo Close）功能。<span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
 
 ### 内边距（Padding）
 设置窗格边缘与终端文本之间的间距，以及是否填充程序颜色。从“界面”›“窗格”下的“自定窗格”打开。位于“设置”>“界面”>“Padding”。 <span hidden>pane padding, terminal padding, inset, margin, margins, gutter, spacing around text, edges, window padding, pane background, background</span>

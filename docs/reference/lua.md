@@ -1,9 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/lua
-> 原文版本：33fac611b2ec（抓取于 2026-12-21）
+> 原文版本：d4a34fd0fe18（抓取于 2026-12-23）
 
 # Rex Lua API
 
-本页列出 Rex 提供的完整 Lua API。Rex 仅向全局 `rex` 表添加 API。Rex 运行 Lua 5.1 并提供完整的标准库，包括 `io`、`os` 和 `require`。唯一的例外是 `io.popen` 和 `os.execute`，调用它们会引发错误。请改用 [`rex.exec`](#rexexecargv-opts) 运行命令。
+本页列出 Rex 提供的完整 Lua API。Rex 自身的 API 全部位于全局 `rex` 表中。Rex 运行 Lua 5.1 并提供完整的标准库，包括 `io`、`os` 和 `require`。唯一的例外是 `io.popen` 和 `os.execute`，调用它们会引发错误。请改用 [`rex.exec`](#rexexecargv-opts) 运行命令。此外也提供了一些来自后续 Lua 版本的函数。参见 [Lua 5.1 扩展](#lua-51-扩展)。
 
 ## 各函数的适用环境
 
@@ -39,6 +39,9 @@ Rex 在两个地方运行 Lua：配置文件和脚本。下文中的每个函数
 | `rex.sleep`, `rex.wait`, `rex.stop` | 缺失 | 缺失 | 是 | 是 |
 | `rex.after`, `rex.every` | 缺失 | 缺失 | 是 | 是 |
 | `rex.args`, `rex.session_id`, `rex.block_id`, `rex.client_id` | 缺失 | 缺失 | 是 | 是 |
+| `rex.profile.*` | 是 | 是 | 是 | 是 |
+| `bit`, `utf8`, `buffer`, `__mode` | 是 | 是 | 是 | 是 |
+| `string.pack`, `string.unpack`, `string.packsize`, `table.move` | 是 | 是 | 是 | 是 |
 
 - **无效果（No effect）** 表示调用被接受但不会产生任何实际作用。脚本中的按键绑定和主机定义绝不会进入按键映射或服务端。
 - **缺失（Missing）** 表示该名称为 `nil`。调用它会报错，因此在两处共享的文件应先检查其是否存在。
@@ -542,7 +545,7 @@ rex.match.uuid { prefix = "T-" }
 
 ## 其他函数
 
-用于运行命令、定时器、JSON 和日志记录的函数。参见[运行命令](../automate/lua-scripts.md#运行命令)与[定时器](../automate/lua-scripts.md#定时器)。
+用于运行命令、定时器、JSON、日志记录和性能分析的函数。参见[运行命令](../automate/lua-scripts.md#运行命令)、[定时器](../automate/lua-scripts.md#定时器)与[性能分析](../automate/lua-scripts.md#性能分析)。
 
 ### `rex.exec(argv[, opts])`
 
@@ -580,6 +583,8 @@ Rex 未知的选项会被忽略并输出警告。
 
 非零退出状态码依然属于有效结果，而非错误。请检查 `ok` 字段。
 
+当 `timeout` 停止命令时，它也会停止该命令启动的子程序（例如 `git fetch` 运行的 `ssh`）。命令自行退出时留在后台运行的程序不会被停止。
+
 命令在定义它的文件所在的同一台机器上运行。Rex for Mac 中的操作会在 Mac 上启动命令，即使其会话位于远程主机。
 
 当配置文件中的操作等待命令执行时，服务端会继续处理按键和其他操作。而在其他所有场景下，该等待均会阻塞脚本。
@@ -601,11 +606,11 @@ Rex 未知的选项会被忽略并输出警告。
 | `h:wait([seconds])` | 等待命令退出并返回与 `rex.exec` 相同的结果结构。若先达到 `seconds` 秒则返回 `nil` 和 `"timeout"`。 |
 | `h:write(data)` | 写入标准输入。成功返回 `true`，失败返回 `nil` 和错误消息。 |
 | `h:close_stdin()` | 关闭标准输入。 |
-| `h:kill([signal])` | 发送信号，默认为 `SIGTERM`。`signal` 可以是名称（如 `SIGINT`）或数字。 |
+| `h:kill([signal])` | 发送信号，默认为 `SIGTERM`。`signal` 可以是名称（如 `SIGINT`）或数字。`SIGTERM`、`SIGINT`、`SIGQUIT` 和 `SIGKILL` 也会发送给该命令启动的子程序。 |
 | `h:running()` | 返回命令是否仍在运行。 |
 | `h.pid` | 命令的进程 ID。 |
 
-命令的存续周期与其启动者的工作周期相同。当操作、处理程序或定时器返回，或者脚本顶层执行结束时，Rex 会停止其启动的命令。使用 `detach = true` 启动的命令绝不会以此方式被停止。
+命令的存续周期与其启动者的工作周期相同。当操作、处理程序或定时器返回，或者配置文件加载完成时，Rex 会停止其启动的命令以及这些命令启动的子程序。在通过 `rex do` 运行的脚本中，顶层启动的命令会持续运行，直到整个脚本结束。使用 `detach = true` 启动的命令绝不会以此方式被停止。
 
 ### `rex.exec.session(argv[, opts])`
 
@@ -696,6 +701,62 @@ INFO  hello from init command="rex server run" component=config source=init.lua:
 
 在配置文件中，服务端先允许突发写入 200 行，之后每秒 20 行，超出的部分会被丢弃并输出一条 `dropped N lines` 警告。每行最多 4 KiB，超长行以 `… (N more bytes)` 结尾。换行符会写成 `\n`，因此一次调用就是一行。`rex.log` 绝不会让按键等待。
 
+### `rex.profile.start([opts])`
+
+启动性能分析，测量正在运行的 Lua 代码的时间分布。调用 [`rex.profile.stop`](#rexprofilestop) 结束分析并返回结果。
+
+```lua
+rex.profile.start()
+for i = 1, 1000 do build_labels() end
+rex.log(rex.profile.stop())
+```
+
+性能分析约每毫秒检查一次当前正在执行的代码行，每次检查记为一次采样。`opts.interval` 设置采样的平均间隔（单位为秒），默认为 0.001，低于 0.0001 的值按 0.0001 计算。
+
+性能分析会覆盖脚本或配置文件在停止前运行的全部内容，包括处理程序、定时器和其他操作。如果脚本提前结束或配置文件提前重载，分析结果会丢失。同一时间只能运行一个性能分析，再启动新的分析会引发错误。
+
+### `rex.profile.stop()`
+
+结束性能分析并以表形式返回结果；若当前没有正在运行的性能分析，则返回 `nil`。`print` 和 `rex.log` 会将该表输出为文本，按耗时从高到低最多显示 20 行代码：
+
+```
+412 samples in 0.42 s, each for 1 ms
+ 71.4%    294.0 ms  /Users/you/labels.lua:42
+ 20.1%     83.0 ms  /Users/you/labels.lua:47
+```
+
+结果表包含以下字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `duration` | 从启动到停止经过的秒数。 |
+| `interval` | 每次采样代表的秒数。 |
+| `samples` | 采集到的采样总数。 |
+| `dropped` | 因性能分析缓冲区已满而未记录行号的采样数。 |
+| `lines` | 按耗时从高到低排列的采样行列表。每项包含 `source`、`line` 和 `samples`。 |
+| `functions` | 按 `self` 从高到低排列的采样函数列表。 |
+
+每个函数是一个表：
+
+| 字段 | 说明 |
+| --- | --- |
+| `name` | 函数名称，与错误回溯中的名称相同。 |
+| `source`, `line` | 函数起始位置。函数外的代码 `line` 为 0。 |
+| `self` | 函数自身产生的采样数。 |
+| `total` | 函数自身及其调用的函数产生的采样总数。 |
+
+将采样数乘以 `interval` 即可得到以秒为单位的时间。
+
+对 Lua 或 Rex 函数的调用会计入调用它的那一行。等待耗时不计入（例如 `rex.sleep`、`rex.exec` 或服务端调用）。较小的数值不可靠，因此在比较采样很少的代码行之前，请至少对一秒的工作量进行分析。
+
+在配置文件中，`rex.log` 会将整个分析结果写成一行。逐行记录可保持可读性：
+
+```lua
+for line in tostring(rex.profile.stop()):gmatch("[^\n]+") do
+  rex.log(line)
+end
+```
+
 ## 脚本值
 
 仅在通过 `rex do` 运行的脚本中可用。
@@ -706,3 +767,138 @@ INFO  hello from init command="rex server run" component=config source=init.lua:
 | `rex.session_id` | 脚本所针对运行的会话 ID。 |
 | `rex.block_id` | 脚本所针对运行的块 ID，若无则为 `nil`。 |
 | `rex.client_id` | 通过 [`-C`](../automate/cli.md#命令目标) 或 `REX_CLIENT` 指定的客户端 ID，或为 `nil`。 |
+
+## Lua 5.1 扩展
+
+Rex 实现的是 Lua 5.1，但也从后续 Lua 版本、LuaJIT 和 Luau 引入了部分函数。这些函数是全局函数而非 `rex` 表的成员；除条目中另有说明外，其行为与来源实现一致。
+
+### `bit`
+
+来自 LuaJIT 的 32 位整数位运算函数。
+
+```lua
+local red = bit.band(bit.rshift(0x12abcd, 16), 0xff)   -- 0x12
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `bit.band(a, ...)`, `bit.bor(a, ...)`, `bit.bxor(a, ...)` | 对数值执行按位与、按位或和按位异或。 |
+| `bit.bnot(a)` | 将每一位取反。 |
+| `bit.lshift(a, n)`, `bit.rshift(a, n)` | 将位向左或向右逻辑移位 `n` 位，空位补 0。 |
+| `bit.arshift(a, n)` | 算术右移，保留符号位。 |
+| `bit.rol(a, n)`, `bit.ror(a, n)` | 将位向左或向右循环移位 `n` 位。 |
+| `bit.bswap(a)` | 反转四个字节的顺序。 |
+| `bit.tobit(a)` | 将数值转换为其他函数返回的范围内。 |
+| `bit.tohex(a[, n])` | 返回 `a` 的 `n` 位十六进制字符串，默认 8 位。`n` 为负数时输出大写字母。 |
+
+结果为有符号整数，因此 `bit.bnot(0)` 为 `-1`。
+
+### `utf8`
+
+来自 Lua 5.3 的 UTF-8 字符处理函数。
+
+```lua
+local stop = utf8.offset(name, 6)   -- the sixth character
+if stop then name = name:sub(1, stop - 1) end
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `utf8.len(s[, i[, j]])` | 返回字符数；遇到无效字节时返回 `nil` 及首个无效字节的位置。 |
+| `utf8.char(...)` | 返回给定码点对应的字符组成的字符串。 |
+| `utf8.codepoint(s[, i[, j]])` | 返回从 `i` 到 `j` 每个字符的码点。 |
+| `utf8.codes(s)` | 遍历字符，例如 `for pos, code in utf8.codes(s) do`。 |
+| `utf8.offset(s, n[, i])` | 返回第 `n` 个字符的起始位置。 |
+| `utf8.charpattern` | 匹配单个字符的模式，可用于 `string.gmatch`。 |
+
+位置按字节计数。一个字符对应一个码点，因此由多个码点组成的表情符号会被计为多个字符。
+
+### `string.pack(format, ...)`
+
+来自 Lua 5.3，将值打包为二进制数据字符串。`format` 说明每个值的存储方式。
+
+```lua
+local data = string.pack(">I2 s1", 258, "ab")   -- "\1\2\2ab"
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `i1` 至 `i16` | 指定字节数的有符号整数。 |
+| `I1` 至 `I16` | 指定字节数的无符号整数。 |
+| `f`, `d` | 4 字节或 8 字节浮点数。 |
+| `s1` 至 `s16` | 前缀带长度的字符串。数字表示长度字段占用的字节数。 |
+| `z` | 以零字节结尾的字符串。 |
+| `c10` | 恰好 10 字节的字符串（也可使用其他数字）。 |
+| `x` | 一个零字节，用作填充。 |
+| `<`, `>` | 后续选项使用小端序或大端序。默认为小端序。 |
+
+其余选项见 [Lua 5.3 手册](https://www.lua.org/manual/5.3/manual.html#6.4.2)。同一格式在所有机器上的含义相同。数值超出选项范围时会引发错误。
+
+### `string.unpack(format, s[, pos])`
+
+从 `pos` 或首个字节开始，从二进制数据中读取值。返回读取到的值，以及这些值之后的位置。
+
+```lua
+local id, name = string.unpack(">I2 s1", data)   -- 258, "ab"
+```
+
+数据过短时会引发错误。Lua 数值最多只能精确表示到 2^53，因此如果 8 字节整数超出数值精确范围也会报错。可改用 `I4 I4` 分两半读取，或用 `c8` 按字节读取。
+
+### `string.packsize(format)`
+
+返回 `format` 占用的字节数。包含 `s` 或 `z` 的格式会引发错误，因为其大小取决于字符串内容。
+
+### `table.move(a, first, last, to[, target])`
+
+将列表 `a` 中从 `first` 到 `last` 的元素复制到 `target`（或 `a` 自身）的位置 `to`，并返回目标列表。来自 Lua 5.3。
+
+```lua
+table.move(list, 1, #list, 2)   -- make room at the front
+```
+
+`table.pack(...)` 将参数打包为列表，并在 `n` 中保存参数个数。`table.unpack` 与 `unpack` 为同一函数。
+
+### `buffer`
+
+来自 Luau 的固定大小字节块，脚本可以原地修改其内容。
+
+```lua
+local b = buffer.create(8)       -- eight bytes, all 0
+buffer.writeu8(b, 0, 255)        -- the first byte
+local n = buffer.readu8(b, 0)    -- 255
+local s = buffer.tostring(b)
+```
+
+偏移量从 0 开始计数而非 1，因此最后一个字节位于 `#b - 1`。
+
+| 函数 | 说明 |
+| --- | --- |
+| `buffer.create(size)` | 返回一个包含 `size` 个字节（全为 0）的 buffer。 |
+| `buffer.fromstring(s)`, `buffer.tostring(b)` | 将字符串转换为 buffer，或将 buffer 转换为字符串。 |
+| `buffer.len(b)` | 返回字节大小，等价于 `#b`。 |
+| `buffer.readu8(b, offset)` | 读取数字。同样提供 `readi8`、`readi16`、`readu16`、`readi32`、`readu32`、`readf32` 和 `readf64`。 |
+| `buffer.writeu8(b, offset, n)` | 写入数字。每个读取函数都有对应的写入函数。 |
+| `buffer.readstring(b, offset, count)` | 返回 `count` 个字节组成的字符串。 |
+| `buffer.writestring(b, offset, s[, count])` | 写入字符串或其前 `count` 个字节。 |
+| `buffer.fill(b, offset, value[, count])` | 将 `count` 个字节（或从 `offset` 开始的所有字节）设为 `value`。 |
+| `buffer.copy(target, offset, source[, from[, count]])` | 在两个 buffer 之间或同一 buffer 内部复制字节。 |
+| `buffer.pack(b, offset, format, ...)` | 按 `string.pack` 的规则写入值，返回写入后的偏移量。 |
+| `buffer.unpack(b, offset, format)` | 按 `string.unpack` 的规则读取值，返回值及读取后的偏移量。 |
+
+所有以 buffer 作为首个参数的函数也可作为方法调用，因此 `b:readu8(0)` 同样有效。`buffer.pack` 和 `buffer.unpack` 为 Rex 自有函数。
+
+读写函数使用小端序。写入整数时仅保留最低位，因此 `writeu8` 会将 256 存为 0。如需大端序数值，或在数值溢出时报错，请使用 `buffer.pack`。
+
+偏移量超出 buffer 范围会引发错误。`type(b)` 为 `"userdata"`，且即使字节内容相同，两个 buffer 也绝不相等。比较内容请使用 `buffer.tostring`。
+
+### `__mode`
+
+在表的元表中设置 `__mode` 可将其变为弱表。弱表不会阻止键或值被回收，适合用作缓存：
+
+```lua
+local cache = setmetatable({}, { __mode = "v" })
+```
+
+`"k"` 表示弱键，`"v"` 表示弱值，`"kv"` 表示键值均为弱引用。当没有其他引用指向某条目的键或值时，该条目会在之后某个时刻被移除，而非立即移除。调用 `collectgarbage()` 可立即清理这类条目。只有表、函数、协程和 buffer 等 userdata 会被回收；字符串、数字和布尔值会保留。
+
+Rex 从不调用 `__gc`，因此使用完文件或命令后请自行关闭或停止。

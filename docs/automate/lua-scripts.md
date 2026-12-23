@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/lua-scripts
-> 原文版本：a175bfca0244（抓取于 2026-12-08）
+> 原文版本：52cbe9928400（抓取于 2026-12-23）
 
 # Lua 脚本
 
@@ -43,7 +43,7 @@ rex do - < layout.lua                         # 标准输入
 rex do -s build ./layout.lua
 ```
 
-脚本拥有完整的 Lua 标准库，包括 `io` 和 `os`，并且 `require` 可以加载其他 Lua 文件。唯一的例外是 `io.popen` 和 `os.execute`。如需运行命令，请改用 [`rex.exec`](#运行命令)。
+脚本拥有完整的 Lua 标准库，包括 `io` 和 `os`，并且 `require` 可以加载其他 Lua 文件。唯一的例外是 `io.popen` 和 `os.execute`。如需运行命令，请改用 [`rex.exec`](#运行命令)。此外也提供了一些来自后续 Lua 版本的函数，例如 `utf8`。参见 [Lua 5.1 扩展](../reference/lua.md#lua-51-扩展)。
 
 脚本在 `rex` CLI 所在的本地执行，因此安全性和程序访问权限完全由运行环境决定。
 
@@ -267,7 +267,9 @@ local h = assert(rex.exec.start({ "make", "build" }, {
 local r = h:wait()
 ```
 
-命令的存活时间与启动它的脚本部分相同。当脚本顶层执行结束，或者处理程序或定时器返回时，Rex 会停止它启动的命令。若命令需要保持运行，可传入 `detach = true`。
+命令的存活时间与启动它的脚本部分相同。当处理程序或定时器返回时，Rex 会停止它启动的命令。在脚本顶层启动的命令会持续运行，直到整个脚本结束。若命令在那之后仍需要保持运行，请传入 `detach = true`。
+
+停止命令时，也会停止该命令启动的子程序（例如 `git fetch` 运行的 `ssh`）。
 
 若要观察命令的运行过程，可改在终端块中启动它，如[下文示例](#示例在分屏中运行测试)所示。
 
@@ -289,6 +291,92 @@ Rex 会在会话中创建一个终端，并在该终端内运行命令。命令�
 由于程序运行在终端中，其输出会作为一个字符串 `r.output` 返回，与终端显示的方式一致。在终端中按列打印内容的程序（例如 `ls`）仍然会按列打印。如需每行显示一个名称，请使用 `ls -1`。
 
 [Lua API 参考](../reference/lua.md#rexexecsessionargv-opts)列出了所有可用选项和字段。
+
+## 二进制数据
+
+`string.unpack` 可从二进制数据中读取数字和字符串。以下脚本返回 PNG 图片的尺寸：
+
+```lua
+-- png.lua
+local f = assert(io.open(rex.args.path, "rb"))
+local header = f:read(24)
+f:close()
+
+local width, height = string.unpack(">I4 I4", header, 17)
+return { width = width, height = height }
+```
+
+```
+$ rex do png.lua path=icon.png
+{"height":64,"width":64}
+```
+
+第一个参数是格式字符串，说明每个值的存储方式。此处 `>` 表示大端序，每个 `I4` 表示 4 字节的无符号整数。最后一个参数是起始位置。`string.pack` 执行相反操作，将值转换为二进制数据字符串。
+
+Lua 中的字符串不可变：每次修改都会生成副本。要原地高效地修改字节，请使用 buffer：
+
+```lua
+-- red.lua: write a red square as an image, 3 bytes a pixel
+local size  = 64
+local image = buffer.create(size * size * 3)   -- all 0
+for i = 0, #image - 1, 3 do
+  buffer.writeu8(image, i, 255)
+end
+
+local f = assert(io.open("red.ppm", "wb"))
+f:write(string.format("P6 %d %d 255\n", size, size))
+f:write(buffer.tostring(image))
+f:close()
+```
+
+buffer 中的偏移量从 0 开始计数。字符串和表中的位置从 1 开始计数，包括 `string.unpack` 接受的位置参数。
+
+[Lua API 参考](../reference/lua.md#lua-51-扩展)列出了所有格式选项和 buffer 函数。
+
+## 性能分析
+
+`rex.profile` 库可用于找出 Lua 脚本中的慢代码。启动性能分析、执行耗时操作，然后打印结果：
+
+```lua
+-- slow.lua
+local function strip(text)
+  local out = ""
+  for c in text:gmatch("%S") do
+    out = out .. c
+  end
+  return out
+end
+
+rex.profile.start()
+for i = 1, 20 do
+  strip(string.rep("make test ", 5000))
+end
+print(rex.profile.stop())
+```
+
+```
+$ rex do slow.lua
+3061 samples in 3.08 s, each for 1 ms
+ 92.6%   2836.0 ms  /Users/you/slow.lua:5
+  7.4%    225.0 ms  /Users/you/slow.lua:4
+```
+
+最慢的代码行排在最前面。此处是第 5 行，因为 `..` 每次都会为每个字符创建新字符串。改将每个字符放入表并在末尾使用 `table.concat` 拼接会快得多。
+
+对 Lua 或 Rex 函数的调用会计入调用它的那一行。等待耗时不计入（例如 `rex.sleep`、`rex.exec` 或服务端调用），因此以等待为主的脚本几乎没有采样数据。
+
+这些数值来自大约每毫秒检查一次当前执行行的采样，因此较小的数值不可靠。在比较接近的代码行之前，请至少对一秒的工作量进行分析。相邻代码行也可能被一起采样，因此也要一并查看慢行前后的代码。
+
+在包含处理程序或定时器的脚本中，请在定时器里停止性能分析。以下代码分析脚本在前 10 秒内的活动：
+
+```lua
+rex.profile.start()
+rex.after(10, function()
+  print(rex.profile.stop())
+end)
+```
+
+配置文件中同样可以使用 `rex.profile`（例如用于排查较慢的操作）。[Lua API 参考](../reference/lua.md#rexprofilestop)展示了如何在配置文件中记录结果，并列出了所有字段。
 
 ## 示例：在分屏中运行测试
 

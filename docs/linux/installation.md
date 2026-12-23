@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/linux/installation
-> 原文版本：57e8a326a3b1（抓取于 2026-12-12）
+> 原文版本：5e3a36788842（抓取于 2026-12-23）
 
 # 在 Linux 上安装
 
@@ -49,6 +49,12 @@ Alpine 软件包包含 Rex 的 musl 构建版本。由于 Rex 在运行时需要
 ## 安装
 
 **安装脚本（`install.sh`）**提供了一种便捷方式，可将 Rex 软件源添加至 apt、dnf、zypper、pacman 或 apk，并安装 `rex` 软件包，从而使更新能够随日常系统更新一同获取。再次运行该脚本可以升级 Rex，详见[升级](upgrading.md)。若要先行查看脚本将执行的操作，可在 `sh` 后添加 `-s -- --dry-run`。在 NixOS 以及其他未提供 Rex 软件源的发行版上，脚本会说明可选方案并退出。
+
+如果系统没有 `curl`（例如新安装的 Ubuntu 桌面版），可用 `wget` 运行安装脚本：
+
+```sh
+wget -qO- https://pkgs.superlogical.com/rex/install.sh | sh
+```
 
 | 选项 | 效果 |
 | --- | --- |
@@ -146,7 +152,7 @@ ssh -G example.com >/dev/null && echo ok
 
 ## Debian 与 Ubuntu
 
-Debian 和 Ubuntu 提供了一个同样名为 `rex` 的不相关软件包：(R)?ex（一个 Perl 自动化框架）。安装脚本和 **Debian** 标签页将 Rex 软件源的优先级固定高于该软件包，因此 apt 会安装 Rex，并在已安装 (R)?ex 的情况下将其替换。
+Debian 和 Ubuntu 提供了一个同样名为 `rex` 的不相关软件包：(R)?ex（一个 Perl 自动化框架）。安装脚本和 **Debian** 标签页将 Rex 软件源的优先级固定高于该软件包，因此 apt 会安装 Rex，并在已安装 (R)?ex 的情况下将其替换。该固定规则还会防止自动更新将 Rex 替换回 (R)?ex。
 
 如果 `rex -v` 输出 `(R)?ex`，说明机器本身的 apt preferences 优先级覆盖了固定设置。运行 `apt-cache policy rex` 查看生效的规则，修复后重新运行安装脚本。
 
