@@ -51,7 +51,9 @@ A client may send only `key`, `paste`, `mouse`, `wheel`, and `focus` events. Eve
 
 Whether a paste submits depends on the program. If the program has turned on bracketed paste, the text arrives wrapped in markers and its newlines stay part of the text. Otherwise each newline becomes a carriage return, which submits the line. To paste and submit in one step that works either way, call the terminal's `input` method through `block.method` with the args `{"parts": [{"paste": "echo hello"}, {"key": "enter"}]}`. A paste event followed by a key event takes two calls, and other input can land between them.
 
-The event goes straight to the block, so Lua key bindings never see it. To give key bindings the first chance at a key, use `client.key` instead.
+Lua functions bound to a key never see the event. To give them the first chance at a key, use `client.key` instead.
+
+A `key` event performs the block's action bound to the key, just as it does with `client.key`.
 
 On one connection, `block.event` calls run one at a time, in order with `client.key`, so the block receives events in the order you send them.
 
@@ -177,15 +179,19 @@ Without `block_id`, the key goes to the session's focused block. The server read
 
 On each connection, `client.key`, `client.action`, `block.event`, and the methods that change focus or the layout run one at a time, in the order they arrive. That keeps keys in the order you send them.
 
-The key goes first to the Lua functions bound to it in this client's scripts, then to those in the configuration file. If none of them takes the key, it goes to the block.
+If a person bound this exact key to an action of this type of block, such as `com.superlogical.fs.rename`, the key goes to the block at once and no Lua function sees it. Any other key goes first to the Lua functions bound to it in this client's scripts, then to those in the configuration file. If none of them takes the key, it goes to the block.
 
-Only a key bound to a Lua function reaches Lua, and only when it's pressed or repeating. Every other key goes straight to the block. `client.keymap` reports the bound keys as bindings for `client.key.forward`.
+A key that goes to the block performs the block's action bound to it. The server looks for bindings in this connection's last `client.keymap` request, this client's scripts, the configuration file, and the block's default keys. A block with a text field open can use the key as text instead.
+
+If the key calls a method of the block, the call waits for the method to return. If the method fails, the call fails with the same error.
+
+Only a key bound to a Lua function reaches Lua, and only when it's pressed or repeating. Every other key skips Lua. `client.keymap` reports the bound keys as bindings for `client.key.forward`.
 
 If no Lua function takes the key and the session has no focused block, the key goes nowhere. The call still succeeds, with `handled` set to false.
 
 To send a key sequence, wait until it's complete. Then send its last key as `key` and the keys before it in `prefix`, such as `["ctrl+b"]`. The server doesn't remember keys between requests.
 
-A key with a `prefix` reaches only the functions bound to that exact sequence. A key without one reaches only the functions bound to that key alone.
+A key with a `prefix` reaches only the functions bound to that exact sequence, and they always come before the block's own bindings. A key without one reaches only the functions bound to that key alone.
 
 If no function takes a key sequence, only `key` goes on to the block. The keys in `prefix` never do.
 
@@ -250,7 +256,7 @@ An empty request returns the bindings of the configuration file and this client'
 
 When `actions` isn't empty, the server adds its own actions before checking: those the configuration file defines with `rex.action`, every block method, and every block action. A binding to one of these is never reported as unknown.
 
-A binding with wrong arguments is kept, with a warning. A binding to a block method must pass arguments that match the method's input schema, and passing none counts as `{}`. A binding to a block action, or to a method with no input schema, must pass no arguments.
+A binding with wrong arguments is kept, with a warning. A binding to a block method must pass arguments that match the method's input schema, and passing none counts as `{}`. A binding to a block action, or to a method with no input schema, must pass no arguments. There is one exception: if a block action has the same name as its method, a binding with a `block_type` can pass arguments that match the method's input schema.
 
 A binding to an action from the configuration file must match the `args` schema the action declares, if it declares one. The client's own actions aren't checked, because the client checks their arguments itself.
 
@@ -263,6 +269,10 @@ A block method in `actions` has no `title`, and its `args` is its input schema. 
 To show a diagnostic next to the binding it's about, match its `action`, `key`, and `mode` to the binding's.
 
 A client can keep using a stored result while its request is unchanged and `config.instance_id` and `config.hash` both match. Call this method again after every `client.set_script` call, and after every `keymap_changed` event whose `hash` differs from the stored one.
+
+`config.hash` covers the actions and default keys of the server's block types as well as the configuration file. If a plugin changes them, for example by adding a block type, you receive a `keymap_changed` event.
+
+If a `keymap_changed` event arrives while you wait for a result, compare its `hash` with the result's `config.hash`. If they differ, the result may be out of date, so call this method again.
 
 ### `client.list`
 
@@ -441,7 +451,7 @@ The call fails with `bad_request` if `data_ref_id` or `subprotocol` is malformed
 
 ### `focus_history.reverse`
 
-Step back through the focus changes the calling principal made.
+The former name of server.focus_history.reverse, which new code should call instead. Both do the same thing.
 
 | Field | Required | Description |
 | --- | --- | --- |
@@ -575,11 +585,59 @@ If the file no longer exists, the reload removes the bindings, actions, and host
 
 `diagnostics` lists only problems in the file itself. A problem that depends on a client, such as a binding to an action that client doesn't have, is reported by `client.keymap` instead.
 
-After the load, every connected client receives a `keymap_changed` event with the new `generation` and `hash`. A client can keep its keymap if its last `client.keymap` result has the same `hash` and came from the same server process, that is, the same `instance_id`.
+After the load, every connected client receives a `keymap_changed` event with the new `generation` and `hash`. If the load starts, restarts, or stops any plugins, the event can take a few seconds. A client can keep its keymap if its last `client.keymap` result has the same `hash` and came from the same server process, that is, the same `instance_id`.
 
 If the reload changes the host list, such as by adding or removing a `rex.host` declaration, every connected client also receives a `hosts_changed` event.
 
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
+### `server.focus_history.reverse`
+
+Step back through the focus changes the calling principal made.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `session_id` |  | Only go back to a block in this session. The client must be attached to it. |
+| `not_session_id` |  | Only go back to a block in another session than this one. |
+| `window_id` |  | Only go back to a block in this window. |
+| `not_window_id` |  | Only go back to a block in another window than this one. |
+| `cursor` |  | The cursor from an earlier result, to keep stepping back from where that call stopped. Leave it out to start from where focus is now. |
+
+### `server.pairing.admit`
+
+Let a device open a client's data streams straight on the server that runs a block, without pairing it.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | Yes | The public key the device will connect with, such as nodekey:2de6…. Make a new key for each server. |
+| `session_id` |  | With block_id, a block that runs on another server. The call is passed on to that server. Leave both out to admit the device on this server, for the client in the request's forwarded_for. |
+| `block_id` |  | The block whose server should admit the device. Set it with session_id. |
+
+`device_id` is the public half of a key that the device makes for this purpose. Make a new key for each server you ask through.
+
+`session_id` and `block_id` name a block that runs on another server. The call is passed on to that server, which lets the device in and answers with its pairing `address`. The connection must be able to use the session, as for any session method.
+
+Keep `address` secret, and don't log it or save it. It holds keys that the other server keeps from strangers, as a pairing link does, though it has no token and can't be used to ask to pair.
+
+Dial `address` with the key, as for a server the device is paired with. The guest can open `/api/data` there and nothing else. It can present the tickets that `data.connect` gives the calling client for blocks on that server. A ticket for another client is refused.
+
+The other server drops a guest that has had no data stream connected for five minutes. Call again to come back. Calling again is always safe.
+
+After a reconnect that gave the client a new `client_id`, call again with the same key. The streams the guest opened under the old ID end at once.
+
+If the block runs on the server that was called, the call fails with `not_supported`. Open the block's data streams on the connection you have.
+
+Leave out `session_id` and `block_id` only when passing the call on for a client. The server that is called then admits the device itself, for the client in the frame's `forwarded_for`. Without a `forwarded_for` that call fails with `bad_request`. Set both members or neither.
+
+If the other server's pairing isn't running, the call starts it. That can take up to 30 seconds. If it can't come online, the call fails with `timeout` after 30 seconds, or sooner with `conflict`.
+
+If the key is already paired with the other server, or another caller admitted it, the call fails with `conflict`. Make a new key.
+
+If `device_id` is missing or isn't a device ID, the call fails with `bad_request`.
+
+If the other server can't pair devices, the call fails with `not_supported`. If its device policy turns pairing off, the call fails with `blocked_by_device_policy`.
+
+Whenever the call fails, open the stream on the connection you have, as before.
 
 ### `server.pairing.close`
 
@@ -713,7 +771,7 @@ Get the server's identity, session count, configuration, and Tailscale and pairi
 
 Two servers report the same `host_id` only when they see the same files, as two servers run by one user on one machine usually do. If the values differ, or either one is missing, assume the servers don't share files. The value means nothing else.
 
-`config` describes the last load of the configuration file. Its `generation` and `hash` match the `config` of a `client.keymap` result taken at the same moment.
+`config.generation` counts the loads of the configuration file. `config.hash` covers what the last load produced and the actions and default keys of the server's block types. Both match the `config` of a `client.keymap` result taken at the same moment.
 
 A client that saved a keymap can compare `config.hash` and `instance_id` with the values it saved. If either differs, call `client.keymap` again.
 

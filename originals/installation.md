@@ -6,8 +6,8 @@ canonical_url: https://www.superlogical.com/rex/docs/installation
 # Installation
 
 **Rex for macOS and iOS, and the Linux, FreeBSD and Windows server, are
-available to everyone. Rex for Windows is in alpha and available to testers
-who enroll. See Discord for enrollment instructions.**
+available to everyone. Rex for Windows is in beta and available to members of
+the Rex Discord.**
 
 We're working on a Rex client for Linux, which isn't available yet.
 

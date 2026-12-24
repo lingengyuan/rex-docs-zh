@@ -61,7 +61,7 @@ clients are:
 
 - **Rex for Mac.**
 - **Rex for iOS**, on iPhone and iPad.
-- **Rex for Windows**, in alpha.
+- **Rex for Windows**, in beta.
 - **The [`rex` CLI](https://www.superlogical.com/rex/docs/automate/cli.md)**, which scripts and agents use too.
 
 A client can connect to several servers at once, over a Unix socket on the
