@@ -1569,7 +1569,11 @@ Show what each key does, as the server resolves it. The server combines three la
 
 Without `--request`, this command sends no bindings or actions of its own. The output is then the config file's bindings alone, and a binding that names an action is not checked against any client's list of actions. Pass a client's own request to see the keymap that client receives. If that request sets server_actions, the output lists the same actions the client receives.
 
-Bindings are listed with the top of each key's stack first, which is the order a client tries them in. A binding in a mode is listed as the config file writes it, such as resize/left, and applies only while a client has that mode active. When there are modes, a table of them follows the bindings. The exit status is 1 if any problem is an error.
+Bindings are listed with the top of each key's stack first, which is the order a client tries them in. A binding in a mode is listed as the config file writes it, such as resize/left, and applies only while a client has that mode active. When there are modes, a table of them follows the bindings.
+
+A binding with a block type applies only while a block of that type has focus. It wins over any other binding of the same key, so these bindings are listed first. Their keys are the characters that you type, so G and g are different keys. The default keys of a block are not listed.
+
+The exit status is 1 if any problem is an error.
 
 | Flag | Description |
 | --- | --- |
