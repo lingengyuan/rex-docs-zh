@@ -1,9 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/installation
-> 原文版本：bc1d6412564a（抓取于 2026-12-04）
+> 原文版本：7624e65433b5（抓取于 2026-12-24）
 
 # 安装
 
-**Rex 的 macOS 和 iOS 应用，以及 Linux、FreeBSD 和 Windows 服务端，向所有人开放。Windows 版 Rex 处于 alpha 阶段，向已报名的测试者开放，报名方式见 Discord。**
+**Rex 的 macOS 和 iOS 应用，以及 Linux、FreeBSD 和 Windows 服务端，向所有人开放。Windows 版 Rex 处于 beta 阶段，向 Rex Discord 成员开放。**
 
 我们正在开发 Linux 版 Rex 客户端，目前尚未可用。
 

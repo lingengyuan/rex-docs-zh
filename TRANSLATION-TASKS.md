@@ -10,7 +10,7 @@
 
 ## What's Rex（1）
 
-- [x] `what-is-rex` — [原文](https://www.superlogical.com/rex/docs/what-is-rex) — 版本 `877a09a4868a`
+- [x] `what-is-rex` — [原文](https://www.superlogical.com/rex/docs/what-is-rex) — 版本 `c94e4bf150c2`
 
 ## Features（1）
 
@@ -41,8 +41,8 @@
 
 ## References（9）
 
-- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `0dc1d93d4cc5`
-- [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `4180467230df`
+- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `d9145c18c6cf`
+- [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `ffa9b853dc6d`
 - [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `8b6bfb4888ab`
 - [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `c0baa423bc43`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`

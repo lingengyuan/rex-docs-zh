@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/what-is-rex
-> 原文版本：877a09a4868a（抓取于 2026-12-04）
+> 原文版本：c94e4bf150c2（抓取于 2026-12-24）
 
 # Rex 是什么
 
@@ -31,7 +31,7 @@ Rex 由两部分组成。
 
 - **Rex for Mac**。
 - **Rex for iOS**，用于 iPhone 和 iPad。
-- **Rex for Windows**，目前处于 Alpha 测试阶段。
+- **Rex for Windows**，目前处于 Beta 测试阶段。
 - **[`rex` CLI](automate/cli.md)**，脚本和智能体也会使用它。
 
 一个客户端可以同时连接多个服务端，连接方式可以是同一台机器上的 Unix 套接字、SSH 或 Tailscale。详见[远程访问](linux/remote-access.md)。终端保存在服务端上，所以你可以关闭一个应用，在另一台设备上打开另一个应用，一切都在你离开时的位置。
