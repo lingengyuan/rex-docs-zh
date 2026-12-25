@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：ffa9b853dc6d（抓取于 2026-12-24）
+> 原文版本：2c1104df36fe（抓取于 2026-12-25）
 
 # 服务端 API
 
@@ -110,7 +110,7 @@
 | 字段 | 必需 | 说明 |
 | --- | --- | --- |
 | `action` | 是 | 操作的全名，如 dev_layout 或 com.superlogical.terminal.reset。client.keymap 列出了这些名称。 |
-| `args` |  | 操作的参数，以 JSON 对象形式传入。若无参数请省略，对于创建者声明的操作始终省略。 |
+| `args` |  | 操作的参数，以 JSON 对象形式传入。若无参数请省略，对于创建者声明的操作始终省略。省略时，块操作可以向用户请求其所需的参数。 |
 | `origin` |  | 请求的来源：key、palette 或 api（默认）。操作将其读取为 ctx.origin。其他值均视为 api，但 script 会导致调用失败并返回 bad_request。 |
 | `session_id` |  | 操作所应用到的会话。对于块操作为必填项。配置文件操作可以省略，此时没有默认会话。 |
 | `block_id` |  | 操作所应用到的块。默认为会话的当前焦点块，除非设置了 server。需要指定 session_id。 |
@@ -119,7 +119,11 @@
 
 `action` 决定运行的内容。不带点的名称（如 `dev_layout`）是由配置文件通过 `rex.action` 定义的操作。带点的名称（如 `com.superlogical.terminal.reset`）是以其创建者命名的块操作或方法。`client.keymap` 在 `actions` 中列出了所有名称。
 
-块操作（如 `com.superlogical.terminal.reset`）具有固定参数，因此带有 `args` 的请求会失败并返回 `bad_request`。块方法（如 `com.superlogical.terminal.write`）从 `args` 中获取其参数。
+块方法（如 `com.superlogical.terminal.write`）从 `args` 中获取其参数。与其方法同名的操作（如 `com.superlogical.fs.rename`）也是如此。
+
+其他任何块操作均具有固定参数，因此传入参数的请求会失败并返回 `bad_request`。方法不接受参数的操作（如 `com.superlogical.terminal.reset`）同样如此。
+
+如果针对块操作的请求省略了该操作所需的参数，块可以向用户请求这些参数。例如，`com.superlogical.fs.rename` 会打开一个文本输入框供输入新名称。响应不会等待用户的回答。若希望改为返回错误，请使用 `block.method`。
 
 若 `args` 不是对象，调用失败并返回 `bad_request`。`null` 视为省略。
 

@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：d9145c18c6cf（抓取于 2026-12-24）
+> 原文版本：df609886221a（抓取于 2026-12-25）
 
 # CLI 命令
 
@@ -135,7 +135,7 @@ rex split -- htop
 
 - 客户端提供的操作。此类名称带有一个点。使用 `-C` 标志（或 REX_CLIENT）指定目标客户端。
 
-- 块操作或方法。此类名称以块创建者名称开头，如 com.superlogical.terminal.reset。运行 “rex actions” 可列出它们。
+- 块操作或方法。此类名称以块创建者名称开头，如 com.superlogical.terminal.reset。运行 “rex actions” 可列出它们。如果你在运行操作时未提供所需的参数，块可能会在其窗格中请求你输入。
 
 - Lua 脚本，提供其路径即可。（也可使用 - 从标准输入读取脚本，或使用 `-e` 直接传入代码。）
 
