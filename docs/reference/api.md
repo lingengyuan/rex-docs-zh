@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：2c1104df36fe（抓取于 2026-12-25）
+> 原文版本：49ba3a7f9e8a（抓取于 2026-12-26）
 
 # 服务端 API
 
@@ -110,7 +110,7 @@
 | 字段 | 必需 | 说明 |
 | --- | --- | --- |
 | `action` | 是 | 操作的全名，如 dev_layout 或 com.superlogical.terminal.reset。client.keymap 列出了这些名称。 |
-| `args` |  | 操作的参数，以 JSON 对象形式传入。若无参数请省略，对于创建者声明的操作始终省略。省略时，块操作可以向用户请求其所需的参数。 |
+| `args` |  | 操作的参数，以 JSON 对象形式传入。若无参数请省略，对于具有固定参数的块操作始终省略。若缺少块操作所需的参数，块可以向用户请求这些参数。 |
 | `origin` |  | 请求的来源：key、palette 或 api（默认）。操作将其读取为 ctx.origin。其他值均视为 api，但 script 会导致调用失败并返回 bad_request。 |
 | `session_id` |  | 操作所应用到的会话。对于块操作为必填项。配置文件操作可以省略，此时没有默认会话。 |
 | `block_id` |  | 操作所应用到的块。默认为会话的当前焦点块，除非设置了 server。需要指定 session_id。 |
@@ -119,9 +119,9 @@
 
 `action` 决定运行的内容。不带点的名称（如 `dev_layout`）是由配置文件通过 `rex.action` 定义的操作。带点的名称（如 `com.superlogical.terminal.reset`）是以其创建者命名的块操作或方法。`client.keymap` 在 `actions` 中列出了所有名称。
 
-块方法（如 `com.superlogical.terminal.write`）从 `args` 中获取其参数。与其方法同名的操作（如 `com.superlogical.fs.rename`）也是如此。
+块方法（如 `com.superlogical.terminal.write`）从 `args` 中获取其参数。自身不带参数的操作（如 `com.superlogical.fs.rename`）也是如此。
 
-其他任何块操作均具有固定参数，因此传入参数的请求会失败并返回 `bad_request`。方法不接受参数的操作（如 `com.superlogical.terminal.reset`）同样如此。
+如果块操作具有固定参数，传入其他参数的请求会失败并返回 `bad_request`。请改用其方法的名称。如果请求向方法不接受参数的操作（如 `com.superlogical.terminal.reset`）传入参数，同样会失败。
 
 如果针对块操作的请求省略了该操作所需的参数，块可以向用户请求这些参数。例如，`com.superlogical.fs.rename` 会打开一个文本输入框供输入新名称。响应不会等待用户的回答。若希望改为返回错误，请使用 `block.method`。
 
@@ -344,9 +344,13 @@
 
 `client_perform_requested` 事件请求当前客户端为另一个客户端的 `client.perform` 请求执行其自身的操作之一。以相同方式进行应答。`result` 为操作返回的内容，或者为 `null`。
 
-`client_prompt_requested` 事件请求当前客户端向使用它的用户提出一个问题，以响应调用了 `rex.ui` 的操作。待用户回答后进行应答：输入文本时将 `result` 设为 `{"text": "..."}`，选择项目时设为 `{"ids": ["..."]}`，若用户关闭了提示则设为 `{"cancelled": true}`。若发送提示不接受的结果（例如未提供的 ID），会返回 `bad_request` 并使提示继续处于等待状态。若无法显示提示，请将 `error.code` 设为 `not_supported`。
+`client_prompt_requested` 事件请求当前客户端向使用它的用户提出一个问题，以响应调用了 `rex.ui` 的操作或调用了 `session.prompt` 的块。待用户回答后进行应答：输入文本时将 `result` 设为 `{"text": "..."}`，选择项目时设为 `{"ids": ["..."]}`，若用户关闭了提示则设为 `{"cancelled": true}`。若发送提示不接受的结果（例如未提供的 ID），会返回 `bad_request` 并使提示继续处于等待状态。若无法显示提示，请将 `error.code` 设为 `not_supported`。
 
-服务端会将提示发送给每个能够显示它的已连接应用，因此同一提示可能会在多个设备上同时打开。首个回答会在所有设备上结束该提示，取消操作亦然。随后，其他所有应用都会收到一条带有各自 `call_id` 的 `client_prompt_ended` 事件。无论该事件的 `reason` 为何，都应关闭提示。此后发出的应答会失败并返回 `not_found`。
+在某个提示打开期间，可能会收到另一个 `client_prompt_requested` 事件。可以同时显示两个提示、保留新提示直到第一个关闭，或将新提示的回复设为 `error.code` 为 `conflict`。如果没有其他应用可以应答，脚本或块会收到应用正忙的通知。不要为了腾出空间而关闭已打开的提示。
+
+带有 `block_id` 的提示来自块，源于用户在该客户端的此块中执行了某项操作。其他客户端不会收到该提示。你可以决定显示位置，例如在块旁边、在块的窗口中或覆盖整个应用。如果你未显示该块，可以回复 `not_supported`。
+
+服务端会将不带 `block_id` 的提示发送给每个能够显示它的已连接应用，因此同一提示可能会在多个设备上同时打开。首个回答会在所有设备上结束该提示，取消操作亦然。随后，其他所有应用都会收到一条带有各自 `call_id` 的 `client_prompt_ended` 事件。无论该事件的 `reason` 为何，都应关闭提示。此后发出的应答会失败并返回 `not_found`。
 
 同时设置了 `result` 和 `error`，或两者均未设置的回复会失败并返回 `bad_request`。对于没有结果的调用，发送 `"result": null`。
 
@@ -988,6 +992,22 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 
 若调用失败，请在重试之前关闭当前连接并打开新连接。初始配置中的部分操作可能已经生效。
 
+### `session.cancel_prompt`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+仅限块调用：关闭调用方块当前打开的提示。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `session_id` | 是 | 要操作的会话。 |
+
+只有块可以通过其自身的会话调用此方法。来自客户端的调用会失败并返回 `bad_request`。块可以省略 `session_id`。
+
+客户端会收到 `client_prompt_ended` 事件，且块的 `session.prompt` 调用会返回原因 `cancelled`。
+
+提示结束后调用即返回。如果该块没有打开的提示，此调用不执行任何操作。
+
 ### `session.close_layer`
 
 关闭浮动层及其中包含的每个块。
@@ -1589,6 +1609,38 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 
 若 `block_ids` 中的任何 ID 不是会话中的块，调用失败并返回 `bad_request`，且不做任何更改。
 
+### `session.prompt`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+仅限块调用：在使用某个客户端的应用中向用户提出问题，并等待回答。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `session_id` | 是 | 要操作的会话。 |
+| `client_id` | 是 | 要询问的客户端。它必须是已附着到该会话，并且曾向该块发送过事件或方法调用的应用。 |
+| `action` |  | 发起询问的块操作短名称，例如 rename。客户端会收到完整名称。如果询问不是来自某个操作，请省略。如果块的类型没有该名称，调用会失败并返回 bad_request。 |
+| `timeout_ms` |  | 等待回答的时间，单位为毫秒。默认为 300000（5 分钟）。超过 3600000（1 小时）的时间会被降低为 1 小时。 |
+| `prompt` | 是 | 要提出的问题。最多可列出 2000 个条目，序列化为 JSON 后最大为 512 KiB。 |
+
+只有块可以通过其自身的会话调用此方法。来自客户端的调用会失败并返回 `bad_request`。块可以省略 `session_id`。
+
+只会询问 `client_id` 指定的客户端。该客户端会收到带有该块 `session_id` 和 `block_id` 的 `client_prompt_requested` 事件。
+
+对于输入的文本，结果包含 `text`；对于选中的条目，结果包含 `ids`；如果没有回答，则包含 `reason`。可能的原因有 `cancelled`、`timeout`、`no_client`、`unsupported`、`busy` 和 `failed`。当原因为 `failed` 时，`detail` 会说明出错原因。
+
+客户端必须已连接并附着到该会话，且曾向该块发送过事件或方法调用。否则原因为 `no_client`。如果客户端不是应用，或版本过旧无法显示提示，原因为 `unsupported`。
+
+`busy` 表示该客户端当前已在显示另一个提示。服务端不会重新询问，但块可以重试。
+
+`action` 是该块某个操作的短名称。客户端会收到 `client.keymap` 中列出的完整名称。如果块的类型没有该名称，调用会失败并返回 `bad_request`。
+
+用户回答后调用即返回，这可能需要几分钟。`timeout_ms` 默认为 300000（5 分钟）。超过 1 小时的超时时间会被降低为 1 小时。
+
+每个块同一时间只能打开一个提示。第二次调用会失败并返回 `conflict`，已打开的提示保持打开状态。
+
+如果块关闭、其窗口移至其他会话，或客户端从会话分离，该提示都会结束。
+
 ### `session.raise_layer`
 
 将浮动层前移至顶层，或移至另一个浮动层的正上方。
@@ -1765,7 +1817,7 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 
 通过原会话在窗口的块上打开的数据流会结束。请通过目标会话重新打开它们。
 
-如果调用方客户端已附着到目标会话，则会成为这些块的所有者。否则在有客户端认领之前，这些块没有所有者。
+如果调用方客户端已附着到目标会话，则会成为这些块的所有者，并为每个块发送 `reason` 设为 `move` 的 `block_owner_changed` 事件。否则在有客户端认领之前，这些块没有所有者。
 
 已在终端中运行的程序仍会保留其启动时的 `REX_SESSION` 值，即指向窗口原本所在的会话。
 

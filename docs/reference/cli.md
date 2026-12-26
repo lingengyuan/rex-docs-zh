@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：df609886221a（抓取于 2026-12-25）
+> 原文版本：eaafab46cdae（抓取于 2026-12-26）
 
 # CLI 命令
 
@@ -835,7 +835,15 @@ rex block new --host studio com.example.notes.page
 
 检查块。
 
-显示块的详细信息，包括它拥有的方法。
+显示块的详细信息，包括它的操作和方法。
+
+操作是指你可以在块中执行的动作。操作列表包含以下列：
+
+  ACTION  按类别分组的操作标题   KEYS    执行该操作的按键，包含 init.lua 中的更改   NAME    与 rex.bind 和 `rex do` 配合使用的名称，           后跟按键传入的参数（如有）   STATE   已开启的设置显示 "on"，已禁用的操作显示原因，           或显示 "does not apply now"
+
+如果没有可显示的内容，Rex 会省略 STATE 列。某些块（例如终端）不报告状态。
+
+要调用其中的某个方法，请使用 `rex block call`。
 
 若省略 BLOCK，当 REX_BLOCK 指定了一个活跃块时，Rex 将使用该块；否则使用默认窗口中获得焦点的块。
 
@@ -1231,6 +1239,10 @@ echo '{"label":"x"}' | rex api call session.create -
 列出客户端或服务端提供的操作。
 
 指定 `-C` 或 REX_CLIENT 时，将列出该客户端向服务端最新报告的操作。否则列出服务端提供的操作：由 init.lua 通过 rex.action 定义的操作，紧随其后是每种块类型的操作。按键绑定可以指定任一列表中的任意操作。
+
+KEYS 列列出执行每个操作的按键，包括 init.lua 中的更改。如果按键传递了参数，这些参数会跟在按键后面。块操作的按键仅在该类型的块获得焦点时生效。
+
+使用 `-C` 时没有 KEYS 列，因为服务端不会报告客户端使用了哪些按键。要查看 init.lua 绑定的按键，请使用 `rex keymap`。
 
 ARGS 列列出每个操作的参数。带有 ? 的参数为可选参数。
 
