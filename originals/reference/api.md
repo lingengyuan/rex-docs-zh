@@ -599,6 +599,30 @@ If the reload changes the host list, such as by adding or removing a `rex.host` 
 
 The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
 
+### `server.diagnostics`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+Report the resources that the server uses, such as memory, and how many sessions, blocks and clients it has.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `include` |  | Extra sections to collect: terminals, malloc, sessions, clients, goroutines, runtime_metrics. Unknown names are ignored. |
+| `top` |  | The maximum number of entries in each list. 0 means 20, and a value above 100 counts as 100. |
+| `collect` |  | Collect garbage and release free memory before measuring. |
+
+Only a caller that is connected through the server's Unix socket or named pipe and runs as the same user as the server may call it. Every other caller gets an error with status 403.
+
+Without arguments, the answer is small and cheap to collect on a server of any size. Each section that `include` lists takes more work. To collect `terminals`, the server pauses the output of each terminal for a moment, one terminal at a time. It does not wake suspended terminals.
+
+A missing member is unknown, unless its description says that it is left out when it is 0. A section that you asked for is missing if the server does not know it or cannot supply it.
+
+To see how much memory the server uses, read `process.memory_bytes`. Platforms measure it in different ways, so compare two values only if they have the same `memory_kind`.
+
+To compare two measurements, set `collect` to true for both. The server then collects garbage and releases free memory first. Otherwise, the numbers include garbage that has not been collected yet.
+
+The server accepts this method only over its local Unix socket, or its named pipe on Windows. Over any other connection, such as TCP or Tailscale, the call fails with status 403.
+
 ### `server.focus_history.reverse`
 
 Step back through the focus changes the calling principal made.
