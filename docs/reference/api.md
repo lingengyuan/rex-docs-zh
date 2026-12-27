@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/api
-> 原文版本：49ba3a7f9e8a（抓取于 2026-12-26）
+> 原文版本：1a2db0e79160（抓取于 2026-12-27）
 
 # 服务端 API
 
@@ -596,6 +596,30 @@ macOS 根据其认定对进程负责的应用程序来决定隐私权限。服�
 加载完成后，每个已连接的客户端都会收到带有新 `generation` 和 `hash` 的 `keymap_changed` 事件。如果本次加载启动、重启或停止了任何插件，该事件可能需要几秒钟才能送达。若客户端上一次 `client.keymap` 结果具有相同的 `hash` 且来自同一个服务端进程（即相同的 `instance_id`），客户端可以保留其快捷键映射。
 
 若重新加载改变了主机列表（如添加或删除了 `rex.host` 声明），每个已连接的客户端还会收到 `hosts_changed` 事件。
+
+服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
+
+### `server.diagnostics`
+
+<div class="api-tags"><span class="api-tag channel">Snapshot</span></div>
+
+报告服务端使用的资源（如内存），以及会话、块和客户端的数量。
+
+| 字段 | 必需 | 说明 |
+| --- | --- | --- |
+| `include` |  | 额外收集的部分：terminals、malloc、sessions、clients、goroutines、runtime_metrics。未知名称会被忽略。 |
+| `top` |  | 每个列表中的最大条目数。0 表示 20，大于 100 的值按 100 计算。 |
+| `collect` |  | 测量前先执行垃圾回收并释放空闲内存。 |
+
+只有通过服务端的 Unix 套接字或命名管道连接、且以服务端同一用户运行的调用方可以调用此方法。其他调用方均会收到 HTTP 状态码 403 错误。
+
+不传参数时，无论服务端规模大小，返回值都很小且收集开销极低。`include` 列出的每个部分都需要更多开销。收集 `terminals` 时，服务端会逐个短暂停顿每个终端的输出，但不会唤醒已挂起的终端。
+
+除非字段说明中写明值为 0 时省略，否则缺失的成员表示未知。若服务端无法识别或无法提供所请求的部分，该部分会缺失。
+
+查看服务端内存用量时，请读取 `process.memory_bytes`。不同平台的统计方式不同，仅当两个值的 `memory_kind` 相同时才能对比。
+
+对比两次测量结果时，请在两次调用中都将 `collect` 设为 `true`。服务端会先执行垃圾回收并释放空闲内存，否则数值会包含尚未回收的垃圾。
 
 服务端仅在其本地 Unix 套接字（或 Windows 上的命名管道）上接受此方法。在任何其他连接（如 TCP 或 Tailscale）上，调用失败并返回 HTTP 状态码 403。
 

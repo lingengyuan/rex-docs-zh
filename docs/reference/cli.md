@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：eaafab46cdae（抓取于 2026-12-26）
+> 原文版本：fb9280f3af36（抓取于 2026-12-27）
 
 # CLI 命令
 
@@ -1347,6 +1347,7 @@ Ctrl+C、SIGTERM 和 `rex server stop` 会在服务端保存其会话后将其�
 | 选项 | 说明 |
 | --- | --- |
 | `--json` | 将服务端信息以 JSON 格式输出。 |
+| `--diagnostics` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 同时显示服务端的内存、队列，以及块和客户端数量。 |
 
 ### `rex server device-policy`
 
