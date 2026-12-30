@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：fb9280f3af36（抓取于 2026-12-27）
+> 原文版本：a353854866be（抓取于 2026-12-30）
 
 # CLI 命令
 
@@ -1968,11 +1968,13 @@ Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一�
 | `--dry-run` | 报告将要进行的更改而不进行任何更改。 |
 | `--json` | 将结果以 JSON 格式打印。 |
 
-### `rex skill show`
+### `rex skill show [AREA]`
 
 打印 Rex Skill 提供给 Agent 的指南。
 
 安装了该 Skill 的 Agent 可以通过 Skill 直接读取该指南。未安装该 Skill 的 Agent 可以运行此命令读取同一指南。
+
+传入一个领域（例如 hosts），可仅打印指南中的对应部分。可选领域包括 run、blocks、clients、hosts、forward、files、api 和 events。
 
 ### `rex microphone`
 
