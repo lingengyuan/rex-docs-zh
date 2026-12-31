@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-actions
-> 原文版本：8b6bfb4888ab（抓取于 2026-12-23）
+> 原文版本：c9b5363b3315（抓取于 2026-12-31）
 
 # Mac 操作
 
@@ -36,7 +36,7 @@ rex.bind("cmd+k", "client.scroll.lines", { count = -1 })
 | <span id="action-client-version-copy" data-entry="Copy Version Info"></span>Copy Version Info（复制版本信息） 将应用和服务端版本复制到剪贴板。 | `client.version.copy` <span hidden>version build number copy clipboard about app server release</span> |  |
 | <span id="action-client-debug-copy" data-entry="Copy Debug Info"></span>Copy Debug Info（复制调试信息） 将应用、系统、服务端和主机状态报告复制到剪贴板。 | `client.debug.copy` <span hidden>debug debugging info report copy clipboard diagnostics troubleshoot support bug commit build environment</span> |  |
 | <span id="action-client-pair-device" data-entry="Pair Device with QR Code…"></span>Pair Device with QR Code…（通过二维码配对设备…） | `client.pair_device` <span hidden>pair device qr code scan iphone ipad ios mobile tailscale connect link</span> |  |
-| <span id="action-client-update-accept" data-entry="Install Update"></span>Install Update（安装更新） 菜单中会显示当前更新自身的标题；此处为静态回退文案。 | `client.update.accept` <span hidden>update install retry app application version upgrade sparkle</span> |  <span hidden>默认快捷键：</span>`shift+cmd+u` |
+| <span id="action-client-update-accept" data-entry="Install Update"></span>Install Update（安装更新） 安装可用的 Rex 更新。 | `client.update.accept` <span hidden>update install retry app application version upgrade sparkle</span> |  <span hidden>默认快捷键：</span>`shift+cmd+u` |
 | <span id="action-client-update-accept-when-idle" data-entry="Relaunch when Idle"></span>Relaunch when Idle（空闲时重启） 在 Rex 窗口移出视野后重启并进入已下载的更新。 | `client.update.accept_when_idle` <span hidden>update install relaunch restart idle later automatic</span> |  <span hidden>默认快捷键：</span>`alt+shift+cmd+u` |
 | <span id="action-client-update-check" data-entry="Check for Updates in Background"></span>Check for Updates in Background（后台检查更新） 在后台静默检查 Rex 更新并返回检查结果。 | `client.update.check` <span hidden>update check background quiet silent app application version sparkle</span> |  |
 | <span id="action-client-update-status" data-entry="Report Update Status"></span>Report Update Status（报告更新状态） 返回正在运行的版本、更新设置以及更新程序的状态。 | `client.update.status` <span hidden>update status version build channel feed state report sparkle</span> |  |

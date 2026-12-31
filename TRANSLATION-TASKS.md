@@ -41,10 +41,10 @@
 
 ## References（9）
 
-- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `a353854866be`
+- [x] `reference/cli` — [原文](https://www.superlogical.com/rex/docs/reference/cli) — 版本 `0c8103cf1b9e`
 - [x] `reference/api` — [原文](https://www.superlogical.com/rex/docs/reference/api) — 版本 `1a2db0e79160`
-- [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `8b6bfb4888ab`
-- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `c0baa423bc43`
+- [x] `reference/mac-actions` — [原文](https://www.superlogical.com/rex/docs/reference/mac-actions) — 版本 `c9b5363b3315`
+- [x] `reference/mac-settings` — [原文](https://www.superlogical.com/rex/docs/reference/mac-settings) — 版本 `a11915897853`
 - [x] `reference/ios-actions` — [原文](https://www.superlogical.com/rex/docs/reference/ios-actions) — 版本 `74f1a4045df6`
 - [x] `reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/reference/ios-settings) — 版本 `8feb904ad312`
 - [x] `reference/lua` — [原文](https://www.superlogical.com/rex/docs/reference/lua) — 版本 `d4a34fd0fe18`

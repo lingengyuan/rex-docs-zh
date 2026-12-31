@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/cli
-> 原文版本：a353854866be（抓取于 2026-12-30）
+> 原文版本：0c8103cf1b9e（抓取于 2026-12-31）
 
 # CLI 命令
 
@@ -1970,11 +1970,15 @@ Skill 会存放在每个 Agent 的 skill 目录中。部分 Agent 共享同一�
 
 ### `rex skill show [AREA]`
 
-打印 Rex Skill 提供给 Agent 的指南。
+打印 Rex 提供给 Agent 的 Skill。
 
-安装了该 Skill 的 Agent 可以通过 Skill 直接读取该指南。未安装该 Skill 的 Agent 可以运行此命令读取同一指南。
+安装了该 Skill 的 Agent 已经知道如何读取它。未安装该 Skill 的 Agent 可以运行此命令读取同一 Skill。
 
-传入一个领域（例如 hosts），可仅打印指南中的对应部分。可选领域包括 run、blocks、clients、hosts、forward、files、api 和 events。
+不传入领域时，打印目录，其中包含各项任务的规则，并列出各个领域及其覆盖的请求。每个 Agent 都会读取该目录。传入一个领域（例如 hosts），可仅打印 Skill 中的对应部分。可选领域包括 run、blocks、clients、hosts、forward、files、api 和 events。
+
+| 标志 | 说明 |
+| --- | --- |
+| `--full` <span class="row-tags"><span class="api-tag channel">[Snapshot](../linux/installation.md#发布通道)</span></span> | 打印完整的 Skill：先是目录，然后是每个领域。 |
 
 ### `rex microphone`
 

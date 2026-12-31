@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：c0baa423bc43（抓取于 2026-12-23）
+> 原文版本：a11915897853（抓取于 2026-12-31）
 
 # Mac 设置
 
@@ -67,7 +67,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-rex-server-server-status" data-entry="Server status"></span>Server status（服务端状态） | 查看本地服务端是否正在运行以及运行了多长时间，其信息浮层中提供了版本与 API 详情。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>health, running, stopped, preparing server, failed, error, source checkout, server details, server version, api revision, uptime, running time, how long, started, duration</span> |
-| <span id="setting-rex-server-compatibility" data-entry="Compatibility"></span>Compatibility（兼容性） | 当检测到更新、兼容性问题或待应用的设置变更时，查看差异并在适当时机更新或重启服务端。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>incompatible server, restart recommended, update `rex app`, restart server, upgrade server, newer server, available version, restart required, new features, apply settings, use bundled server, older app, backward compatible, a newer server is available, updating is optional, optional update, new API features are available, newer API features, unavailable features, server settings have changed, cannot connect to this server, this server requires a newer `rex app`, server and app are incompatible, reconnect, server compatibility, pending changes, update server, restart using included server, restart from source</span> |
+| <span id="setting-rex-server-compatibility" data-entry="Compatibility"></span>Compatibility（兼容性） | 查看服务端何时需要更新或重启。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>incompatible server, restart recommended, update `rex app`, restart server, upgrade server, newer server, available version, restart required, new features, apply settings, use bundled server, older app, backward compatible, a newer server is available, updating is optional, optional update, new API features are available, newer API features, unavailable features, server settings have changed, cannot connect to this server, this server requires a newer `rex app`, server and app are incompatible, reconnect, server compatibility, compatibility issue, pending changes, update server, restart using included server, restart from source</span> |
 
 ### 从其他设备配对（Pair from Another Device）
 查看服务进度、复制地址或配对其他设备。位于“设置”>“服务端”>“Pair from Another Device”。 <span hidden>tailnet, https, endpoint, connectivity, remote address</span>
@@ -391,7 +391,7 @@
 | <span id="setting-cursor-rounded-corners" data-entry="Rounded corners"></span>Rounded corners（圆角） | 将光标的边角圆滑处理，类似 macOS 文本光标。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>round, rounded cursor, corner radius, capsule, pill, soft, insertion point, square</span> |
 | <span id="setting-cursor-smooth-movement" data-entry="Smooth movement"></span>Smooth movement（平滑移动） | 让光标在单元格之间平滑滑动，而不是直接跳转。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>animate, animation, glide, slide, smooth caret, motion, ease, cursor movement, jump</span> |
 | <span id="setting-cursor-force-style" data-entry="Force style"></span>Force style（强制光标样式） | 忽略程序更改光标形状的请求。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>override, application, ignore, shape</span> |
-| <span id="setting-cursor-cursor-shaders" data-entry="Cursor shaders"></span>Cursor shaders（光标着色器） | 在 Cursor shader 菜单中选择着色器以开启光标着色器，或选择 Off 以关闭。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor trail, cursor effect, cursor animation, smear, glow, ghostty shader, custom-shader, shadertoy, on, off</span> |
+| <span id="setting-cursor-cursor-shaders" data-entry="Cursor shaders"></span>Cursor shaders（光标着色器） | 选择光标着色器。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>cursor trail, cursor effect, cursor animation, smear, glow, ghostty shader, custom-shader, shadertoy, on, off</span> |
 | <span id="setting-cursor-cursor-shader" data-entry="Cursor shader"></span>Cursor shader（光标着色器） | 选择在终端光标后方绘制的拖尾效果（如 Warp、Comet 或 Blaze），或选择 Off。<span hidden>In Settings &gt; Terminal &gt; Cursor.</span> <span hidden>shader, trail style, effect, warp, sweep, comet, blaze, tapered, rainbow, gradient, frozen, off, none</span> |
 
 ### 键盘（Keyboard）
@@ -434,7 +434,7 @@
 | --- | --- |
 | <span id="setting-permissions-clipboard-read-access" data-entry="Clipboard read access"></span>Clipboard read access（剪贴板读取权限） | 选择是否允许焦点窗格中的程序读取剪贴板文本。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>OSC 52, osc52, paste, Neovim, nvim, remote, permission, ask, allow, deny</span> |
 | <span id="setting-permissions-links-that-open-apps" data-entry="Links that open apps"></span>Links that open apps（打开应用的链接） | 打开如 `ssh://` 等会启动其他应用的链接时：打开前询问、始终打开或从不打开。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>ask, ask first, ask before opening, always open, never open, confirm, confirmation, prompt, allow, block, vscode, ssh, custom scheme, launch app, open app</span> |
-| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） | 当通过“始终打开”添加条目后，检查并移除你此前选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
+| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） | 查看并移除无需询问即可始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
 
 ### 集成路径浏览器（Integrated Path Browser）
 选择“插入路径”在光标处输入路径时列出的内容。位于“设置”>“终端”>“Integrated Path Browser”。 <span hidden>insert path, path browser, file picker, path picker, paths, files, folders, autocomplete, completion</span>
