@@ -1,9 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/ios-actions
-> 原文版本：74f1a4045df6（抓取于 2026-12-11）
+> 原文版本：aa84c791e29b（抓取于 2027-01-01）
 
 # iOS 操作
 
-本页列出 Rex for iOS 命令面板中的所有操作。可以使用操作名称并通过 `rex do` 运行。
+本页列出 Rex for iOS 1.0.4 命令面板中的所有操作。可以使用操作名称并通过 `rex do` 运行。
 
 带参数的操作会在其所在行列出参数。通过 `rex do` 以 `key=value` 对的形式传入。
 

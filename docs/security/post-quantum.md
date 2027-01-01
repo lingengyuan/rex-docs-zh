@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/security/post-quantum
-> 原文版本：19495074e278（抓取于 2026-12-17）
+> 原文版本：3914fa0bb34c（抓取于 2027-01-01）
 
 # 后量子密码（PQC）
 
@@ -80,7 +80,7 @@ Rex 支持的包管理器均尚不支持验证第三方软件源的后量子签�
 | 签名对象 | 签名方式 | 密钥 |
 | --- | --- | --- |
 | apt、rpm 和 pacman 软件包 | OpenPGP | RSA-4096 |
-| Alpine 软件包与 FreeBSD 软件目录 | apk 和 pkg 各自的 RSA 签名（基于 SHA-256） | RSA-4096 |
+| Alpine 软件包与 FreeBSD 软件目录 | apk 和 pkg 各自的 RSA 签名 | RSA-4096 |
 | Rex Windows 客户端 | Authenticode，通过 Azure Artifact Signing | Microsoft 密钥 |
 | Rex Mac 客户端与 macOS 服务端二进制文件 | Developer ID 与公证（notarization） | Apple 密钥 |
 | Rex Mac 客户端更新 | Sparkle 的 Ed25519 签名，配合代码签名检查 | Ed25519 |
@@ -89,15 +89,15 @@ Rex 支持的包管理器均尚不支持验证第三方软件源的后量子签�
 
 ## 验证密钥
 
-你可以将系统信任的 Rex 密钥与下方指纹核对。Rex 的软件包会在这些位置保持密钥更新，详见[软件包内容](../linux/installation.md#软件包内容)。
+你可以将系统信任的 Rex 密钥与下方指纹核对。[安装脚本](../linux/installation.md)会将密钥保存在以下位置。
 
 | 软件包 | 密钥保存位置 |
 | --- | --- |
-| apt | `/usr/share/keyrings/rex-archive-keyring.gpg`，来自 `rex-archive-keyring` |
+| apt | `/usr/share/keyrings/rex-archive-keyring.gpg` |
 | dnf、yum 和 zypper | rpm 的密钥环，来自 `https://pkgs.superlogical.com/rex/keys/rex.asc` |
-| pacman | pacman 的密钥环，来自 `rex-keyring` |
-| Alpine | `/etc/apk/keys/hello@superlogical.com-33cd23a8.rsa.pub`，来自 `rex-keys` |
-| FreeBSD | `/usr/local/etc/pkg/fingerprints/rex/trusted/hello@superlogical.com-33cd23a8`，来自 `rex` |
+| pacman | pacman 的密钥环 |
+| Alpine | `/etc/apk/keys/hello@superlogical.com-33cd23a8.rsa.pub` |
+| FreeBSD | `/usr/local/etc/pkg/fingerprints/rex/trusted/hello@superlogical.com-33cd23a8` |
 
 ### OpenPGP 密钥
 
@@ -157,8 +157,8 @@ cat /usr/local/etc/pkg/fingerprints/rex/trusted/hello@superlogical.com-33cd23a8
 | [TLS](#tls-加密) | 为 Rex 建立的每条 TLS 连接提供后量子密钥交换。 | 已完成 |
 | [内置 Tailscale](#内置-tailscale) | Tailscale 设备之间的后量子 WireGuard。 | 已完成 |
 | [配对](privacy.md#配对) | 在每条配对隧道的握手中使用预共享密钥。 | 已完成 |
-| [SHA-256 Alpine 签名](#签名) | 使用 SHA-256 替代 SHA-1 签署 Alpine 软件包。 | 已完成 |
-| [密钥更新软件包](../linux/upgrading.md#签名密钥) | 在系统上保持 Rex 签名密钥为最新的软件包，使更换新密钥时无需重新运行安装脚本。 | 已完成 |
+| [SHA-256 Alpine 签名](#签名) | 使用 SHA-256 替代 SHA-1 签署 Alpine 软件包。 | 进行中 |
+| 密钥更新软件包 | 在系统上保持 Rex 签名密钥为最新的软件包，使更换新密钥时无需重新运行安装脚本。 | 计划中 |
 | 后量子签名密钥 | 与 RSA 密钥一同安装的后量子签名密钥。 | 计划中 |
 | 后量子 rpm 签名 | 同时使用新密钥签署 rpm 软件包。 | 计划中，待密钥广泛安装后推进 |
 | 其他后量子软件包签名 | 使用新密钥签署 apt、pacman、Alpine 和 FreeBSD 软件包。 | 等待各包管理器支持 |

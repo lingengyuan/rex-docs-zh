@@ -1,9 +1,9 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/mac-settings
-> 原文版本：a11915897853（抓取于 2026-12-31）
+> 原文版本：87154140b415（抓取于 2027-01-01）
 
 # Mac 设置
 
-本页列出 Rex for Mac 中的所有设置项及其所在位置。任何标记为 [Bleeding Edge](mac-settings.md#setting-app-version-update-channel) 的内容均处于该更新通道中，尚未进入 Preview。
+本页列出 Rex for Mac 1.0.2 中的所有设置项及其所在位置。
 
 <div class="reference-page settings" hidden></div>
 
@@ -67,7 +67,7 @@
 | 设置项 | 说明 |
 | --- | --- |
 | <span id="setting-rex-server-server-status" data-entry="Server status"></span>Server status（服务端状态） | 查看本地服务端是否正在运行以及运行了多长时间，其信息浮层中提供了版本与 API 详情。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>health, running, stopped, preparing server, failed, error, source checkout, server details, server version, api revision, uptime, running time, how long, started, duration</span> |
-| <span id="setting-rex-server-compatibility" data-entry="Compatibility"></span>Compatibility（兼容性） | 查看服务端何时需要更新或重启。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>incompatible server, restart recommended, update `rex app`, restart server, upgrade server, newer server, available version, restart required, new features, apply settings, use bundled server, older app, backward compatible, a newer server is available, updating is optional, optional update, new API features are available, newer API features, unavailable features, server settings have changed, cannot connect to this server, this server requires a newer `rex app`, server and app are incompatible, reconnect, server compatibility, compatibility issue, pending changes, update server, restart using included server, restart from source</span> |
+| <span id="setting-rex-server-compatibility" data-entry="Compatibility"></span>Compatibility（兼容性） | 当检测到更新、兼容性问题或待应用的设置更改时，查看差异并在适当时候更新或重启服务端。<span hidden>In Settings &gt; Server &gt; Rex Server.</span> <span hidden>incompatible server, restart recommended, update rex app, restart server, upgrade server, newer server, available version, restart required, new features, apply settings, use bundled server, older app, backward compatible, a newer server is available, updating is optional, optional update, new API features are available, newer API features, unavailable features, server settings have changed, cannot connect to this server, this server requires a newer rex app, server and app are incompatible, reconnect, server compatibility, pending changes, update server, restart using included server, restart from source</span> |
 
 ### 从其他设备配对（Pair from Another Device）
 查看服务进度、复制地址或配对其他设备。位于“设置”>“服务端”>“Pair from Another Device”。 <span hidden>tailnet, https, endpoint, connectivity, remote address</span>
@@ -198,7 +198,7 @@
 
 | 设置项 | 说明 |
 | --- | --- |
-| <span id="setting-closing-confirm-before-closing" data-entry="Confirm before closing"></span>Confirm before closing（关闭前确认） | 选择从不（Never）、在程序正在运行、等待或刚结束时询问的自动（Automatic），或始终（Always）。适用于标签页、窗格和会话。<span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>ask before closing, close confirmation, confirm close, confirmation, warn before closing, warning, prompt, are you sure, running program, busy, close pane, close session, never, automatic, always</span> |
+| <span id="setting-closing-confirm-before-closing" data-entry="Confirm before closing"></span>Confirm before closing（关闭前确认） <span class="row-tags"><span class="api-tag channel stable">New since 1.0.1</span></span> | 选择从不（Never）、在程序正在运行、等待或刚结束时询问的自动（Automatic），或始终（Always）。适用于标签页、窗格和会话。<span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>ask before closing, close confirmation, confirm close, confirmation, warn before closing, warning, prompt, are you sure, running program, busy, close pane, close session, never, automatic, always</span> |
 | <span id="setting-closing-time-limit" data-entry="Time limit"></span>Time limit（时间限制） | 选择窗格或标签页在多长时间后无法恢复，或关闭撤销关闭（Undo Close）功能。<span hidden>In Settings &gt; Interface &gt; Closing.</span> <span hidden>undo close, reopen, restore, closed tab, closed pane, closed session, bring back, timeout, seconds, minutes, how long, close delay, keep running, accidental close, time limit</span> |
 
 ### 内边距（Padding）
@@ -434,7 +434,7 @@
 | --- | --- |
 | <span id="setting-permissions-clipboard-read-access" data-entry="Clipboard read access"></span>Clipboard read access（剪贴板读取权限） | 选择是否允许焦点窗格中的程序读取剪贴板文本。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>OSC 52, osc52, paste, Neovim, nvim, remote, permission, ask, allow, deny</span> |
 | <span id="setting-permissions-links-that-open-apps" data-entry="Links that open apps"></span>Links that open apps（打开应用的链接） | 打开如 `ssh://` 等会启动其他应用的链接时：打开前询问、始终打开或从不打开。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>ask, ask first, ask before opening, always open, never open, confirm, confirmation, prompt, allow, block, vscode, ssh, custom scheme, launch app, open app</span> |
-| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） | 查看并移除无需询问即可始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
+| <span id="setting-permissions-trusted-links" data-entry="Trusted links"></span>Trusted links（受信任的链接） | 在 Always Open 添加链接后，查看并移除你选择始终打开的链接。<span hidden>In Settings &gt; Terminal &gt; Permissions.</span> <span hidden>always open, allowed links, allowlist, trusted apps, remembered, forget, remove, revoke, permissions</span> |
 
 ### 集成路径浏览器（Integrated Path Browser）
 选择“插入路径”在光标处输入路径时列出的内容。位于“设置”>“终端”>“Integrated Path Browser”。 <span hidden>insert path, path browser, file picker, path picker, paths, files, folders, autocomplete, completion</span>

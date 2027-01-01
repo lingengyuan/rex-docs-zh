@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/windows/installation
-> 原文版本：a65bad5b35db（抓取于 2026-12-04）
+> 原文版本：26237e0728ef（抓取于 2027-01-01）
 
 # 在 Windows 上安装
 

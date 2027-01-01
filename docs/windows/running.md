@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/windows/running
-> 原文版本：ba764eaca503（抓取于 2026-12-09）
+> 原文版本：801f25d0d130（抓取于 2027-01-01）
 
 # 在 Windows 上运行
 
@@ -8,8 +8,6 @@
 [服务端模式](../linux/server-modes.md)、
 [共享服务端](../linux/shared-server.md) 与
 [登录服务端](../linux/login-server.md) 仅适用于 Linux 和 FreeBSD，并不适用于 Windows。
-
-若要在受管的 PC 上禁用 Rex 的远程功能，请参阅[设备策略](../server/device-policy.md#windows)。
 
 ## 快速入门
 

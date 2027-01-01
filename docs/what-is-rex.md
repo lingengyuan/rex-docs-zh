@@ -1,7 +1,7 @@
 > 原文：https://www.superlogical.com/rex/docs/what-is-rex
-> 原文版本：c94e4bf150c2（抓取于 2026-12-24）
+> 原文版本：b6a7c8dd533b（抓取于 2027-01-01）
 
-# Rex 是什么
+# Rex 是什么？
 
 Rex 是一种新型终端。它把以 [libghostty](https://ghostty.org) 为内核构建的原生终端应用，与一个强大的多路复用器结合在一起。
 

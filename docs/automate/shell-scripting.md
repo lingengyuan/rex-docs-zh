@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/automate/shell-scripting
-> 原文版本：649b0f72fab6（抓取于 2026-12-08）
+> 原文版本：fb3f6d97ff32（抓取于 2027-01-01）
 
 # Shell 脚本
 
@@ -12,7 +12,9 @@ rex split -s work -- htop
 rex run -s work --label logs -- tail -f app.log
 ```
 
-如果不仅是连续执行几条命令，建议改用 [Lua 脚本](lua-scripts.md)。Lua 仅需与服务端建立一次连接即可完成本页的大部分操作，且无需解析 JSON。它不能按名称模拟按键，也不能按标签查找块；读取较长的回滚缓冲区需要多次调用。
+如果不仅是连续执行几条命令，建议改用 [Lua 脚本](lua-scripts.md)。Lua 仅需与服务端建立一次连接即可完成本页的大部分操作，且无需解析 JSON。
+
+Lua 不能按名称模拟按键，也不能按标签查找块；读取较长的回滚缓冲区需要多次调用。
 
 ## 记录与跟踪 ID
 
@@ -92,13 +94,9 @@ rex send -b logs 'make test'
 rex send-key -b logs enter
 ```
 
-`rex send` 不会自动按下回车键。请在后面跟上 `rex send-key enter`，或者在输入文本中包含换行符。若要粘贴文本并一并按下回车键，请传入 `--submit`。这也会向将长输入视为粘贴操作的程序提交长提示词，例如编码 agent：
+`rex send` 不会自动按下回车键。请在后面跟上 `rex send-key enter`，或者在输入文本中包含换行符。
 
-```sh
-rex send --submit -b logs 'make test'
-```
-
-它也支持从标准输入读取：
+`rex send` 也支持从标准输入读取：
 
 ```sh
 printf 'make test\n' | rex send -b logs

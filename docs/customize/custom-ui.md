@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/customize/custom-ui
-> 原文版本：af8d75de5c6c（抓取于 2026-12-05）
+> 原文版本：bf7f024e93b8（抓取于 2027-01-01）
 
 # 自定义 UI
 
@@ -173,9 +173,10 @@ end
 - 直接绑定到按键的函数，例如 `rex.bind(key, function() ... end)`
 - 通过 [`rex.on`](../automate/lua-events.md) 注册的事件处理程序
 - 配置文件的顶层代码
-- 通过 `pcall` 或 `xpcall` 调用的函数
 - 由 `rex.invoke` 运行的操作
 - 由标准库调用的函数，例如 `table.sort` 的比较器
+
+- 通过 `pcall` 或 `xpcall` 调用的函数
 
 在这些位置调用时，两个函数都不会向任何人提问，而是直接返回 `nil` 和 `failed`。在配置文件的顶层，这类调用还会记录为警告。若要通过按键触发提问，请先定义一个操作，再将按键绑定到该操作的名称。
 

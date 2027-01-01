@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/reference/privacy
-> 原文版本：97470f02c571（抓取于 2026-12-17）
+> 原文版本：0435266f3cca（抓取于 2027-01-01）
 
 # 隐私与遥测
 
@@ -126,7 +126,7 @@ Superlogical 目前与 Tailscale 有协议，可使用其全球中继资源。�
 - 与列表中的两个中继保持连接。首次选择中继时，它会测量哪些中继距离最近。
 - 在条件允许时通过 UDP 与已配对设备建立直连，并请求你的路由器通过 UPnP、NAT-PMP 或 PCP 打开端口。
 
-与服务端配对或连接已配对服务端的设备也会从其自身一侧通过本地 Rex 服务端执行相同操作。当没有已配对设备且没有打开的配对链接时，服务端不会建立任何此类连接。
+与服务端配对或连接已配对服务端的设备也会从其自身一侧执行相同操作。当没有已配对设备且没有打开的配对链接时，服务端不会建立任何此类连接。
 
 ### 内置 Tailscale
 
@@ -157,10 +157,10 @@ Superlogical 目前与 Tailscale 有协议，可使用其全球中继资源。�
 | `pkgs.superlogical.com` | TCP 443 | 包管理器、安装脚本、Nix、WinGet | 安装或更新 Rex | 移除 Rex 的软件源 |
 | `pkgs.superlogical.com` | TCP 443 | `rex` CLI | [`rex server install ssh://HOST`](#通过-ssh-安装) | 不运行该命令 |
 | `dl.superlogical.com` | TCP 443 | 所有使用 `blob.superlogical.com` 或 `pkgs.superlogical.com` 的组件 | 当上述任一主机将请求重定向至此主机时 | 关闭发起请求的对应功能 |
-| `relays.superlogical.com` | TCP 443 | Rex 服务端 | [配对](#配对)开启期间，约每小时一次 | [设备策略](#设备策略) |
-| 中继列表中的每个主机 | TCP 443、UDP 3478 | Rex 服务端 | [配对](#配对)开启期间 | [设备策略](#设备策略) |
-| 已配对的另一台设备 | UDP，任意端口 | Rex 服务端 | [配对](#配对)开启期间，直连路径可用时 | [设备策略](#设备策略) |
-| 你的路由器 | UDP 5351、UDP 1900 | Rex 服务端 | 配对或内置 Tailscale 开启期间 | [设备策略](#设备策略) |
+| `relays.superlogical.com` | TCP 443 | Rex 服务端 | [配对](#配对)开启期间，约每小时一次 | 不配对设备 |
+| 中继列表中的每个主机 | TCP 443、UDP 3478 | Rex 服务端 | [配对](#配对)开启期间 | 不配对设备 |
+| 已配对的另一台设备 | UDP，任意端口 | Rex 服务端 | [配对](#配对)开启期间，直连路径可用时 | 不配对设备 |
+| 你的路由器 | UDP 5351、UDP 1900 | Rex 服务端 | 配对或内置 Tailscale 开启期间 | 不配对设备，且保持内置 Tailscale 关闭 |
 | [Tailscale 的服务器](https://tailscale.com/kb/1082/firewall-ports) | 见 Tailscale 列表 | Rex 服务端、Rex iOS 客户端 | [内置 Tailscale](#内置-tailscale)开启期间 | 未开启时默认关闭 |
 | `acme-v02.api.letsencrypt.org` | TCP 443 | Rex 服务端 | 内置 Tailscale 开启期间，用于获取 HTTPS 证书 | 未开启时默认关闭 |
 | [Apple 的服务器](https://support.apple.com/en-us/101555) | 见 Apple 列表 | Rex iOS 客户端 | App Store 与 TestFlight 更新，以及[崩溃报告](#崩溃报告与分析数据) | 见 [Rex iOS 客户端](#rex-ios-客户端) |
@@ -173,17 +173,3 @@ Superlogical 目前与 Tailscale 有协议，可使用其全球中继资源。�
 列表中的中继属于 Tailscale，例如 `derp1f.tailscale.com`。Tailscale 会不通知就重命名或更换这些中继，因此请放行 `*.tailscale.com` 的 TCP 443 和 UDP 3478 端口，而不是逐个放行主机名。阻止 `tailscale.com` 的网络会同时阻止配对。
 
 对于内置 Tailscale 和 Apple，请使用表格中链接的各自官方列表。他们可能会在未通知我们的情况下更改这些列表。
-
-### 设备策略
-
-[设备策略](../server/device-policy.md)会为机器上的每个 Rex 服务端禁用端点，包括 Rex Mac 客户端和 Rex Windows 客户端内置的服务端：
-
-| 策略键 | 停止连接的端点 |
-| --- | --- |
-| `allow_tailscale: false` | 内置 Tailscale 使用的 Tailscale 服务器、Let's Encrypt 和路由器。不会停止配对，尽管配对的中继也由 Tailscale 提供 |
-| `allow_pairing: false` | 服务端配对使用的 `relays.superlogical.com`、其列表中的中继、已配对的另一台设备以及路由器 |
-| `allow_remote_access: false` | 以上全部 |
-
-策略禁用后，运行中的服务端会在约一分钟内停止这些连接。详见[更改策略](../server/device-policy.md#更改策略)。
-
-**策略不会停止表格中的其余连接。** 检查更新、发行说明、包管理器、你添加的服务器以及 Rex iOS 客户端仍按原有方式运行。

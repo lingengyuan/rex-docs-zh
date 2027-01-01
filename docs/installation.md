@@ -1,5 +1,5 @@
 > 原文：https://www.superlogical.com/rex/docs/installation
-> 原文版本：7624e65433b5（抓取于 2026-12-24）
+> 原文版本：86d829de67e8（抓取于 2027-01-01）
 
 # 安装
 
