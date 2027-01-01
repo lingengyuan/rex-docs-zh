@@ -26,6 +26,8 @@ reference/ios-settings
 reference/lua
 reference/events
 reference/privacy
+reference/windows-actions
+reference/windows-settings
 linux/installation
 linux/server-modes
 linux/shared-server
@@ -43,3 +45,9 @@ server/device-policy
 security/adopt-rex-at-work
 security/post-quantum
 security/privacy
+preview/linux/installation
+preview/linux/login-server
+preview/linux/remote-access
+preview/linux/shared-server
+preview/security/privacy
+preview/windows/running
