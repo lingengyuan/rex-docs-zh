@@ -1,6 +1,6 @@
 ---
 title: "Device Policy"
-canonical_url: https://www.superlogical.com/rex/docs/server/device-policy
+canonical_url: https://www.superlogical.com/rex/docs/preview/server/device-policy
 ---
 
 # Device Policy
@@ -52,7 +52,7 @@ to lock down Rex so that it can only be configured to listen how you want.
    Each feature should say `locked`, and the file's store should say
    `valid`. See [Viewing the Policy](#viewing-the-policy).
 
-4. Restart any Rex server that's running, so that it leaves out the listeners
+4. Give any Rex server that's running about a minute to close the listeners
    the policy turns off. See [Changing the Policy](#changing-the-policy).
 
 To send the same policy to many machines, see
@@ -87,9 +87,9 @@ Every key is at the top level of the object:
 | `version`             | Must be `1`. |
 | `managed_by`          | The name of your organization. Rex shows it in every refusal. |
 | `allow_remote_access` | `false` turns off Tailscale, plain TCP listeners and pairing, and any remote feature a later Rex adds. |
-| `allow_tailscale`     | `false` turns off [built-in Tailscale](https://www.superlogical.com/rex/docs/linux/remote-access.md#built-in-tailscale), and the `tailnet://` and `tailnet-serve://` listeners. It doesn't stop [pairing](https://www.superlogical.com/rex/docs/security/privacy.md#pairing), even though pairing's relays are Tailscale's too. |
-| `allow_anonymous`     | `false` turns off every [plain TCP listener](https://www.superlogical.com/rex/docs/linux/remote-access.md#plain-http), and `--allow-anonymous` itself. |
-| `allow_pairing`       | `false` turns off pairing another device with Rex. |
+| `allow_tailscale`     | `false` turns off [built-in Tailscale](https://www.superlogical.com/rex/docs/preview/linux/remote-access.md#built-in-tailscale), and the `tailnet://` and `tailnet-serve://` listeners. It doesn't stop [pairing](https://www.superlogical.com/rex/docs/preview/security/privacy.md#pairing), even though pairing's relays are Tailscale's too. |
+| `allow_anonymous`     | `false` turns off every [plain TCP listener](https://www.superlogical.com/rex/docs/preview/linux/remote-access.md#plain-http), and `--allow-anonymous` itself. |
+| `allow_pairing`       | `false` turns off pairing another device with Rex, and pairing this machine with another Rex server.  |
 | `websocket_origins`   | The only origin patterns that a server may allow with `--websocket-origin-pattern`. An empty list allows none. |
 | `minimum_version`     | The oldest Rex that may run with its remote features on, such as `"1.1.0"`. An older Rex, or a development build, has every remote feature off. |
 
@@ -208,7 +208,7 @@ covers every Rex on the machine, not only the shared server.
 **Don't write the file with `environment.etc`.** By default, it makes the file
 a symbolic link into the Nix store, and Rex refuses a policy file that's a
 symbolic link, then turns every remote feature off. The option writes a real
-file, owned by root. See [The NixOS Module](https://www.superlogical.com/rex/docs/linux/installation.md#the-nixos-module).
+file, owned by root. See [The NixOS Module](https://www.superlogical.com/rex/docs/preview/linux/installation.md#the-nixos-module).
 
 ## Viewing the Policy
 
@@ -227,6 +227,7 @@ remote access: locked: allow_remote_access is false in the device policy at HKLM
 tailscale: locked: allow_remote_access is false in the device policy at HKLM\SOFTWARE\Policies\Superlogical\Rex\RexDevicePolicy
 anonymous listeners: locked: allow_remote_access is false in the device policy at HKLM\SOFTWARE\Policies\Superlogical\Rex\RexDevicePolicy
 pairing: locked: allow_remote_access is false in the device policy at HKLM\SOFTWARE\Policies\Superlogical\Rex\RexDevicePolicy
+network plugins: locked: allow_remote_access is false in the device policy at HKLM\SOFTWARE\Policies\Superlogical\Rex\RexDevicePolicy
 websocket origins: none: websocket_origins limits browser origins in the device policy at HKLM\SOFTWARE\Policies\Superlogical\Rex\RexDevicePolicy
 store: file C:\Program Files\Rex\device-policy.jsonc: absent
 store: registry HKLM\SOFTWARE\Policies\Superlogical\Rex\RexDevicePolicy: valid
@@ -251,6 +252,7 @@ remote access: allowed
 tailscale: allowed
 anonymous listeners: allowed
 pairing: allowed
+network plugins: allowed
 websocket origins: any
 store: file /Library/Application Support/rex/device-policy.jsonc: absent
 store: profile com.superlogical.rex:RexDevicePolicy: absent
@@ -260,8 +262,8 @@ The command exits with status 1 if any store is `untrusted`, and 0 otherwise,
 so an install script can check its work. `--json` prints the same as JSON,
 with each store's policy as it holds it.
 
-The command reads the policy as it is now. A server that's already running may
-still have listeners from before a change. See
+The command reads the policy as it is now. A server that's already running can
+take about a minute to apply a change. See
 [Changing the Policy](#changing-the-policy).
 
 ## Errors and Warnings
@@ -284,8 +286,8 @@ warning: the device policy turned off --extra-listen http://127.0.0.1:7297: allo
 ```
 
 A server that starts in the background, such as a service, writes the same
-lines to its log instead. See [Logs](https://www.superlogical.com/rex/docs/windows/running.md#logs) and
-[Shared Server Logs](https://www.superlogical.com/rex/docs/linux/shared-server.md#logs).
+lines to its log instead. See [Logs](https://www.superlogical.com/rex/docs/preview/windows/running.md#logs) and
+[Shared Server Logs](https://www.superlogical.com/rex/docs/preview/linux/shared-server.md#logs).
 
 The one case where a server doesn't start is a TCP address in `--listen`
 while the policy turns off plain TCP listeners, because it would have nothing
@@ -306,15 +308,15 @@ feature:
 | ----------------------------------------- | ------------------------------------------------------------ |
 | Turning on Tailscale or pairing           | At once. The server checks the policy on each request.       |
 | A Tailscale node or pairing that's running | Within about a minute. The server checks once a minute and stops it. |
-| Listeners and `--tailscale` at startup    | When the server next starts                                  |
-| `websocket_origins`                       | When the server next starts                                  |
+| Listeners                                 | Within about a minute. The server checks once a minute and closes them.  |
+| `--tailscale` at startup                  | When the server next starts  |
+| `websocket_origins`                       | Within about a minute. The server disconnects the pages that the list no longer allows.  |
 
-**A running server keeps its listeners.** A TCP, `tailnet://` or
-`tailnet-serve://` listener it opened before the policy changed keeps serving
-until the server restarts. To apply a new policy to listeners right away,
-restart each server on the machine, such as with `rex server stop`, or by
-restarting its service. The [login server](https://www.superlogical.com/rex/docs/linux/login-server.md) works the
-same way.
+**A running server closes the listeners that the policy turns off**, and ends
+every connection through them. A server whose main listener, the one in
+`--listen`, is turned off stops. A closed listener doesn't come back when the
+policy allows it again, until the server restarts. The
+[login server](https://www.superlogical.com/rex/docs/preview/linux/login-server.md) closes its listeners the same way.
 
 When the policy turns off a Tailscale node that's running, the node stops the
 same way `rex server tailscale off` stops it. It keeps its login, and every
