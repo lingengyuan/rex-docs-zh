@@ -1,6 +1,6 @@
 # 翻译任务清单
 
-剩余 0 篇，进度 49 / 49。每篇的路径由页面名决定：
+剩余 0 篇，进度 57 / 57。每篇的路径由页面名决定：
 
 - 原文：`originals/<页面>.md`
 - 译文：`docs/<页面>.md`
@@ -81,7 +81,7 @@
 - [x] `community/discord` — [原文](https://www.superlogical.com/rex/docs/community/discord) — 版本 `e56638de21ce`
 - [x] `community/community-mcp` — [原文](https://www.superlogical.com/rex/docs/community/community-mcp) — 版本 `5f2c489365b4`
 
-## Preview（6）
+## Preview（14）
 
 - [x] `preview/linux/installation` — [原文](https://www.superlogical.com/rex/docs/preview/linux/installation) — 版本 `d323b724a7c6`
 - [x] `preview/linux/login-server` — [原文](https://www.superlogical.com/rex/docs/preview/linux/login-server) — 版本 `b70b38fc9449`
@@ -89,6 +89,14 @@
 - [x] `preview/linux/shared-server` — [原文](https://www.superlogical.com/rex/docs/preview/linux/shared-server) — 版本 `bf4be3a16949`
 - [x] `preview/security/privacy` — [原文](https://www.superlogical.com/rex/docs/preview/security/privacy) — 版本 `ba12264e009d`
 - [x] `preview/windows/running` — [原文](https://www.superlogical.com/rex/docs/preview/windows/running) — 版本 `8d674befd78f`
+- [x] `preview/customize/config` — [原文](https://www.superlogical.com/rex/docs/preview/customize/config) — 版本 `2dc5ee0114b9`
+- [x] `preview/features/session-restore` — [原文](https://www.superlogical.com/rex/docs/preview/features/session-restore) — 版本 `ac8b9d351798`
+- [x] `preview/freebsd/installation` — [原文](https://www.superlogical.com/rex/docs/preview/freebsd/installation) — 版本 `2734da4d25d1`
+- [x] `preview/linux/server-modes` — [原文](https://www.superlogical.com/rex/docs/preview/linux/server-modes) — 版本 `5baa6cb75b74`
+- [x] `preview/linux/upgrading` — [原文](https://www.superlogical.com/rex/docs/preview/linux/upgrading) — 版本 `32c9011af610`
+- [x] `preview/reference/ios-settings` — [原文](https://www.superlogical.com/rex/docs/preview/reference/ios-settings) — 版本 `a5e918a7838b`
+- [x] `preview/server/device-policy` — [原文](https://www.superlogical.com/rex/docs/preview/server/device-policy) — 版本 `c2402edbe054`
+- [x] `preview/windows/installation` — [原文](https://www.superlogical.com/rex/docs/preview/windows/installation) — 版本 `61477f7fcbd1`
 
 ## agent 用法
 
