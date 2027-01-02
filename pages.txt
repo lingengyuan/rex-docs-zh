@@ -51,3 +51,11 @@ preview/linux/remote-access
 preview/linux/shared-server
 preview/security/privacy
 preview/windows/running
+preview/customize/config
+preview/features/session-restore
+preview/freebsd/installation
+preview/linux/server-modes
+preview/linux/upgrading
+preview/reference/ios-settings
+preview/server/device-policy
+preview/windows/installation
